@@ -19,6 +19,8 @@ export const RadioOption = ({
   return (
     <button
       type="button"
+      role="radio"
+      aria-checked={isActive}
       onClick={onClick}
       className={cn(
         "flex h-12.5 cursor-pointer items-center gap-2 rounded-lg border px-4 text-left transition-colors outline-none",
@@ -27,7 +29,8 @@ export const RadioOption = ({
       )}
       {...props}
     >
-      <div
+      <span
+        aria-hidden="true"
         className={cn(
           "flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border-2 p-0.5 transition-colors",
           isActive ? "border-white" : "border-stroke"
@@ -39,16 +42,16 @@ export const RadioOption = ({
             isActive ? "bg-white" : "bg-transparent"
           )}
         />
-      </div>
+      </span>
       {content && (
-        <p
+        <span
           className={cn(
             "text-base transition-colors",
             isActive ? "font-medium text-white" : "text-body"
           )}
         >
           {content}
-        </p>
+        </span>
       )}
     </button>
   );

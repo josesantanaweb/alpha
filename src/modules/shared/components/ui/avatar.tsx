@@ -14,7 +14,9 @@ export const Avatar = ({ src, name, size = 40, className }: AvatarProps) => {
     height: size,
     fontSize: Math.round(size * 0.4),
   };
-  const initial = (name?.trim().charAt(0) ?? "?").toUpperCase();
+  const trimmedName = name?.trim() ?? "";
+  const initial = (trimmedName.charAt(0) || "?").toUpperCase();
+  const accessibleName = trimmedName ? `Avatar de ${trimmedName}` : "Avatar";
 
   const containerClass = cn(
     "shrink-0 rounded-full border border-stroke font-semibold inline-flex items-center justify-center overflow-hidden",
@@ -23,18 +25,26 @@ export const Avatar = ({ src, name, size = 40, className }: AvatarProps) => {
   );
 
   return (
-    <span style={style} className={containerClass}>
+    <span
+      style={style}
+      className={containerClass}
+      role={src ? undefined : "img"}
+      aria-label={src ? undefined : accessibleName}
+    >
       {src ? (
         <Image
           src={src}
-          alt={name ?? "Avatar"}
+          alt={accessibleName}
           width={size}
           height={size}
           style={{ width: "100%", height: "100%" }}
           className="object-cover"
         />
       ) : (
-        <span className="flex items-center justify-center w-full h-full">
+        <span
+          className="flex h-full w-full items-center justify-center"
+          aria-hidden="true"
+        >
           {initial}
         </span>
       )}

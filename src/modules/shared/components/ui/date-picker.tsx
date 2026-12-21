@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { format } from "date-fns";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { DayPicker } from "react-day-picker";
-import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/modules/shared/utils/cn";
 import "react-day-picker/dist/style.css";
 
@@ -22,8 +23,10 @@ const datePickerVariants = cva(
   }
 );
 
-export interface DatePickerProps
-  extends Omit<VariantProps<typeof datePickerVariants>, "size"> {
+export interface DatePickerProps extends Omit<
+  VariantProps<typeof datePickerVariants>,
+  "size"
+> {
   value?: string;
   onChange?: (value: string) => void;
   label?: string;
@@ -35,17 +38,30 @@ export interface DatePickerProps
 
 export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
   (
-    { className, inputSize, label, error, value, onChange, placeholder, disabled },
+    {
+      className,
+      inputSize,
+      label,
+      error,
+      value,
+      onChange,
+      placeholder,
+      disabled,
+    },
     ref
   ) => {
     const [open, setOpen] = React.useState(false);
     const containerRef = React.useRef<HTMLDivElement>(null);
+    const generatedId = React.useId();
+    const buttonId = `date-picker-${generatedId}`;
+    const calendarId = `${buttonId}-calendar`;
+    const errorId = `${buttonId}-error`;
 
     const selectedDate = value ? new Date(value + "T00:00:00") : undefined;
 
     const handleSelect = (date: Date | undefined) => {
       if (date) {
-        const dateStr = date.toISOString().split("T")[0];
+        const dateStr = format(date, "yyyy-MM-dd");
         onChange?.(dateStr);
         setOpen(false);
       }
@@ -61,9 +77,19 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
         }
       };
 
+      const handleKeyDown = (event: KeyboardEvent) => {
+        if (event.key === "Escape") {
+          setOpen(false);
+        }
+      };
+
       if (open) {
         document.addEventListener("mousedown", handleClickOutside);
-        return () => document.removeEventListener("mousedown", handleClickOutside);
+        document.addEventListener("keydown", handleKeyDown);
+        return () => {
+          document.removeEventListener("mousedown", handleClickOutside);
+          document.removeEventListener("keydown", handleKeyDown);
+        };
       }
     }, [open]);
 
@@ -71,20 +97,26 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
       <div ref={ref} className="flex w-full flex-col">
         <div className="flex w-full flex-col gap-1.5">
           {label && (
-            <span
+            <label
+              htmlFor={buttonId}
               className={cn(
                 "text-sm font-bold uppercase",
                 error ? "text-error" : "text-white"
               )}
             >
               {label}
-            </span>
+            </label>
           )}
           <div ref={containerRef} className="relative">
             <button
+              id={buttonId}
               type="button"
               onClick={() => setOpen(!open)}
               disabled={disabled}
+              aria-haspopup="dialog"
+              aria-expanded={open}
+              aria-controls={calendarId}
+              aria-describedby={error ? errorId : undefined}
               className={cn(
                 datePickerVariants({ inputSize, className }),
                 error && "border-error focus:border-error",
@@ -104,11 +136,17 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
               <CalendarIcon
                 size={inputSize === "sm" ? 15 : 18}
                 className="text-body"
+                aria-hidden="true"
               />
             </button>
 
             {open && (
-              <div className="border-stroke bg-surface absolute top-full left-0 z-50 mt-1 rounded-lg border p-3 shadow-lg">
+              <div
+                id={calendarId}
+                role="dialog"
+                aria-label={label ?? placeholder ?? "Seleccionar fecha"}
+                className="border-stroke bg-surface absolute top-full left-0 z-50 mt-1 rounded-lg border p-3 shadow-lg"
+              >
                 <style>{`
                   .rdp {
                     --rdp-cell-size: 36px;
@@ -175,7 +213,13 @@ export const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
           </div>
         </div>
         {error && (
-          <span className="text-error mt-1.5 text-xs font-medium">{error}</span>
+          <span
+            id={errorId}
+            role="alert"
+            className="text-error mt-1.5 text-xs font-medium"
+          >
+            {error}
+          </span>
         )}
       </div>
     );

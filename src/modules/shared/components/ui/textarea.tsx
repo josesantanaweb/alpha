@@ -19,38 +19,82 @@ export interface TextareaProps
 }
 
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, label, error, ...props }, ref) => {
-    const charCount = typeof props.value === "string" ? props.value.length : 0;
-    const showCount = typeof props.maxLength === "number";
+  (
+    {
+      className,
+      label,
+      error,
+      id,
+      value,
+      defaultValue,
+      onChange,
+      maxLength,
+      ...props
+    },
+    ref
+  ) => {
+    const generatedId = React.useId();
+    const textareaId = id ?? `textarea-${generatedId}`;
+    const errorId = `${textareaId}-error`;
+    const [internalValue, setInternalValue] = React.useState(
+      String(defaultValue ?? "")
+    );
+    const charCount = String(value ?? internalValue).length;
+    const showCount = typeof maxLength === "number";
+    const describedBy =
+      [props["aria-describedby"], error ? errorId : null]
+        .filter(Boolean)
+        .join(" ") || undefined;
+
+    const handleChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+      if (value === undefined) {
+        setInternalValue(event.target.value);
+      }
+      onChange?.(event);
+    };
 
     return (
       <div className="flex w-full flex-col">
         <div className="flex w-full flex-col gap-1.5">
           {label && (
-            <span
+            <label
+              htmlFor={textareaId}
               className={cn(
                 "text-sm font-bold uppercase",
                 error ? "text-error" : "text-white"
               )}
             >
               {label}
-            </span>
+            </label>
           )}
           <textarea
             ref={ref}
+            id={textareaId}
             className={cn(
               textareaVariants({ className }),
               error && "border-error focus:border-error"
             )}
+            value={value}
+            defaultValue={defaultValue}
+            maxLength={maxLength}
+            onChange={handleChange}
             {...props}
+            aria-invalid={error ? true : props["aria-invalid"]}
+            aria-describedby={describedBy}
           />
         </div>
         {error && (
-          <span className="text-error mt-1.5 text-xs font-medium">{error}</span>
+          <span
+            id={errorId}
+            role="alert"
+            className="text-error mt-1.5 text-xs font-medium"
+          >
+            {error}
+          </span>
         )}
         {showCount && (
           <p className="text-body mt-1.5 w-full text-right text-sm">
-            {charCount}/{props.maxLength}
+            {charCount}/{maxLength}
           </p>
         )}
       </div>

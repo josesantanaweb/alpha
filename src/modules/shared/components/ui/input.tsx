@@ -27,29 +27,41 @@ export interface InputProps
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, inputSize, label, error, rightIcon, ...props }, ref) => {
+  ({ className, inputSize, label, error, rightIcon, id, ...props }, ref) => {
+    const generatedId = React.useId();
+    const inputId = id ?? `input-${generatedId}`;
+    const errorId = `${inputId}-error`;
+    const describedBy =
+      [props["aria-describedby"], error ? errorId : null]
+        .filter(Boolean)
+        .join(" ") || undefined;
+
     return (
       <div className="flex w-full flex-col">
         <div className="flex w-full flex-col gap-1.5">
           {label && (
-            <span
+            <label
+              htmlFor={inputId}
               className={cn(
                 "text-sm font-bold uppercase",
                 error ? "text-error" : "text-white"
               )}
             >
               {label}
-            </span>
+            </label>
           )}
           <div className="relative">
             <input
               ref={ref}
+              id={inputId}
               className={cn(
                 inputVariants({ inputSize, className }),
                 error && "border-error focus:border-error",
                 rightIcon && "pr-10"
               )}
               {...props}
+              aria-invalid={error ? true : props["aria-invalid"]}
+              aria-describedby={describedBy}
             />
             {rightIcon && (
               <div className="absolute top-1/2 right-3.5 h-4.5 -translate-y-1/2 cursor-pointer">
@@ -59,7 +71,13 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </div>
         </div>
         {error && (
-          <span className="text-error mt-1.5 text-xs font-medium">{error}</span>
+          <span
+            id={errorId}
+            role="alert"
+            className="text-error mt-1.5 text-xs font-medium"
+          >
+            {error}
+          </span>
         )}
       </div>
     );

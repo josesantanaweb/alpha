@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactElement } from "react";
+import { useEffect, useId, useRef, useState, type ReactElement } from "react";
 import { ChevronDown, type LucideIcon } from "lucide-react";
 import { cn } from "@/modules/shared/utils/cn";
 
@@ -32,6 +32,7 @@ export function Select<T extends string | number>({
 }: SelectProps<T>): ReactElement {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const listboxId = `select-${useId()}`;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -65,8 +66,9 @@ export function Select<T extends string | number>({
         onClick={() => !disabled && setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={listboxId}
         aria-label={label}
-        className="bg-surface border-stroke flex h-9 w-full gap-2 cursor-pointer items-center justify-between rounded-md border px-3 text-sm text-white transition-colors outline-none hover:border-white/40 disabled:cursor-not-allowed disabled:opacity-60"
+        className="bg-surface border-stroke flex h-9 w-full cursor-pointer items-center justify-between gap-2 rounded-md border px-3 text-sm text-white transition-colors outline-none hover:border-white/40 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <div className="flex items-center gap-2">
           {Icon && (
@@ -88,7 +90,9 @@ export function Select<T extends string | number>({
 
       {isOpen && (
         <div
+          id={listboxId}
           role="listbox"
+          aria-label={label ?? placeholder}
           className="bg-surface border-stroke absolute top-[calc(100%+4px)] left-0 z-50 max-h-60 w-full min-w-max overflow-y-auto rounded-lg border py-1 shadow-lg backdrop-blur-md"
         >
           {options.length === 0 ? (

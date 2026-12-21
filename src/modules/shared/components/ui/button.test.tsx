@@ -10,7 +10,9 @@ describe("Button", () => {
 
     render(<Button onClick={onClick}>Agregar al carrito</Button>);
 
-    await user.click(screen.getByRole("button", { name: "Agregar al carrito" }));
+    await user.click(
+      screen.getByRole("button", { name: "Agregar al carrito" })
+    );
 
     expect(onClick).toHaveBeenCalledOnce();
   });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactElement } from "react";
+import { useEffect, useId, useRef, useState, type ReactElement } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/modules/shared/utils/cn";
 
@@ -41,6 +41,10 @@ export function Dropdown<T extends Record<string, unknown>>({
   const [isOpen, setIsOpen] = useState(false);
   const [internalSelected, setInternalSelected] = useState<T | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const generatedId = useId();
+  const buttonId = `dropdown-${generatedId}`;
+  const listboxId = `${buttonId}-listbox`;
+  const errorId = `${buttonId}-error`;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -123,22 +127,27 @@ export function Dropdown<T extends Record<string, unknown>>({
     <div className={cn("flex w-full flex-col", className)}>
       <div className="relative flex w-full flex-col gap-1.5" ref={containerRef}>
         {label && (
-          <span
+          <label
+            htmlFor={buttonId}
             className={cn(
               "text-sm font-bold uppercase",
               error ? "text-error" : "text-white"
             )}
           >
             {label}
-          </span>
+          </label>
         )}
 
         <div className="relative w-full">
           <button
+            id={buttonId}
             type="button"
             disabled={disabled}
             onClick={() => !disabled && setIsOpen((prev) => !prev)}
+            aria-haspopup="listbox"
             aria-expanded={isOpen}
+            aria-controls={listboxId}
+            aria-describedby={error ? errorId : undefined}
             className={cn(
               "bg-surface border-stroke relative flex w-full cursor-pointer items-center rounded-lg border text-base text-white transition-colors outline-none focus:border-white/50",
               error && "border-error focus:border-error",
@@ -156,6 +165,7 @@ export function Dropdown<T extends Record<string, unknown>>({
               </p>
               <ChevronDown
                 size={18}
+                aria-hidden="true"
                 className={cn(
                   "text-white transition-transform duration-200",
                   isOpen && "rotate-180"
@@ -165,7 +175,12 @@ export function Dropdown<T extends Record<string, unknown>>({
           </button>
 
           {isOpen && (
-            <div className="bg-surface border-stroke absolute top-[calc(100%+4px)] left-0 z-50 max-h-60 w-full overflow-y-auto rounded-lg border py-1 shadow-lg backdrop-blur-md">
+            <div
+              id={listboxId}
+              role="listbox"
+              aria-label={label ?? placeholder}
+              className="bg-surface border-stroke absolute top-[calc(100%+4px)] left-0 z-50 max-h-60 w-full overflow-y-auto rounded-lg border py-1 shadow-lg backdrop-blur-md"
+            >
               {options.length === 0 ? (
                 <div className="text-body px-3 py-2 text-sm">
                   No hay opciones
@@ -181,6 +196,8 @@ export function Dropdown<T extends Record<string, unknown>>({
                     <button
                       key={optVal ?? idx}
                       type="button"
+                      role="option"
+                      aria-selected={Boolean(isSelected)}
                       onClick={() => handleSelect(option)}
                       className={cn(
                         "hover:bg-surface/70 flex w-full cursor-pointer items-center justify-between px-3 py-2.5 text-left text-base text-white transition-colors",
@@ -197,7 +214,13 @@ export function Dropdown<T extends Record<string, unknown>>({
         </div>
       </div>
       {error && (
-        <span className="text-error mt-1.5 text-xs font-medium">{error}</span>
+        <span
+          id={errorId}
+          role="alert"
+          className="text-error mt-1.5 text-xs font-medium"
+        >
+          {error}
+        </span>
       )}
     </div>
   );
