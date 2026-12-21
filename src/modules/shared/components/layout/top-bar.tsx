@@ -1,27 +1,63 @@
 "use client";
 
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 import { Share } from "lucide-react";
-import { BackButton, CartButton } from "@/modules/shared/components";
+import { BackButton } from "@/modules/shared/components/back-button";
+import { CartButton } from "@/modules/shared/components/cart-button";
+import { sharePage } from "@/modules/shared/utils/share-page";
 
 interface TopBarProps {
   title?: string;
   isCheckout?: boolean;
 }
 
-export const TopBar = ({ title, isCheckout }: TopBarProps): ReactElement => (
-  <div className="flex w-full justify-between">
-    <BackButton />
-    {title && <h5 className="text-lg font-semibold text-white">{title}</h5>}
-    {!isCheckout ? (
-      <div className="flex items-center gap-4">
-        <button type="button" className="cursor-pointer text-white">
-          <Share size={24} />
-        </button>
-        <CartButton />
+type ShareStatus = "copied" | "error" | null;
+
+export const TopBar = ({ title, isCheckout }: TopBarProps): ReactElement => {
+  const [shareStatus, setShareStatus] = useState<ShareStatus>(null);
+
+  const handleShare = async () => {
+    setShareStatus(null);
+
+    try {
+      const result = await sharePage(title);
+      if (result === "copied") {
+        setShareStatus("copied");
+      }
+    } catch {
+      setShareStatus("error");
+    }
+  };
+
+  return (
+    <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center">
+      <div className="justify-self-start">
+        <BackButton />
       </div>
-    ) : (
-      <span />
-    )}
-  </div>
-);
+      {title && (
+        <h1 className="px-3 text-center text-lg font-semibold text-white">
+          {title}
+        </h1>
+      )}
+      {!isCheckout ? (
+        <div className="flex items-center gap-4 justify-self-end">
+          <button
+            type="button"
+            className="cursor-pointer text-white"
+            onClick={handleShare}
+            aria-label="Compartir"
+          >
+            <Share size={24} aria-hidden="true" />
+          </button>
+          <CartButton />
+          <span className="sr-only" role="status">
+            {shareStatus === "copied" && "Enlace copiado"}
+            {shareStatus === "error" && "No se pudo compartir el enlace"}
+          </span>
+        </div>
+      ) : (
+        <span aria-hidden="true" />
+      )}
+    </div>
+  );
+};

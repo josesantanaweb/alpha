@@ -1,9 +1,10 @@
 "use client";
 
-import { BottomNav, Header } from "@/modules/shared/components/layout";
 import { useApp } from "@/modules/shared/stores/use-ui-store";
 import { cn } from "@/modules/shared/utils/cn";
 import { CartDrawer } from "@/modules/cart/components";
+import { BottomNav } from "./bottom-nav";
+import { Header } from "./header";
 
 export const AppLayout = ({ children }: { children: React.ReactNode }) => {
   const { hideBottomNav, hideHeader } = useApp();
