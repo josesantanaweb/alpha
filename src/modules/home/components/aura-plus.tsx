@@ -35,7 +35,7 @@ export const AuraPlus = (): ReactElement => {
   return (
     <div className="bg-surface border-stroke flex flex-col rounded-2xl border p-6">
       <div className="mb-6">
-        <h4 className="text-lg font-bold text-white">Membresia AURA+</h4>
+        <h2 className="text-lg font-bold text-white">Membresía AURA+</h2>
         <p className="text-body text-sm">Mas fragancias, cada mes.</p>
       </div>
       <div className="mb-6 flex flex-col gap-5">
@@ -46,9 +46,9 @@ export const AuraPlus = (): ReactElement => {
               <div className="flex items-start gap-3">
                 <Icon size={20} className="mt-0.5 shrink-0 text-white" />
                 <div className="flex flex-col items-start">
-                  <h4 className="text-base font-semibold text-white">
+                  <h3 className="text-base font-semibold text-white">
                     {item.title}
-                  </h4>
+                  </h3>
                   <p className="text-body text-sm">{item.description}</p>
                 </div>
               </div>

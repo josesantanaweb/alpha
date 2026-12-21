@@ -8,8 +8,8 @@ describe("formatPrice", () => {
     );
   });
 
-  it("uses Mexican pesos by default", () => {
-    expect(formatPrice(20)).toBe("$20.00");
+  it("uses Venezuelan bolívares by default", () => {
+    expect(formatPrice(20)).toBe("Bs.S\u00a020,00");
   });
 
   it("returns an empty string for absent or invalid values", () => {

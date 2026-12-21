@@ -3,28 +3,31 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { BOTTLE_ML } from "@/constants";
 import { AddToCart, Rating, TopBar } from "@/modules/shared/components";
+import { Breadcrumbs } from "@/modules/shared/components/breadcrumbs";
 import { useApp } from "@/modules/shared/stores";
 import { formatPrice, getGenderLabel } from "@/modules/shared/utils";
 import { Accords } from "@/modules/accords/components";
 import { toCartProduct } from "@/modules/cart/utils";
 import { useFavorites } from "@/modules/favorites/hooks";
 import { RatingSummary } from "@/modules/reviews/components";
-import { usePerfumes } from "../hooks/use-perfume-query";
+import type { PerfumeCard, PerfumeWithRelations } from "../types";
 import { AboutPerfume } from "./about-perfume";
 import { Experience } from "./experience";
 import { Notes } from "./notes";
 import { PerfumeImage } from "./perfume-image";
-import { SizeSelector } from "./size-selector";
 import { Similar } from "./similar";
-import type { PerfumeWithRelations } from "../types";
+import { SizeSelector } from "./size-selector";
 
 interface PerfumeProps {
   perfume: PerfumeWithRelations;
+  similarPerfumes: PerfumeCard[];
 }
 
-export const Perfume = ({ perfume }: PerfumeProps): ReactElement => {
+export const Perfume = ({
+  perfume,
+  similarPerfumes,
+}: PerfumeProps): ReactElement => {
   const { setHideHeader, setHideBottomNav } = useApp();
-  const { data: perfumes = [], isLoading } = usePerfumes({ limit: 50 });
   const { ids: likedIds, toggle: toggleLike } = useFavorites();
   const [selectedMl, setSelectedMl] = useState(BOTTLE_ML);
 
@@ -46,6 +49,13 @@ export const Perfume = ({ perfume }: PerfumeProps): ReactElement => {
   return (
     <div className="mb-40 flex w-full flex-col gap-4 p-5">
       <TopBar />
+      <Breadcrumbs
+        items={[
+          { label: "Inicio", href: "/" },
+          { label: "Perfumes", href: "/explorer" },
+          { label: perfume.name },
+        ]}
+      />
       <div className="relative mb-6 flex w-full items-center justify-center">
         <div className="absolute top-1/2 left-1/2 h-45 w-45 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D9D9D9]/40 blur-[30px]" />
         <PerfumeImage src={perfume.image} alt={perfume.name} />
@@ -57,9 +67,9 @@ export const Perfume = ({ perfume }: PerfumeProps): ReactElement => {
           <p className="text-sm text-white">{getGenderLabel(perfume.gender)}</p>
           <Rating rating={Number(perfume.rating)} />
         </div>
-        <h4 className="text-2xl font-bold text-white">
+        <p className="text-2xl font-bold text-white">
           {formatPrice(displayPrice)}
-        </h4>
+        </p>
       </div>
 
       <SizeSelector
@@ -92,8 +102,8 @@ export const Perfume = ({ perfume }: PerfumeProps): ReactElement => {
         />
       </div>
       <Similar
-        perfumes={perfumes}
-        isLoading={isLoading}
+        perfumes={similarPerfumes}
+        isLoading={false}
         likedIds={new Set(likedIds)}
         onLikeToggle={toggleLike}
       />

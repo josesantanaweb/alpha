@@ -2,16 +2,14 @@
 
 import type { ReactElement } from "react";
 import Link from "next/link";
-import { Prisma } from "@prisma/client";
 import {
   PerfumeBox,
   PerfumeBoxSkeleton,
 } from "@/modules/perfumes/components/perfume-box";
-
-type NewPerfume = Prisma.PerfumeGetPayload<{ include: { designer: true } }>;
+import type { PerfumeCard } from "@/modules/perfumes/types";
 
 interface NewPerfumesProps {
-  perfumes: NewPerfume[];
+  perfumes: PerfumeCard[];
   likedIds: Set<string>;
   onLikeToggle: (id: string) => void;
   isLoading: boolean;
@@ -26,7 +24,7 @@ export const NewPerfumes = ({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h5 className="text-lg font-semibold text-white">Novedades</h5>
+        <h2 className="text-lg font-semibold text-white">Novedades</h2>
         <Link href="/explorer" className="text-body cursor-pointer text-sm">
           Ver todos
         </Link>

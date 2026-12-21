@@ -40,7 +40,7 @@ export const FindYourVibeItem = ({
     )}
     <div className="pointer-events-none absolute top-0 left-0 z-50 flex h-full w-full items-end bg-linear-to-t from-neutral-900 to-transparent p-5">
       <div className="flex flex-col">
-        <h4 className="text-lg font-bold text-white">{name}</h4>
+        <h3 className="text-lg font-bold text-white">{name}</h3>
         {description && <p className="text-body text-base">{description}</p>}
       </div>
     </div>

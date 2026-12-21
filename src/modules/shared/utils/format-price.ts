@@ -1,4 +1,5 @@
 import { Decimal } from "@prisma/client/runtime/client";
+import { DEFAULT_CURRENCY, DEFAULT_LOCALE } from "@/constants/seo";
 
 type PriceValue = Decimal | number | null | undefined;
 
@@ -15,7 +16,7 @@ export function formatPrice(
   const num = Number(price);
   if (Number.isNaN(num)) return "";
 
-  const { locale = "es-MX", currency = "MXN" } = options;
+  const { locale = DEFAULT_LOCALE, currency = DEFAULT_CURRENCY } = options;
 
   return new Intl.NumberFormat(locale, {
     style: "currency",

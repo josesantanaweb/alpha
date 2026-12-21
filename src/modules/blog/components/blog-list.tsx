@@ -2,23 +2,25 @@
 
 import { useState, type ReactElement } from "react";
 import { useRouter } from "next/navigation";
+import type { Post } from "@prisma/client";
 import { ROUTES } from "@/constants";
 import { SearchInput } from "@/modules/shared/components";
 import { formatDate } from "@/modules/shared/utils/format-date";
 import { PostCard } from "./post-card";
-import { PostCardSkeleton } from "./post-card-skeleton";
-import { usePosts } from "@/modules/blog/hooks/use-posts";
 
 interface BlogListProps {
+  posts: Post[];
+  total: number;
   search?: string;
 }
 
-export const BlogList = ({ search }: BlogListProps): ReactElement => {
+export const BlogList = ({
+  posts,
+  total,
+  search,
+}: BlogListProps): ReactElement => {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState(search ?? "");
-
-  const { data, isLoading } = usePosts({ search, limit: 20 });
-  const posts = data?.data ?? [];
 
   const handleSearch = (value: string) => {
     const query = value.trim();
@@ -41,22 +43,12 @@ export const BlogList = ({ search }: BlogListProps): ReactElement => {
         onSearch={handleSearch}
       />
 
-      {!isLoading && (
-        <p className="text-body text-sm">
-          {posts.length} {posts.length === 1 ? "artículo" : "artículos"}
-          {search ? ` para "${search}"` : ""}
-        </p>
-      )}
+      <p className="text-body text-sm">
+        {total} {total === 1 ? "artículo" : "artículos"}
+        {search ? ` para "${search}"` : ""}
+      </p>
 
-      {isLoading && (
-        <div className="flex flex-col gap-5">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <PostCardSkeleton key={i} />
-          ))}
-        </div>
-      )}
-
-      {!isLoading && posts.length > 0 && (
+      {posts.length > 0 && (
         <div className="flex flex-col gap-5">
           {posts.map((post) => (
             <PostCard
@@ -71,7 +63,7 @@ export const BlogList = ({ search }: BlogListProps): ReactElement => {
         </div>
       )}
 
-      {!isLoading && posts.length === 0 && (
+      {posts.length === 0 && (
         <div className="flex flex-col items-center gap-3 py-12 text-center">
           <p className="text-body text-sm">
             {search

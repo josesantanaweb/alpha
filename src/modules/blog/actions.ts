@@ -106,6 +106,28 @@ export async function getBySlug(slug: string): Promise<ApiResult<Post>> {
   }
 }
 
+export async function getSitemapEntries(): Promise<
+  ApiResult<{ slug: string; image: string | null; updatedAt: Date }[]>
+> {
+  try {
+    const posts = await db.post.findMany({
+      select: { slug: true, image: true, updatedAt: true },
+      orderBy: { updatedAt: "desc" },
+    });
+
+    return { success: true, status: 200, data: posts };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener las URLs de los artículos.",
+    };
+  }
+}
+
 export async function create(rawData: unknown): Promise<ApiResult<Post>> {
   const result = CreatePostSchema.safeParse(rawData);
 

@@ -3,19 +3,15 @@
 import type { ReactElement } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Prisma } from "@prisma/client";
 import { motion } from "framer-motion";
 import { LikeButton, Rating } from "@/modules/shared/components";
 import { cn } from "@/modules/shared/utils/cn";
+import type { PerfumeCard } from "../../types";
 import { PerfumeBadge } from "./perfume-badge";
 import { PerfumePrice } from "./perfume-price";
 
-type PerfumeBoxPerfume = Prisma.PerfumeGetPayload<{
-  include: { designer: true };
-}>;
-
 interface PerfumeBoxProps {
-  perfume: PerfumeBoxPerfume;
+  perfume: PerfumeCard;
   perfumeBadge?: string;
   liked: boolean;
   onLikeToggle: () => void;
@@ -51,7 +47,7 @@ export const PerfumeBox = ({
           >
             <Image
               src={image ?? ""}
-              alt="perfume"
+              alt={`${name} de ${designer.name}`}
               fill
               sizes="(max-width: 640px) 112px, 114px"
               className="w-full object-contain"
@@ -66,9 +62,9 @@ export const PerfumeBox = ({
           </div>
           <div className="flex w-full items-center justify-between">
             <Link href={`/perfume/${slug}`} className="cursor-pointer">
-              <h4 className="max-w-27.5 truncate text-base font-semibold text-white">
+              <h3 className="max-w-27.5 truncate text-base font-semibold text-white">
                 {name}
-              </h4>
+              </h3>
             </Link>
             <Rating rating={Number(rating)} />
           </div>

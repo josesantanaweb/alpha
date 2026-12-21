@@ -1,16 +1,18 @@
 "use client";
 
 import type { ReactElement } from "react";
-import { useVibes } from "@/modules/vibes/hooks/use-vibes";
+import type { Vibe } from "@prisma/client";
 import { FindYourVibeItem } from "./find-your-vibe-item";
 
-export const FindYourVibe = (): ReactElement => {
-  const { data: vibes = [] } = useVibes();
+interface FindYourVibeProps {
+  vibes: Vibe[];
+}
 
+export const FindYourVibe = ({ vibes }: FindYourVibeProps): ReactElement => {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col items-start">
-        <h5 className="text-lg font-semibold text-white">Encuentra tu vibra</h5>
+        <h2 className="text-lg font-semibold text-white">Encuentra tu vibra</h2>
         <p className="text-body text-sm">
           Las mejores selecciones para cada momento
         </p>

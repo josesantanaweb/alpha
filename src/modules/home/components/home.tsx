@@ -2,9 +2,9 @@
 
 import { useState, type ReactElement } from "react";
 import { useRouter } from "next/navigation";
+import type { Banner, Designer, Post, Vibe } from "@prisma/client";
 import { ROUTES } from "@/constants";
 import { FilterButton, SearchInput } from "@/modules/shared/components";
-import { useBanners } from "@/modules/banners/hooks/use-banners";
 import { useFavorites } from "@/modules/favorites/hooks/use-favorites";
 import {
   BestSellers,
@@ -12,18 +12,32 @@ import {
   GenderCards,
   TrustBadges,
 } from "@/modules/perfumes/components";
-import { usePerfumes } from "@/modules/perfumes/hooks/use-perfume-query";
+import type { PerfumeCard } from "@/modules/perfumes/types";
+import { AuraPlus } from "./aura-plus";
+import { Blog } from "./blog";
 import { FindYourVibe } from "./find-your-vibe";
 import { NewPerfumes } from "./new-perfumes";
 import { SliderHome } from "./slider-home";
-import { AuraPlus } from "./aura-plus";
-import { Blog } from "./blog";
 
-export const Home = (): ReactElement => {
+interface HomeProps {
+  banners: Banner[];
+  bestSellers: PerfumeCard[];
+  newPerfumes: PerfumeCard[];
+  designers: Designer[];
+  vibes: Vibe[];
+  posts: Post[];
+}
+
+export const Home = ({
+  banners,
+  bestSellers,
+  newPerfumes,
+  designers,
+  vibes,
+  posts,
+}: HomeProps): ReactElement => {
   const [searchValue, setSearchValue] = useState("");
   const router = useRouter();
-  const { data: banners = [], isLoading: bannersLoading } = useBanners();
-  const { data: perfumes = [], isLoading } = usePerfumes({ limit: 50 });
   const { ids: likedIds, toggle: toggleLike } = useFavorites();
 
   const handleSearch = (value: string) => {
@@ -44,24 +58,32 @@ export const Home = (): ReactElement => {
         />
         <FilterButton />
       </div>
-      <SliderHome banners={banners} loading={bannersLoading} />
-      <DesignerMarquee />
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl font-bold text-white">
+          Encuentra tu próximo perfume
+        </h1>
+        <p className="text-body text-sm">
+          Explora fragancias, notas y casas de perfumería.
+        </p>
+      </div>
+      <SliderHome banners={banners} loading={false} />
+      <DesignerMarquee designers={designers} />
       <GenderCards />
       <TrustBadges />
       <BestSellers
-        perfumes={perfumes}
-        isLoading={isLoading}
+        perfumes={bestSellers}
+        isLoading={false}
         likedIds={new Set(likedIds)}
         onLikeToggle={toggleLike}
       />
-      <FindYourVibe />
+      <FindYourVibe vibes={vibes} />
       <AuraPlus />
-      <Blog />
+      <Blog posts={posts} />
       <NewPerfumes
-        perfumes={perfumes}
+        perfumes={newPerfumes}
         likedIds={new Set(likedIds)}
         onLikeToggle={toggleLike}
-        isLoading={isLoading}
+        isLoading={false}
       />
     </div>
   );

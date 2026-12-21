@@ -1,6 +1,10 @@
 import { Prisma } from "@prisma/client";
 import { PaginationParams } from "@/modules/shared/types";
 
+export type PerfumeCard = Prisma.PerfumeGetPayload<{
+  include: { designer: true };
+}>;
+
 export type PerfumeWithRelations = Prisma.PerfumeGetPayload<{
   include: {
     decants: true;

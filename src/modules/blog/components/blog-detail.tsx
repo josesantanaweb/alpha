@@ -1,88 +1,74 @@
-"use client";
-
 import type { ReactElement } from "react";
 import Image from "next/image";
+import type { Post } from "@prisma/client";
 import { BackButton } from "@/modules/shared/components";
+import { Breadcrumbs } from "@/modules/shared/components/breadcrumbs";
 import { formatDate } from "@/modules/shared/utils/format-date";
-import { usePost } from "@/modules/blog/hooks/use-posts";
 
 interface BlogDetailProps {
-  slug: string;
+  post: Post;
 }
 
-const DetailSkeleton = (): ReactElement => (
-  <div className="flex animate-pulse flex-col gap-5">
-    <div className="h-56 w-full rounded-xl bg-white/5" />
-    <div className="flex flex-col gap-2 px-5">
-      <div className="h-6 w-3/4 rounded bg-white/10" />
-      <div className="h-3 w-1/4 rounded bg-white/5" />
-    </div>
-    <div className="flex flex-col gap-2 px-5">
-      {Array.from({ length: 6 }).map((_, i) => (
-        <div key={i} className="h-3 w-full rounded bg-white/5" />
-      ))}
-    </div>
-  </div>
-);
-
-export const BlogDetail = ({ slug }: BlogDetailProps): ReactElement => {
-  const { data: post, isLoading, isError } = usePost(slug);
-
+export const BlogDetail = ({ post }: BlogDetailProps): ReactElement => {
   return (
-    <div className="relative flex w-full flex-col pb-25">
+    <article className="relative flex w-full flex-col pb-25">
       <div className="flex items-center gap-3 p-5">
         <BackButton />
-        <h2 className="text-base font-semibold text-white">Artículo</h2>
+        <p className="text-base font-semibold text-white">Artículo</p>
       </div>
 
-      {isLoading && <DetailSkeleton />}
+      <div className="px-5 pb-2">
+        <Breadcrumbs
+          items={[
+            { label: "Inicio", href: "/" },
+            { label: "Blog", href: "/blog" },
+            { label: post.title },
+          ]}
+        />
+      </div>
 
-      {isError && (
-        <div className="flex flex-col items-center gap-3 px-5 py-12 text-center">
-          <p className="text-body text-sm">No pudimos cargar el artículo.</p>
-        </div>
-      )}
+      <div className="flex flex-col gap-5">
+        {post.image && (
+          <div className="relative h-56 w-full overflow-hidden">
+            <Image
+              src={post.image}
+              alt={post.title}
+              fill
+              sizes="100vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+        )}
 
-      {post && (
-        <div className="flex flex-col gap-5">
-          {post.image && (
-            <div className="relative h-56 w-full overflow-hidden">
-              <Image
-                src={post.image}
-                alt={post.title}
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
+        <div className="flex flex-col gap-4 px-5">
+          <div className="flex flex-col gap-1">
+            <h1 className="text-xl leading-snug font-bold text-white">
+              {post.title}
+            </h1>
+            <time
+              className="text-body text-sm italic"
+              dateTime={post.createdAt.toISOString()}
+            >
+              {formatDate(post.createdAt)}
+            </time>
+          </div>
+
+          {post.excerpt && (
+            <p className="text-body border-l-2 border-white/20 pl-3 text-sm font-medium italic">
+              {post.excerpt}
+            </p>
           )}
 
-          <div className="flex flex-col gap-4 px-5">
-            <div className="flex flex-col gap-1">
-              <h1 className="text-xl leading-snug font-bold text-white">
-                {post.title}
-              </h1>
-              <p className="text-body text-sm italic">
-                {formatDate(post.createdAt)}
+          <div className="flex flex-col gap-3">
+            {post.content.split("\n\n").map((paragraph, i) => (
+              <p key={i} className="text-body text-sm leading-relaxed">
+                {paragraph}
               </p>
-            </div>
-
-            {post.excerpt && (
-              <p className="text-body border-l-2 border-white/20 pl-3 text-sm font-medium italic">
-                {post.excerpt}
-              </p>
-            )}
-
-            <div className="flex flex-col gap-3">
-              {post.content.split("\n\n").map((paragraph, i) => (
-                <p key={i} className="text-body text-sm leading-relaxed">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
-      )}
-    </div>
+      </div>
+    </article>
   );
 };

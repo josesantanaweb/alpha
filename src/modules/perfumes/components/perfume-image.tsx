@@ -12,8 +12,10 @@ export const PerfumeImage = ({ src, alt }: PerfumeImageProps): ReactElement => (
       width={400}
       height={400}
       alt={alt}
-      src={src || "/images/versache.png"}
+      src={src || "/images/presentation.png"}
+      sizes="(max-width: 768px) 140px, 400px"
       className="h-full w-full object-cover"
+      priority
     />
   </div>
 );

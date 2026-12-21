@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { FilterButton, SearchInput } from "@/modules/shared/components";
 import { useFavorites } from "@/modules/favorites/hooks/use-favorites";
 import { PerfumeGrid } from "@/modules/perfumes/components/perfume-grid";
-import { usePerfumes } from "@/modules/perfumes/hooks/use-perfume-query";
+import type { PerfumeCard } from "@/modules/perfumes/types";
 
 interface ExplorerProps {
+  perfumes: PerfumeCard[];
+  total: number;
   search?: string;
   tag?: string;
   gender?: string;
@@ -19,6 +21,8 @@ interface ExplorerProps {
 }
 
 export const Explorer = ({
+  perfumes,
+  total,
   search,
   tag,
   gender,
@@ -72,18 +76,6 @@ export const Explorer = ({
     router.push(queryString ? `/explorer?${queryString}` : "/explorer");
   };
 
-  const { data: perfumes = [], isLoading } = usePerfumes({
-    search,
-    tag,
-    gender,
-    accord,
-    designer,
-    type,
-    priceMin: priceMin ? Number(priceMin) : undefined,
-    priceMax: priceMax ? Number(priceMax) : undefined,
-    limit: 50,
-  });
-
   return (
     <div className="relative flex w-full flex-col gap-5 p-5 pb-25">
       <div className="flex w-full items-center justify-between gap-3">
@@ -98,16 +90,14 @@ export const Explorer = ({
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <h5 className="text-lg font-semibold text-white">
-            {search ? `Resultados para "${search}"` : "Explorar"}
-          </h5>
-          <p className="text-body cursor-pointer text-sm">
-            {perfumes.length} perfumes
-          </p>
+          <h1 className="text-lg font-semibold text-white">
+            {search ? `Resultados para "${search}"` : "Explorar perfumes"}
+          </h1>
+          <p className="text-body cursor-pointer text-sm">{total} perfumes</p>
         </div>
         <PerfumeGrid
           perfumes={perfumes}
-          isLoading={isLoading}
+          isLoading={false}
           likedIds={new Set(likedIds)}
           onLikeToggle={toggleLike}
         />

@@ -1,17 +1,13 @@
 "use client";
 
 import type { ReactElement, ReactNode } from "react";
-import { Prisma } from "@prisma/client";
 import { EmptyState } from "@/modules/shared/components";
 import { cn } from "@/modules/shared/utils/cn";
+import type { PerfumeCard } from "../types";
 import { PerfumeBox, PerfumeBoxSkeleton } from "./perfume-box";
 
-type GridPerfume = Prisma.PerfumeGetPayload<{
-  include: { designer: true };
-}>;
-
 interface PerfumeGridProps {
-  perfumes: GridPerfume[];
+  perfumes: PerfumeCard[];
   isLoading: boolean;
   likedIds?: Set<string>;
   onLikeToggle?: (id: string) => void;

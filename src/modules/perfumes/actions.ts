@@ -1,13 +1,15 @@
 import "server-only";
-import { Perfume, Prisma } from "@prisma/client";
+import { OrderStatus, Perfume, Prisma } from "@prisma/client";
 import { db, isPrismaError } from "@/lib/db";
 import { ApiResult, PaginatedResult } from "@/modules/shared/types";
 import { CreatePerfumeSchema, UpdatePerfumeSchema } from "./schema";
 import {
   VoteCategory,
   type GetPerfumesParams,
+  type PerfumeCard,
   type PerfumeWithRelations,
 } from "./types";
+import { buildPerfumeWhere } from "./utils/where";
 
 export async function getAll(
   params: GetPerfumesParams = {}
@@ -16,51 +18,7 @@ export async function getAll(
   const offset = params.offset ?? 0;
 
   try {
-    const whereConditions: Prisma.PerfumeWhereInput = {};
-
-    if (params.search) {
-      whereConditions.name = { contains: params.search, mode: "insensitive" };
-    }
-
-    if (params.accord) {
-      whereConditions.accords = {
-        some: {
-          accord: { name: { equals: params.accord, mode: "insensitive" } },
-        },
-      };
-    }
-
-    if (params.designer) {
-      whereConditions.designer = {
-        name: { equals: params.designer, mode: "insensitive" },
-      };
-    }
-
-    if (params.tag) {
-      whereConditions.tags = {
-        some: { name: { equals: params.tag, mode: "insensitive" } },
-      };
-    }
-
-    if (params.gender) {
-      whereConditions.gender =
-        params.gender as Prisma.EnumGenderFilter["equals"];
-    }
-
-    if (params.type) {
-      whereConditions.type =
-        params.type as Prisma.EnumPerfumeTypeFilter["equals"];
-    }
-
-    if (params.priceMin || params.priceMax) {
-      whereConditions.price = {};
-      if (params.priceMin) {
-        whereConditions.price.gte = Number(params.priceMin);
-      }
-      if (params.priceMax) {
-        whereConditions.price.lte = Number(params.priceMax);
-      }
-    }
+    const whereConditions = buildPerfumeWhere(params);
 
     const [perfumes, total] = await Promise.all([
       db.perfume.findMany({
@@ -105,6 +63,143 @@ export async function getAll(
         error instanceof Error
           ? error.message
           : "Error al obtener los perfumes.",
+    };
+  }
+}
+
+export async function getCards(
+  params: GetPerfumesParams = {},
+  orderBy: Prisma.PerfumeOrderByWithRelationInput = { name: "asc" }
+): Promise<ApiResult<PaginatedResult<PerfumeCard>>> {
+  const limit = params.limit ?? 10;
+  const offset = params.offset ?? 0;
+
+  try {
+    const where = buildPerfumeWhere(params);
+    const [perfumes, total] = await Promise.all([
+      db.perfume.findMany({
+        where,
+        orderBy,
+        include: { designer: true },
+        take: limit,
+        skip: offset,
+      }),
+      db.perfume.count({ where }),
+    ]);
+    const nextOffset = offset + limit;
+
+    return {
+      success: true,
+      status: 200,
+      data: {
+        data: perfumes,
+        total,
+        limit,
+        offset,
+        nextPage: nextOffset < total ? nextOffset : null,
+      },
+    };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener las tarjetas de perfumes.",
+    };
+  }
+}
+
+export async function getBestSellingCards(
+  limit = 6
+): Promise<ApiResult<PerfumeCard[]>> {
+  try {
+    const sales = await db.orderItem.groupBy({
+      by: ["perfumeId"],
+      where: { order: { status: { not: OrderStatus.CANCELLED } } },
+      _sum: { quantity: true },
+      orderBy: { _sum: { quantity: "desc" } },
+      take: limit,
+    });
+
+    if (sales.length === 0) {
+      const featured = await getCards({ limit }, { rating: "desc" });
+      return featured.success
+        ? { success: true, status: 200, data: featured.data.data }
+        : featured;
+    }
+
+    const perfumeIds = sales.map((sale) => sale.perfumeId);
+    const [soldPerfumes, additionalPerfumes] = await Promise.all([
+      db.perfume.findMany({
+        where: { id: { in: perfumeIds } },
+        include: { designer: true },
+      }),
+      db.perfume.findMany({
+        where: { id: { notIn: perfumeIds } },
+        include: { designer: true },
+        orderBy: { rating: "desc" },
+        take: Math.max(limit - sales.length, 0),
+      }),
+    ]);
+    const perfumesById = new Map(
+      soldPerfumes.map((perfume) => [perfume.id, perfume])
+    );
+    const orderedPerfumes = perfumeIds.flatMap((id) => {
+      const perfume = perfumesById.get(id);
+      return perfume ? [perfume] : [];
+    });
+
+    return {
+      success: true,
+      status: 200,
+      data: [...orderedPerfumes, ...additionalPerfumes].slice(0, limit),
+    };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener los perfumes más vendidos.",
+    };
+  }
+}
+
+export async function getSimilarCards(
+  perfume: PerfumeWithRelations,
+  limit = 6
+): Promise<ApiResult<PerfumeCard[]>> {
+  try {
+    const accordIds = perfume.accords.map((accord) => accord.accordId);
+    const or: Prisma.PerfumeWhereInput[] = [
+      { designerId: perfume.designerId },
+      { type: perfume.type },
+      { gender: perfume.gender },
+    ];
+
+    if (accordIds.length > 0) {
+      or.push({ accords: { some: { accordId: { in: accordIds } } } });
+    }
+
+    const perfumes = await db.perfume.findMany({
+      where: { id: { not: perfume.id }, OR: or },
+      include: { designer: true },
+      orderBy: { rating: "desc" },
+      take: limit,
+    });
+
+    return { success: true, status: 200, data: perfumes };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener los perfumes similares.",
     };
   }
 }
@@ -199,6 +294,28 @@ export async function getBySlug(
       status: 500,
       message:
         error instanceof Error ? error.message : "Error interno del servidor.",
+    };
+  }
+}
+
+export async function getSitemapEntries(): Promise<
+  ApiResult<{ slug: string; image: string | null; updatedAt: Date }[]>
+> {
+  try {
+    const perfumes = await db.perfume.findMany({
+      select: { slug: true, image: true, updatedAt: true },
+      orderBy: { updatedAt: "desc" },
+    });
+
+    return { success: true, status: 200, data: perfumes };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener las URLs de los perfumes.",
     };
   }
 }

@@ -2,13 +2,17 @@
 
 import type { ReactElement } from "react";
 import Image from "next/image";
+import type { Designer } from "@prisma/client";
 import { motion } from "framer-motion";
-import { useDesigners } from "@/modules/designers/hooks/use-designers";
 
-export const DesignerMarquee = (): ReactElement | null => {
-  const { data: designer, isLoading } = useDesigners();
+interface DesignerMarqueeProps {
+  designers: Designer[];
+}
 
-  if (isLoading || !designer?.length) return null;
+export const DesignerMarquee = ({
+  designers,
+}: DesignerMarqueeProps): ReactElement | null => {
+  if (!designers.length) return null;
 
   return (
     <div className="relative overflow-hidden">
@@ -25,7 +29,7 @@ export const DesignerMarquee = (): ReactElement | null => {
           },
         }}
       >
-        {[...designer, ...designer].map((designer, index) => (
+        {[...designers, ...designers].map((designer, index) => (
           <div key={`${designer.id}-${index}`} className="w-12 shrink-0">
             <Image
               src={designer.image || "/images/versace.svg"}

@@ -7,8 +7,18 @@ import { motion } from "framer-motion";
 import { ROUTES } from "@/constants";
 
 const GENDERS = [
-  { image: "/images/men.png", alt: "men", label: "Hombre", param: "MALE" },
-  { image: "/images/women.png", alt: "women", label: "Mujer", param: "FEMALE" },
+  {
+    image: "/images/men.png",
+    alt: "Perfumes para hombre",
+    label: "Hombre",
+    param: "MALE",
+  },
+  {
+    image: "/images/women.png",
+    alt: "Perfumes para mujer",
+    label: "Mujer",
+    param: "FEMALE",
+  },
 ];
 
 export const GenderCards = (): ReactElement => {
@@ -37,8 +47,8 @@ export const GenderCards = (): ReactElement => {
             </motion.div>
           </div>
           <div className="pointer-events-none absolute top-0 right-0 z-20 flex h-full w-full flex-col items-center justify-center">
-            <h6 className="text-sm text-white">Perfume para</h6>
-            <h5 className="text-lg font-bold text-white">{gender.label}</h5>
+            <p className="text-sm text-white">Perfume para</p>
+            <p className="text-lg font-bold text-white">{gender.label}</p>
           </div>
         </Link>
       ))}

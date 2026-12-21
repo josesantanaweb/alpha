@@ -2,15 +2,11 @@
 
 import type { ReactElement } from "react";
 import Link from "next/link";
-import { Prisma } from "@prisma/client";
+import type { PerfumeCard } from "../types";
 import { PerfumeGrid } from "./perfume-grid";
 
-type SimilarPerfume = Prisma.PerfumeGetPayload<{
-  include: { designer: true };
-}>;
-
 interface SimilarProps {
-  perfumes: SimilarPerfume[];
+  perfumes: PerfumeCard[];
   isLoading: boolean;
   likedIds?: Set<string>;
   onLikeToggle?: (id: string) => void;
@@ -25,7 +21,7 @@ export const Similar = ({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h5 className="text-lg font-semibold text-white">Similares</h5>
+        <h2 className="text-lg font-semibold text-white">Similares</h2>
         <Link href="/explorer" className="text-body cursor-pointer text-sm">
           Ver todos
         </Link>
