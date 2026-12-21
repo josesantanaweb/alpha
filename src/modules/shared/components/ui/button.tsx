@@ -26,7 +26,7 @@ const buttonVariants = cva(
     defaultVariants: {
       variant: "primary",
       size: "lg",
-      fullWidth: true,
+      fullWidth: false,
     },
   }
 );

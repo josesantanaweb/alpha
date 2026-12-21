@@ -1,5 +1,6 @@
 import { WHATSAPP_NUMBER } from "@/constants";
 import type { OrderWithItems } from "@/modules/orders/types";
+import type { OrderStatus } from "@prisma/client";
 
 export const ORDER_TRACKING_STATUS: OrderWithItems["status"][] = [
   "PENDING",
@@ -7,6 +8,17 @@ export const ORDER_TRACKING_STATUS: OrderWithItems["status"][] = [
   "SHIPPED",
   "DELIVERED",
 ];
+
+export const orderStatusLabel = (status: OrderStatus): string => {
+  const labels: Record<OrderStatus, string> = {
+    PENDING: "Pendiente",
+    CONFIRMED: "Confirmado",
+    SHIPPED: "En camino",
+    DELIVERED: "Entregado",
+    CANCELLED: "Cancelado",
+  };
+  return labels[status];
+};
 
 export const paymentLabel = (method: string): string => {
   const labels: Record<string, string> = {
