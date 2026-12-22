@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Header } from "./header";
 
-vi.mock("@/modules/shared/components/cart-button", () => ({
+vi.mock("@/modules/cart/components/cart-button", () => ({
   CartButton: () => <button type="button" aria-label="Ver carrito" />,
 }));
 

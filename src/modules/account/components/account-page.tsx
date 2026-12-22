@@ -3,10 +3,10 @@
 import type { ReactElement } from "react";
 import { ACCOUNT_HELP_MENU, ACCOUNT_MANAGER_MENU } from "@/constants";
 import { logout } from "@/lib/api/auth";
-import { SocialLinks } from "@/modules/shared/components";
 import { AccountHeader } from "./account-header";
 import { AccountMenuItem } from "./account-menu-item";
 import { AccountMenuSection } from "./account-menu-section";
+import { SocialLinks } from "./social-links";
 
 export const Account = (): ReactElement => {
   const handleLogout = () => {

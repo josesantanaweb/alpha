@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type ReactElement } from "react";
 import { BOTTLE_ML } from "@/constants";
-import { AddToCart, Rating, TopBar } from "@/modules/shared/components";
-import { Breadcrumbs } from "@/modules/shared/components/breadcrumbs";
+import { Rating, TopBar } from "@/modules/shared/components";
+import { Breadcrumbs } from "@/modules/shared/components/navigation/breadcrumbs";
 import { useApp } from "@/modules/shared/stores";
 import { formatPrice, getGenderLabel } from "@/modules/shared/utils";
 import { Accords } from "@/modules/accords/components";
@@ -12,6 +12,7 @@ import { useFavorites } from "@/modules/favorites/hooks";
 import { RatingSummary } from "@/modules/reviews/components";
 import type { PerfumeCard, PerfumeWithRelations } from "../types";
 import { AboutPerfume } from "./about-perfume";
+import { AddToCart } from "./add-to-cart";
 import { Experience } from "./experience";
 import { Notes } from "./notes";
 import { PerfumeImage } from "./perfume-image";

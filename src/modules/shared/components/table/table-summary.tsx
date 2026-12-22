@@ -14,7 +14,7 @@ export const TableSummary = ({
   label,
 }: TableSummaryProps): ReactElement => (
   <p className="text-sm text-white">
-    Mostrando {totalRows === 0 ? "0" : `${startRow}-${endRow}`} de{" "}
-    {totalRows} {label}
+    Mostrando {totalRows === 0 ? "0" : `${startRow}-${endRow}`} de {totalRows}{" "}
+    {label}
   </p>
 );

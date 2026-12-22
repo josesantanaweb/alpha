@@ -8,3 +8,4 @@ export * from "./cart-checkout-panel";
 export * from "./cart-item";
 export * from "./cart-progress";
 export * from "./quantity-stepper";
+export * from "./cart-button";

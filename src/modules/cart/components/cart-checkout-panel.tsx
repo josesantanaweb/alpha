@@ -1,8 +1,8 @@
 "use client";
 
 import type { ReactElement } from "react";
-import { OrderSummary } from "@/modules/shared/components/order-summary";
 import { Button } from "@/modules/shared/components/ui";
+import { OrderSummary } from "@/modules/orders/components/order-summary";
 import { DiscountCodeForm } from "./discount-code-form";
 
 type CartCheckoutPanelProps = {

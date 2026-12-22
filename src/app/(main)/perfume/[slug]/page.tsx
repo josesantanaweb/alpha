@@ -1,7 +1,7 @@
 import { cache, type ReactElement } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { JsonLd } from "@/modules/shared/components/json-ld";
+import { JsonLd } from "@/modules/shared/components/seo/json-ld";
 import { getAbsoluteUrl } from "@/modules/shared/utils/absolute-url";
 import { getBySlug, getSimilarCards } from "@/modules/perfumes/actions";
 import { Perfume } from "@/modules/perfumes/components";

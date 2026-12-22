@@ -1,13 +1,10 @@
 "use client";
 
 import { ReactElement, useState } from "react";
-import {
-  EmptyState,
-  FilterButton,
-  SearchInput,
-} from "@/modules/shared/components";
+import { EmptyState, SearchInput } from "@/modules/shared/components";
 import { useFavorites } from "@/modules/favorites/hooks/use-favorites";
 import { PerfumeGrid } from "@/modules/perfumes/components";
+import { FilterButton } from "@/modules/perfumes/components/filters/filter-button";
 
 export const Favorites = (): ReactElement => {
   const { perfumes, ids, toggle, isLoading } = useFavorites();

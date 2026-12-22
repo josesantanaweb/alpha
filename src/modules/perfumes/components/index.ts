@@ -14,3 +14,4 @@ export * from "./perfume-image";
 export * from "./similar";
 export * from "./size-option";
 export * from "./size-selector";
+export * from "./add-to-cart";

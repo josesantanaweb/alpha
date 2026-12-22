@@ -76,9 +76,13 @@ src/modules/<name>/
 ```
 shared/
   components/
-    ui/         ← primitives: Button, Input, Logo, Badge, Modal, Skeleton
-    layout/     ← AppLayout, Header, BottomNav
-    *.tsx       ← reusable generic components: CategoryButton, LikeButton, Rating, etc.
+    ui/          ← primitives and reusable controls: Button, Input, SearchInput, Rating
+    layout/      ← AppLayout, Header, BottomNav
+    navigation/  ← Breadcrumbs, BackButton
+    feedback/    ← EmptyState, CollapsibleSection
+    table/       ← TablePagination, TableSummary
+    providers/   ← QueryProvider
+    seo/         ← JsonLd, OgImageCard
   hooks/        ← technical hooks: useDebounce, useIntersectionObserver
   stores/       ← global UI state: useUIStore (drawer, modal open/close)
   types/        ← global TypeScript types: ApiResult<T>, PaginationParams

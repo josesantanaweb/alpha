@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu } from "lucide-react";
 import { ROUTES } from "@/constants";
-import { CartButton } from "@/modules/shared/components/cart-button";
 import { Logo } from "@/modules/shared/components/ui/logo";
+import { CartButton } from "@/modules/cart/components/cart-button";
 
 const MENU_ITEMS = [
   { label: "Inicio", href: ROUTES.HOME },

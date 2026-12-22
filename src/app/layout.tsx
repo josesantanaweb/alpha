@@ -7,8 +7,8 @@ import {
   SITE_SHORT_NAME,
   SITE_URL,
 } from "@/constants";
-import { JsonLd } from "@/modules/shared/components/json-ld";
-import { QueryProvider } from "@/modules/shared/components/query-provider";
+import { QueryProvider } from "@/modules/shared/components/providers/query-provider";
+import { JsonLd } from "@/modules/shared/components/seo/json-ld";
 import { getAbsoluteUrl } from "@/modules/shared/utils/absolute-url";
 import { AuthInitializer } from "@/modules/auth/components/auth-initializer";
 import { PushNotificationManager } from "@/modules/push/components/push-notification-manager";

@@ -2,9 +2,9 @@
 
 import { useState, type ReactElement } from "react";
 import { Share } from "lucide-react";
-import { BackButton } from "@/modules/shared/components/back-button";
-import { CartButton } from "@/modules/shared/components/cart-button";
+import { BackButton } from "@/modules/shared/components/navigation/back-button";
 import { sharePage } from "@/modules/shared/utils/share-page";
+import { CartButton } from "@/modules/cart/components/cart-button";
 
 interface TopBarProps {
   title?: string;

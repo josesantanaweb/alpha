@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AuthGuard } from "@/modules/shared/components/auth-guard";
+import { AuthGuard } from "@/modules/auth/components/auth-guard";
 import { OrdersPage } from "@/modules/orders/components";
 
 export const metadata: Metadata = {

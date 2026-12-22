@@ -8,3 +8,4 @@ export * from "./review-card-skeleton";
 export * from "./review-form";
 export * from "./review-sort-menu";
 export * from "./review-list";
+export * from "./helpful-button";

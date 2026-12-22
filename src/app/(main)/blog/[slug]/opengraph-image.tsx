@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { OgImageCard } from "@/modules/shared/components/og-image-card";
+import { OgImageCard } from "@/modules/shared/components/seo/og-image-card";
 import { getBySlug } from "@/modules/blog/actions";
 
 export const alt = "Artículo del blog de Aura";

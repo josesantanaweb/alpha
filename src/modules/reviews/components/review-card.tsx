@@ -2,14 +2,11 @@
 
 import type { ReactElement } from "react";
 import { Pencil, Trash2 } from "lucide-react";
-import {
-  Avatar,
-  HelpfulButton,
-  StarRating,
-} from "@/modules/shared/components";
+import { Avatar, StarRating } from "@/modules/shared/components";
 import { formatRelativeDate } from "@/modules/shared/utils";
 import { useDeleteReview, useVoteReview } from "../hooks";
 import type { ReviewWithVote } from "../types";
+import { HelpfulButton } from "./helpful-button";
 
 interface ReviewCardProps {
   review?: ReviewWithVote;
@@ -56,7 +53,7 @@ export const ReviewCard = ({
             <div className="flex flex-col gap-1">
               <h4 className="text-sm font-semibold text-white">{userName}</h4>
 
-              <p className="text-body text-xs mb-1">{dateStr}</p>
+              <p className="text-body mb-1 text-xs">{dateStr}</p>
 
               <StarRating value={rating} size={14} />
             </div>
@@ -85,7 +82,7 @@ export const ReviewCard = ({
       <div className="flex flex-col gap-3 pl-14">
         <div className="flex flex-col gap-1">
           <h5 className="text-base font-semibold text-white">{title}</h5>
-          <p className="text-body text-sm mb-2">{comment}</p>
+          <p className="text-body mb-2 text-sm">{comment}</p>
           <div className="flex items-center gap-3">
             <HelpfulButton
               direction="up"

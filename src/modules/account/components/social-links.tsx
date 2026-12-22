@@ -11,7 +11,7 @@ export const SocialLinks = (): ReactElement => (
         target="_blank"
         rel="noopener noreferrer"
         aria-label={link.label}
-        className="bg-surface border-stroke hover:bg-surface/80 flex h-10 w-10 items-center justify-center rounded-full border transition-colors cursor-pointer"
+        className="bg-surface border-stroke hover:bg-surface/80 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition-colors"
       >
         <Image
           src={link.image}

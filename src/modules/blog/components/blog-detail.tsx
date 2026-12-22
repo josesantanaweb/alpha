@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import Image from "next/image";
 import type { Post } from "@prisma/client";
 import { BackButton } from "@/modules/shared/components";
-import { Breadcrumbs } from "@/modules/shared/components/breadcrumbs";
+import { Breadcrumbs } from "@/modules/shared/components/navigation/breadcrumbs";
 import { formatDate } from "@/modules/shared/utils/format-date";
 
 interface BlogDetailProps {

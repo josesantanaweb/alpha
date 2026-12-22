@@ -2,7 +2,7 @@
 
 import { useState, type ReactElement } from "react";
 import { SlidersHorizontal } from "lucide-react";
-import { FilterSheet } from "@/modules/perfumes/components/filters/filter-sheet";
+import { FilterSheet } from "./filter-sheet";
 
 export const FilterButton = (): ReactElement => {
   const [open, setOpen] = useState(false);

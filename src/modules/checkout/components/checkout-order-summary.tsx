@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
-import { OrderSummary } from "@/modules/shared/components/order-summary";
 import type { CartItemData } from "@/modules/cart/types";
+import { OrderSummary } from "@/modules/orders/components/order-summary";
 import { DeliveryMethod } from "../types";
 import { OrderItemSummary } from "./order-item-summary";
 

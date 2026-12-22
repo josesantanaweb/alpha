@@ -10,3 +10,8 @@ export * from "./checkbox";
 export * from "./radio-option";
 export * from "./textarea";
 export * from "./date-picker";
+export * from "./search-input";
+export * from "./like-button";
+export * from "./rating";
+export * from "./star-rating";
+export * from "./size-badge";

@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { OgImageCard } from "@/modules/shared/components/og-image-card";
+import { OgImageCard } from "@/modules/shared/components/seo/og-image-card";
 import { getBySlug } from "@/modules/perfumes/actions";
 
 export const alt = "Perfume de Aura";

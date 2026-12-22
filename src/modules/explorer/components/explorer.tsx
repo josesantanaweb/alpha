@@ -2,8 +2,9 @@
 
 import { useState, type ReactElement } from "react";
 import { useRouter } from "next/navigation";
-import { FilterButton, SearchInput } from "@/modules/shared/components";
+import { SearchInput } from "@/modules/shared/components";
 import { useFavorites } from "@/modules/favorites/hooks/use-favorites";
+import { FilterButton } from "@/modules/perfumes/components/filters/filter-button";
 import { PerfumeGrid } from "@/modules/perfumes/components/perfume-grid";
 import type { PerfumeCard } from "@/modules/perfumes/types";
 

@@ -7,11 +7,11 @@ const { sharePage } = vi.hoisted(() => ({
   sharePage: vi.fn(),
 }));
 
-vi.mock("@/modules/shared/components/back-button", () => ({
+vi.mock("@/modules/shared/components/navigation/back-button", () => ({
   BackButton: () => <button type="button" aria-label="Volver" />,
 }));
 
-vi.mock("@/modules/shared/components/cart-button", () => ({
+vi.mock("@/modules/cart/components/cart-button", () => ({
   CartButton: () => <button type="button" aria-label="Ver carrito" />,
 }));
 
