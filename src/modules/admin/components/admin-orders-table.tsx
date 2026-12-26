@@ -162,7 +162,9 @@ const columns = helper.columns([
   helper.display({
     id: "actions",
     header: "Acción",
-    cell: ({ row }) => <AdminRowActions order={row.original} />,
+    cell: ({ row }) => (
+      <AdminRowActions item={row.original} ariaLabel="Opciones de la orden" />
+    ),
   }),
 ]);
 
@@ -193,26 +195,23 @@ export const AdminOrdersTable = ({
     []
   );
 
-  const filteredOrders = useMemo(
-    () => {
-      let result = orders;
+  const filteredOrders = useMemo(() => {
+    let result = orders;
 
-      if (statusFilter) {
-        result = result.filter((order) => order.status === statusFilter);
-      }
+    if (statusFilter) {
+      result = result.filter((order) => order.status === statusFilter);
+    }
 
-      if (dateFilter) {
-        const filterDate = new Date(dateFilter);
-        result = result.filter((order) => {
-          const orderDate = new Date(order.createdAt);
-          return orderDate.toDateString() === filterDate.toDateString();
-        });
-      }
+    if (dateFilter) {
+      const filterDate = new Date(dateFilter);
+      result = result.filter((order) => {
+        const orderDate = new Date(order.createdAt);
+        return orderDate.toDateString() === filterDate.toDateString();
+      });
+    }
 
-      return result;
-    },
-    [orders, statusFilter, dateFilter]
-  );
+    return result;
+  }, [orders, statusFilter, dateFilter]);
 
   const table = useTable({
     features,

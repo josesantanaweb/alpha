@@ -67,6 +67,26 @@ export async function getAll(
   }
 }
 
+export async function getAdminList(): Promise<ApiResult<PerfumeCard[]>> {
+  try {
+    const perfumes = await db.perfume.findMany({
+      include: { designer: true },
+      orderBy: { createdAt: "desc" },
+    });
+
+    return { success: true, status: 200, data: perfumes };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener los perfumes para administración.",
+    };
+  }
+}
+
 export async function getCards(
   params: GetPerfumesParams = {},
   orderBy: Prisma.PerfumeOrderByWithRelationInput = { name: "asc" }

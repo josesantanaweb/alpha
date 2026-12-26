@@ -1,19 +1,19 @@
 "use client";
 
-import type { OrderStatus } from "@prisma/client";
+import type { Gender, OrderStatus, PerfumeType } from "@prisma/client";
 import {
   Boxes,
   CreditCard,
   FolderKanban,
+  Gift,
   LayoutDashboard,
   ListTree,
   LogOut,
   ShoppingBag,
-  Users,
-  Truck,
-  Gift,
-  type LucideIcon,
   Ticket,
+  Truck,
+  Users,
+  type LucideIcon,
 } from "lucide-react";
 import { ROUTES } from "@/constants";
 import { useAuth } from "@/modules/auth/store";
@@ -26,6 +26,17 @@ export interface AdminOrderRow {
   contactName: string;
   createdAt: string;
   status: OrderStatus;
+}
+
+export interface AdminPerfumeRow {
+  id: string;
+  image: string | null;
+  name: string;
+  designer: string;
+  type: PerfumeType;
+  gender: Gender;
+  price: number;
+  stock: number;
 }
 
 export interface SubmenuItem {
