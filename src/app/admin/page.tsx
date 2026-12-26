@@ -1,15 +1,31 @@
-import { AdminOrdersTable } from "@/modules/admin/components";
-import { toAdminOrderRows } from "@/modules/admin/utils";
+import { AdminDashboard } from "@/modules/admin/components";
+import { toAdminOrderRows, toAdminPerfumeRows } from "@/modules/admin/utils";
 import { getAllOrders } from "@/modules/orders/actions";
+import { getAdminList } from "@/modules/perfumes/actions";
 
 export default async function AdminPage() {
-  const result = await getAllOrders();
+  const [ordersResult, perfumesResult] = await Promise.all([
+    getAllOrders(),
+    getAdminList(),
+  ]);
 
-  console.log('result', result)
-
-  if (!result.success) {
-    return <p className="text-body text-xs">Error al cargar las órdenes.</p>;
+  if (!ordersResult.success || !perfumesResult.success) {
+    return (
+      <div className="border-stroke bg-surface rounded-xl border px-6 py-10 text-center">
+        <h1 className="text-lg font-semibold text-white">
+          No pudimos cargar el resumen
+        </h1>
+        <p className="mt-2 text-sm text-white/45">
+          Inténtalo de nuevo para consultar la actividad de la tienda.
+        </p>
+      </div>
+    );
   }
 
-  return <AdminOrdersTable orders={toAdminOrderRows(result.data ?? [])} />;
+  return (
+    <AdminDashboard
+      orders={toAdminOrderRows(ordersResult.data ?? [])}
+      perfumes={toAdminPerfumeRows(perfumesResult.data ?? [])}
+    />
+  );
 }

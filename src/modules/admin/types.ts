@@ -1,6 +1,11 @@
 "use client";
 
-import type { Gender, OrderStatus, PerfumeType } from "@prisma/client";
+import type {
+  Currency,
+  Gender,
+  OrderStatus,
+  PerfumeType,
+} from "@prisma/client";
 import {
   Boxes,
   CreditCard,
@@ -26,6 +31,30 @@ export interface AdminOrderRow {
   contactName: string;
   createdAt: string;
   status: OrderStatus;
+  total: number;
+  currency: Currency;
+}
+
+export interface AdminDashboardSummary {
+  totalRevenue: number;
+  totalOrders: number;
+  deliveredOrders: number;
+  pendingOrders: number;
+  totalPerfumes: number;
+  lowStockPerfumes: number;
+}
+
+export interface AdminMonthlySale {
+  key: string;
+  label: string;
+  fullLabel: string;
+  total: number;
+}
+
+export interface AdminOrderStatusSummary {
+  status: OrderStatus;
+  count: number;
+  percentage: number;
 }
 
 export interface AdminPerfumeRow {

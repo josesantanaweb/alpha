@@ -10,5 +10,7 @@ export function toAdminOrderRows(orders: OrderWithItems[]): AdminOrderRow[] {
     contactName: order.contactName,
     createdAt: order.createdAt.toISOString(),
     status: order.status,
+    total: Number(order.total),
+    currency: order.currency,
   }));
 }

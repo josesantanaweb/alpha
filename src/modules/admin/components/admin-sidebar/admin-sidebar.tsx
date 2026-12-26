@@ -3,7 +3,7 @@
 import { useState, type ReactElement } from "react";
 import clsx from "clsx";
 import { useAdminStore } from "@/modules/shared/stores/use-admin-store";
-import { LOGOUT_ITEM, MENU, filterMenuByRole, useRole } from "../../types";
+import { filterMenuByRole, LOGOUT_ITEM, MENU, useRole } from "../../types";
 import { AdminBrand } from "../admin-brand";
 import { AdminSidebarMenu } from "./admin-sidebar-menu";
 
@@ -31,8 +31,8 @@ export const AdminSidebar = (): ReactElement => {
   return (
     <aside
       className={clsx(
-        "bg-surface sticky top-0 hidden h-screen shrink-0 transition-all duration-300 md:flex md:flex-col",
-        collapseSidebar ? "w-20" : "w-60"
+        "h-100vh bg-surface sticky top-0 mr-0 hidden shrink-0 flex-col overflow-hidden shadow-xl shadow-black/10 backdrop-blur transition-[width] duration-300 md:flex",
+        collapseSidebar ? "w-20" : "w-64"
       )}
     >
       <AdminBrand collapse={collapseSidebar} />

@@ -1,5 +1,19 @@
+import type { OrderStatus } from "@prisma/client";
+
 export const ADMIN_ALL_FILTER_VALUE = "ALL";
 export const ADMIN_DEFAULT_PAGE_SIZE = 10;
+export const ADMIN_DASHBOARD_SALES_MONTHS = 6;
+export const ADMIN_DASHBOARD_RECENT_ORDERS_LIMIT = 5;
+export const ADMIN_DASHBOARD_LOW_STOCK_LIMIT = 4;
+export const ADMIN_LOW_STOCK_THRESHOLD = 5;
+
+export const ADMIN_ORDER_STATUSES = [
+  "PENDING",
+  "CONFIRMED",
+  "SHIPPED",
+  "DELIVERED",
+  "CANCELLED",
+] satisfies OrderStatus[];
 
 export const ADMIN_PAGE_SIZE_OPTIONS = [
   { value: "5", label: "5" },

@@ -15,13 +15,13 @@ export const AdminSidebarToggle = ({
   return (
     <button
       type="button"
-      title="Menu"
-      aria-label="Menu"
+      title="Alternar menú"
+      aria-label="Alternar menú"
       aria-expanded={isExpanded}
       onClick={onToggle}
-      className="text-body hover:text-white w-9 flex h-9 cursor-pointer items-center justify-center transition-colors border border-stroke rounded-lg"
+      className="border-stroke text-body hover:text-foreground focus-visible:outline-foreground flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border bg-white/2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
     >
-      <Menu size={18} />
+      <Menu size={18} aria-hidden="true" />
     </button>
   );
 };

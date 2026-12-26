@@ -18,7 +18,7 @@ export const AdminNavbar = (): ReactElement => {
   return (
     <nav
       aria-label="Navegación administrativa"
-      className="bg-surface flex h-15 w-full items-center justify-between gap-4 px-5 backdrop-blur lg:px-6"
+      className="flex h-15 w-full items-center justify-between bg-surface gap-4 px-5 backdrop-blur lg:px-6"
     >
       <AdminSidebarToggle isExpanded={!collapseSidebar} onToggle={toggleSidebar} />
       <div className="flex items-center gap-6">

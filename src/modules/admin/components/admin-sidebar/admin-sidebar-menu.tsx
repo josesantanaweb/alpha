@@ -20,10 +20,15 @@ export const AdminSidebarMenu = ({
   logoutItem,
 }: AdminSidebarMenuProps): ReactElement => {
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex flex-1 flex-col items-center">
-        <nav aria-label="Navegación administrativa" className="w-full pt-4">
-          <ul className="flex w-full flex-col items-center gap-1">
+    <div className="flex min-h-0 flex-1 flex-col px-3 pt-5 pb-4">
+      <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto">
+        {!isCollapse && (
+          <p className="text-body mb-3 px-3 text-[10px] font-semibold tracking-[0.18em] uppercase">
+            Menú
+          </p>
+        )}
+        <nav aria-label="Navegación administrativa" className="w-full">
+          <ul className="flex w-full flex-col items-center gap-1.5">
             {menuItems.map((item) => (
               <AdminSidebarItem
                 key={item.label}
@@ -36,7 +41,7 @@ export const AdminSidebarMenu = ({
           </ul>
         </nav>
       </div>
-      <ul className="w-full px-2 pb-5">
+      <ul className="border-stroke mt-4 w-full border-t pt-4">
         <AdminSidebarItem
           item={logoutItem}
           isOpen={false}
