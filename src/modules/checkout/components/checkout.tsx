@@ -7,7 +7,9 @@ import { TopBar } from "@/modules/shared/components/layout";
 import { Button } from "@/modules/shared/components/ui";
 import { useApp } from "@/modules/shared/stores";
 import { useAuth } from "@/modules/auth/store";
+import { DiscountCodeForm } from "@/modules/cart/components/discount-code-form";
 import { useCart } from "@/modules/cart/hooks";
+import { calculateCouponDiscount } from "@/modules/coupons/utils";
 import { useCreateOrder } from "../hooks/use-create-order";
 import {
   DeliveryMethod,
@@ -28,7 +30,7 @@ export const Checkout = (): ReactElement => {
   const { setHideBottomNav } = useApp();
   const user = useAuth((s) => s.user);
   const isLoading = useAuth((s) => s.isLoading);
-  const { items, isLoading: cartLoading } = useCart();
+  const { items, appliedCoupon, isLoading: cartLoading } = useCart();
   const { mutate: createOrder, isPending, isError, error } = useCreateOrder();
 
   const [formData, setFormData] = useState<CheckoutFormData>(INITIAL_FORM);
@@ -51,21 +53,26 @@ export const Checkout = (): ReactElement => {
     (acc, item) => acc + item.perfume.originalPrice * item.quantity,
     0
   );
-  const discount = items.reduce((acc, item) => {
+  const productDiscount = items.reduce((acc, item) => {
     const savings = Math.max(
       item.perfume.originalPrice - item.perfume.price,
       0
     );
     return acc + savings * item.quantity;
   }, 0);
-  const itemsTotal = subtotal - discount;
+  const itemsTotal = subtotal - productDiscount;
+  const couponDiscount = appliedCoupon
+    ? calculateCouponDiscount(appliedCoupon, itemsTotal)
+    : 0;
+  const discountedTotal = itemsTotal - couponDiscount;
+  const discount = productDiscount + couponDiscount;
   const isDelivery = formData.deliveryMethod === DeliveryMethod.DELIVERY;
   const shipping = isDelivery
-    ? itemsTotal >= FREE_SHIPPING_THRESHOLD
+    ? discountedTotal >= FREE_SHIPPING_THRESHOLD
       ? 0
       : SHIPPING_FEE
     : 0;
-  const total = itemsTotal + shipping;
+  const total = discountedTotal + shipping;
 
   const isFormValid = (() => {
     if (!formData.firstName.trim()) return false;
@@ -125,6 +132,7 @@ export const Checkout = (): ReactElement => {
     createOrder(
       {
         ...formData,
+        couponCode: appliedCoupon?.code,
         items: items.map((i) => ({
           perfumeId: i.perfumeId,
           decantId: i.perfume.decantId ?? undefined,
@@ -136,15 +144,16 @@ export const Checkout = (): ReactElement => {
         total,
       },
       {
-        onSuccess: () => {
+        onSuccess: ({ order }) => {
           setWhatsappUrl(
             buildWhatsAppUrl({
               form: formData,
               items,
-              subtotal,
-              discount,
-              shipping,
-              total,
+              subtotal: Number(order.subtotal),
+              discount: Number(order.discount),
+              couponCode: order.couponCode ?? undefined,
+              shipping: Number(order.shipping),
+              total: Number(order.total),
             })
           );
           setSuccessOpen(true);
@@ -195,6 +204,7 @@ export const Checkout = (): ReactElement => {
       </div>
 
       <div className="flex flex-col gap-3">
+        <DiscountCodeForm subtotal={itemsTotal} />
         <CheckoutOrderSummary
           items={items}
           subtotal={subtotal}

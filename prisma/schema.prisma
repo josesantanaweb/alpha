@@ -274,11 +274,31 @@ model CartItem {
   createdAt DateTime @default(now())
 }
 
+model Coupon {
+  id          String       @id @default(uuid())
+  code        String       @unique @db.VarChar(50)
+  type        DiscountType @default(PERCENTAGE)
+  value       Decimal      @db.Decimal(10, 2)
+  minPurchase Decimal?     @db.Decimal(10, 2)
+  maxUses     Int?
+  usedCount   Int          @default(0)
+  expiresAt   DateTime?
+  isActive    Boolean      @default(true)
+  orders      Order[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
 model Order {
   id     String      @id @default(uuid())
   userId String
   user   User        @relation(fields: [userId], references: [id])
   status OrderStatus @default(PENDING)
+
+  couponId       String?
+  coupon         Coupon? @relation(fields: [couponId], references: [id], onDelete: SetNull)
+  couponCode     String? @db.VarChar(50)
+  couponDiscount Decimal @default(0) @db.Decimal(10, 2)
 
   deliveryMethod DeliveryMethod @default(DELIVERY)
   currency       Currency       @default(VES)
@@ -300,6 +320,8 @@ model Order {
   items     OrderItem[]
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
+
+  @@index([couponId])
 }
 
 model OrderItem {
@@ -355,6 +377,11 @@ model UserVote {
   perfume Perfume @relation(fields: [perfumeId], references: [id], onDelete: Cascade)
 
   @@unique([userId, perfumeId, category])
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED
 }
 
 enum OrderStatus {

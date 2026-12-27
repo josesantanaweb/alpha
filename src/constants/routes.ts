@@ -27,6 +27,8 @@ export const API_ROUTES = {
   DESIGNERS: "/api/designers",
   NOTES: "/api/notes",
   DECANTS: "/api/decants",
+  COUPONS: "/api/coupons",
+  COUPON_VALIDATE: "/api/coupons/validate",
   UPLOADS: "/api/uploads",
   TAGS: "/api/tags",
   VIBES: "/api/vibes",

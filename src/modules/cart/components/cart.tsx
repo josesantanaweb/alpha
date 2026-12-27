@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FREE_SHIPPING_THRESHOLD, ROUTES, SHIPPING_FEE } from "@/constants";
 import { EmptyState } from "@/modules/shared/components";
 import { useApp } from "@/modules/shared/stores/use-ui-store";
+import { calculateCouponDiscount } from "@/modules/coupons/utils";
 import { useCart } from "../hooks/use-cart";
 import { CartCheckoutPanel } from "./cart-checkout-panel";
 import { CartHeader } from "./cart-header";
@@ -15,23 +16,36 @@ import { CartProgress } from "./cart-progress";
 export const Cart = (): ReactElement => {
   const router = useRouter();
   const { setCartDrawerOpen } = useApp();
-  const { items, isLoading, isLoggedIn, increase, decrease, remove } =
-    useCart();
+  const {
+    items,
+    appliedCoupon,
+    isLoading,
+    isLoggedIn,
+    increase,
+    decrease,
+    remove,
+  } = useCart();
 
   const subtotal = items.reduce(
     (acc, item) => acc + item.perfume.originalPrice * item.quantity,
     0
   );
-  const discount = items.reduce((acc, item) => {
+  const productDiscount = items.reduce((acc, item) => {
     const savings = Math.max(
       item.perfume.originalPrice - item.perfume.price,
       0
     );
     return acc + savings * item.quantity;
   }, 0);
-  const itemsTotal = subtotal - discount;
-  const shipping = itemsTotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
-  const total = itemsTotal + shipping;
+  const itemsTotal = subtotal - productDiscount;
+  const couponDiscount = appliedCoupon
+    ? calculateCouponDiscount(appliedCoupon, itemsTotal)
+    : 0;
+  const discountedTotal = itemsTotal - couponDiscount;
+  const discount = productDiscount + couponDiscount;
+  const shipping =
+    discountedTotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+  const total = discountedTotal + shipping;
 
   const handleCheckout = () => {
     setCartDrawerOpen(false);
@@ -56,7 +70,7 @@ export const Cart = (): ReactElement => {
       <CartHeader />
       <div className="flex min-h-0 flex-1 flex-col gap-5">
         <CartProgress
-          currentTotal={itemsTotal}
+          currentTotal={discountedTotal}
           freeShippingThreshold={FREE_SHIPPING_THRESHOLD}
         />
 
@@ -89,6 +103,7 @@ export const Cart = (): ReactElement => {
         <div className="shrink-0">
           <CartCheckoutPanel
             subtotal={subtotal}
+            itemsTotal={itemsTotal}
             discount={discount}
             shipping={shipping}
             total={total}

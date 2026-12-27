@@ -1,5 +1,7 @@
 export { AdminAccordFormModal } from "./admin-accord-form-modal";
 export { AdminAccordsManager } from "./admin-accords-manager";
+export { AdminCouponFormModal } from "./admin-coupon-form-modal";
+export { AdminCouponsManager } from "./admin-coupons-manager";
 export { AdminBrand } from "./admin-brand";
 export { AdminDesignerFormModal } from "./admin-designer-form-modal";
 export { AdminDesignersManager } from "./admin-designers-manager";

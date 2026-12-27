@@ -7,6 +7,7 @@ import { DiscountCodeForm } from "./discount-code-form";
 
 type CartCheckoutPanelProps = {
   subtotal: number;
+  itemsTotal: number;
   discount: number;
   shipping: number;
   total: number;
@@ -15,6 +16,7 @@ type CartCheckoutPanelProps = {
 
 export const CartCheckoutPanel = ({
   subtotal,
+  itemsTotal,
   discount,
   shipping,
   total,
@@ -22,9 +24,7 @@ export const CartCheckoutPanel = ({
 }: CartCheckoutPanelProps): ReactElement => {
   return (
     <div className="border-stroke flex flex-col gap-3 border-t pt-5">
-      <DiscountCodeForm
-        onApply={(code) => console.log("Código aplicado:", code)}
-      />
+      <DiscountCodeForm subtotal={itemsTotal} />
       <OrderSummary
         subtotal={subtotal}
         discount={discount}

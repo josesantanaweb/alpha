@@ -1,4 +1,5 @@
 <!-- BEGIN:nextjs-agent-rules -->
+
 # This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
@@ -6,13 +7,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Commands
 
-| Command | Purpose |
-|---|---|
-| `pnpm dev` | Dev server on :3000 |
-| `pnpm build` | Production build (TypeScript + lint check) |
-| `pnpm lint` | ESLint — next/core-web-vitals + typescript + prettier |
-| `pnpm prisma db push` | Sync Prisma schema → local PostgreSQL (no migrations) |
-| `npx tsx ./prisma/seed.ts` | Seed the DB (requires `DATABASE_URL` in `.env`) |
+| Command                    | Purpose                                               |
+| -------------------------- | ----------------------------------------------------- |
+| `pnpm dev`                 | Dev server on :3000                                   |
+| `pnpm build`               | Production build (TypeScript + lint check)            |
+| `pnpm lint`                | ESLint — next/core-web-vitals + typescript + prettier |
+| `pnpm prisma db push`      | Sync Prisma schema → local PostgreSQL (no migrations) |
+| `npx tsx ./prisma/seed.ts` | Seed the DB (requires `DATABASE_URL` in `.env`)       |
 
 > No test scripts, no CI/CD.
 
@@ -44,32 +45,33 @@ src/modules/<name>/
 
 ### Existing modules
 
-| Module | Description |
-|---|---|
-| `auth` | JWT login / register / Google OAuth |
-| `perfumes` | Perfume catalog CRUD, detail page, filtering |
-| `designers` | Brand / maison management |
-| `accords` | Accord taxonomy |
-| `notes` | Olfactive notes (TOP / HEART / BASE) |
-| `tags` | Tag taxonomy |
-| `decants` | Decant sizes and pricing per perfume |
-| `banners` | Home promotional banners |
-| `vibes` | Mood/vibe categories |
-| `home` | Home page data assembly |
-| `explorer` | Search, filter, sort catalog |
-| `favorites` | User ↔ Perfume many-to-many favorites |
-| `cart` | Guest + authenticated cart (Zustand + backend sync) |
-| `checkout` | Order creation flow |
-| `orders` | Order history and status |
-| `reviews` | Star ratings and review comments |
-| `feelings` | Community vote: love / like / dislike / hate |
-| `longevities` | Community vote: longevity (weak → veryLong) |
-| `sillages` | Community vote: sillage projection (soft → huge) |
-| `seasons` | Community vote: season (winter / spring / summer / autumn) |
-| `posts` | Blog / editorial posts |
-| `uploads` | Image upload utility |
-| `account` | User profile and settings |
-| `shared` | Generic infrastructure (see below) |
+| Module        | Description                                                |
+| ------------- | ---------------------------------------------------------- |
+| `auth`        | JWT login / register / Google OAuth                        |
+| `perfumes`    | Perfume catalog CRUD, detail page, filtering               |
+| `designers`   | Brand / maison management                                  |
+| `accords`     | Accord taxonomy                                            |
+| `notes`       | Olfactive notes (TOP / HEART / BASE)                       |
+| `tags`        | Tag taxonomy                                               |
+| `decants`     | Decant sizes and pricing per perfume                       |
+| `banners`     | Home promotional banners                                   |
+| `vibes`       | Mood/vibe categories                                       |
+| `home`        | Home page data assembly                                    |
+| `explorer`    | Search, filter, sort catalog                               |
+| `favorites`   | User ↔ Perfume many-to-many favorites                      |
+| `cart`        | Guest + authenticated cart (Zustand + backend sync)        |
+| `checkout`    | Order creation flow                                        |
+| `coupons`     | Percentage/fixed coupons, admin CRUD, checkout redemption  |
+| `orders`      | Order history and status                                   |
+| `reviews`     | Star ratings and review comments                           |
+| `feelings`    | Community vote: love / like / dislike / hate               |
+| `longevities` | Community vote: longevity (weak → veryLong)                |
+| `sillages`    | Community vote: sillage projection (soft → huge)           |
+| `seasons`     | Community vote: season (winter / spring / summer / autumn) |
+| `posts`       | Blog / editorial posts                                     |
+| `uploads`     | Image upload utility                                       |
+| `account`     | User profile and settings                                  |
+| `shared`      | Generic infrastructure (see below)                         |
 
 ### Shared infrastructure (`src/modules/shared/`)
 
@@ -129,19 +131,19 @@ src/
 
 ## Tech Stack
 
-| Layer | Technology |
-|---|---|
-| Framework | Next.js 16 (App Router), React 19 |
-| Language | TypeScript 5 — strict mode |
-| Database | PostgreSQL via Prisma 7 (`@prisma/adapter-pg`) |
-| Styling | Tailwind CSS v4 (PostCSS plugin) |
-| State — server | @tanstack/react-query v5 |
-| State — client | Zustand |
-| Validation | Zod |
-| Animation | Framer Motion |
-| Icons | Lucide React |
-| Linting | ESLint (next/core-web-vitals + typescript + prettier) |
-| Formatting | Prettier — semicolons, double quotes, trailing commas, tailwindcss plugin |
+| Layer          | Technology                                                                |
+| -------------- | ------------------------------------------------------------------------- |
+| Framework      | Next.js 16 (App Router), React 19                                         |
+| Language       | TypeScript 5 — strict mode                                                |
+| Database       | PostgreSQL via Prisma 7 (`@prisma/adapter-pg`)                            |
+| Styling        | Tailwind CSS v4 (PostCSS plugin)                                          |
+| State — server | @tanstack/react-query v5                                                  |
+| State — client | Zustand                                                                   |
+| Validation     | Zod                                                                       |
+| Animation      | Framer Motion                                                             |
+| Icons          | Lucide React                                                              |
+| Linting        | ESLint (next/core-web-vitals + typescript + prettier)                     |
+| Formatting     | Prettier — semicolons, double quotes, trailing commas, tailwindcss plugin |
 
 ---
 
@@ -149,13 +151,13 @@ src/
 
 Dark-mode premium theme:
 
-| Token | Value |
-|---|---|
-| Background | `#0B0B0E` |
+| Token           | Value                         |
+| --------------- | ----------------------------- |
+| Background      | `#0B0B0E`                     |
 | Surface / Cards | `#1E1E24` with subtle borders |
-| Accent | `#D4AF37` (gold / amber) |
-| Text primary | White / near-white |
-| Text secondary | `#A0A0A8` |
+| Accent          | `#D4AF37` (gold / amber)      |
+| Text primary    | White / near-white            |
+| Text secondary  | `#A0A0A8`                     |
 
 Use `cn()` (from `@/modules/shared/utils`) for conditional class merging.
 
@@ -164,6 +166,7 @@ Use `cn()` (from `@/modules/shared/utils`) for conditional class merging.
 ## Conventions
 
 ### General
+
 - **User-facing text and error strings → Spanish.**
 - All Prisma calls go through `actions.ts` — never from components or hooks.
 - `ApiResult<T>` shape for every API response and server action:
@@ -250,14 +253,14 @@ enum NoteStage      { TOP  HEART  BASE }
 
 Votes are deduplicated per `(userId, perfumeId, category)`. Categories:
 
-| category | fields |
-|---|---|
-| `season` | `winter`, `spring`, `summer`, `autumn` |
-| `timeOfDay` | `day`, `night` |
-| `longevity` | `weak`, `moderate`, `long`, `veryLong` |
-| `sillage` | `soft`, `moderate`, `heavy`, `huge` |
-| `projection` | `soft`, `moderate`, `heavy`, `huge` |
-| `feeling` | `love`, `like`, `dislike`, `hate` |
+| category     | fields                                 |
+| ------------ | -------------------------------------- |
+| `season`     | `winter`, `spring`, `summer`, `autumn` |
+| `timeOfDay`  | `day`, `night`                         |
+| `longevity`  | `weak`, `moderate`, `long`, `veryLong` |
+| `sillage`    | `soft`, `moderate`, `heavy`, `huge`    |
+| `projection` | `soft`, `moderate`, `heavy`, `huge`    |
+| `feeling`    | `love`, `like`, `dislike`, `hate`      |
 
 ---
 
@@ -275,6 +278,16 @@ Votes are deduplicated per `(userId, perfumeId, category)`. Categories:
 Enum chain: `PENDING → CONFIRMED → SHIPPED → DELIVERED` (or `CANCELLED`).  
 Fields: `deliveryMethod`, `currency`, `paymentMethod`, `contactName/Email/Phone`, `city`, `address`, `subtotal`, `discount`, `shipping`, `total`.  
 Order creation must be a Prisma transaction: create order + items + validate/decrement stock atomically.
+
+---
+
+## Coupons
+
+- `Coupon` supports `PERCENTAGE` and `FIXED` discounts, minimum purchase, expiration, usage limits, and active state.
+- Admin CRUD lives at `/admin/coupons`; API mutations require an authenticated `ADMIN` user.
+- `POST /api/coupons/validate` validates a code against the products total after perfume discounts.
+- Checkout submits only the coupon code. Order creation revalidates eligibility, calculates the discount, and increments `usedCount` atomically.
+- Orders store `couponId`, `couponCode`, and `couponDiscount` for historical totals.
 
 ---
 
@@ -301,6 +314,7 @@ This project has a knowledge graph at graphify-out/ with god nodes, community st
 When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
 
 Rules:
+
 - For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
 - Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.

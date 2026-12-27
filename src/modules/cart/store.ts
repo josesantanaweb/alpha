@@ -2,14 +2,18 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { AppliedCoupon } from "@/modules/coupons/types";
 import type { CartProduct, GuestCartItem } from "./types";
 
 interface GuestCartStore {
   items: GuestCartItem[];
+  appliedCoupon: AppliedCoupon | null;
   addItem: (perfumeId: string, perfume: CartProduct) => void;
   removeItem: (id: string) => void;
   increaseQuantity: (id: string) => void;
   decreaseQuantity: (id: string) => void;
+  setAppliedCoupon: (coupon: AppliedCoupon) => void;
+  removeCoupon: () => void;
   clearCart: () => void;
 }
 
@@ -17,6 +21,7 @@ export const useCartStore = create<GuestCartStore>()(
   persist(
     (set, get) => ({
       items: [],
+      appliedCoupon: null,
 
       addItem: (perfumeId, perfume) => {
         const itemKey = perfume.decantId ?? perfumeId;
@@ -60,7 +65,9 @@ export const useCartStore = create<GuestCartStore>()(
           }),
         })),
 
-      clearCart: () => set({ items: [] }),
+      setAppliedCoupon: (appliedCoupon) => set({ appliedCoupon }),
+      removeCoupon: () => set({ appliedCoupon: null }),
+      clearCart: () => set({ items: [], appliedCoupon: null }),
     }),
     {
       name: "aura_guest_cart",

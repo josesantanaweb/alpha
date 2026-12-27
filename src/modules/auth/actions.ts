@@ -114,6 +114,13 @@ export async function login(
   }
 }
 
+export async function getAdminById(userId: string) {
+  return db.user.findFirst({
+    where: { id: userId, role: "ADMIN" },
+    select: { id: true, email: true },
+  });
+}
+
 export async function getMe(
   request: NextRequest
 ): Promise<ApiResult<UserWithoutPassword>> {

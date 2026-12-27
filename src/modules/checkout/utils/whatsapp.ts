@@ -1,6 +1,6 @@
 import { WHATSAPP_NUMBER } from "@/constants";
+import { formatUsd } from "@/modules/shared/utils/format-price";
 import type { CartItemData } from "@/modules/cart/types";
-import { formatPrice } from "@/modules/shared/utils/format-price";
 import {
   DELIVERY_METHOD_LABELS,
   DeliveryMethod,
@@ -13,18 +13,17 @@ interface WhatsAppOrderData {
   items: CartItemData[];
   subtotal: number;
   discount: number;
+  couponCode?: string;
   shipping: number;
   total: number;
 }
-
-const usd = (value: number): string =>
-  formatPrice(value, { locale: "es-ES", currency: "USD" });
 
 export function buildWhatsAppMessage({
   form,
   items,
   subtotal,
   discount,
+  couponCode,
   shipping,
   total,
 }: WhatsAppOrderData): string {
@@ -58,16 +57,17 @@ export function buildWhatsAppMessage({
     const size = item.perfume.ml ? `${item.perfume.ml} ml` : "";
     const label = size ? `${item.perfume.name} (${size})` : item.perfume.name;
     lines.push(
-      `- ${label} x${item.quantity} = ${usd(item.perfume.price * item.quantity)}`
+      `- ${label} x${item.quantity} = ${formatUsd(item.perfume.price * item.quantity)}`
     );
   });
 
   lines.push(
     "",
-    `Subtotal: ${usd(subtotal)}`,
-    `Descuento: -${usd(discount)}`,
-    `Envío: ${usd(shipping)}`,
-    `*Total: ${usd(total)}*`
+    `Subtotal: ${formatUsd(subtotal)}`,
+    `Descuento: -${formatUsd(discount)}`,
+    ...(couponCode ? [`Cupón: ${couponCode}`] : []),
+    `Envío: ${formatUsd(shipping)}`,
+    `*Total: ${formatUsd(total)}*`
   );
 
   return lines.join("\n");

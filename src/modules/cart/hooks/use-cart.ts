@@ -23,6 +23,7 @@ export const useCart = () => {
 
   // Guest store
   const guestItems = useCartStore((s) => s.items);
+  const appliedCoupon = useCartStore((s) => s.appliedCoupon);
   const increaseQuantity = useCartStore((s) => s.increaseQuantity);
   const decreaseQuantity = useCartStore((s) => s.decreaseQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
@@ -59,6 +60,7 @@ export const useCart = () => {
 
   return {
     items,
+    appliedCoupon,
     isLoading,
     isLoggedIn,
     // mutations — for now always touch the guest store (server-side mutations come later)

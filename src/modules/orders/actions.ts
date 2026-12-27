@@ -3,6 +3,12 @@ import { Prisma } from "@prisma/client";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE } from "@/constants";
 import { db } from "@/lib/db";
 import type { ApiResult } from "@/modules/shared/types";
+import type { CouponData } from "@/modules/coupons/types";
+import {
+  calculateCouponDiscount,
+  getCouponValidationError,
+  serializeCoupon,
+} from "@/modules/coupons/utils";
 import { notifyAdminsOnNewOrder } from "@/modules/push/actions";
 import { CreateOrderSchema } from "./schema";
 import { orderInclude, type OrderWithItems } from "./types";
@@ -22,6 +28,8 @@ const PAYMENT_METHOD_MAP = {
   BINANCE: "BINANCE",
   ZINLI: "ZINLI",
 } as const;
+
+class InvalidCouponError extends Error {}
 
 export async function createOrder(
   userId: string,
@@ -113,7 +121,7 @@ export async function createOrder(
     }[] = [];
 
     let subtotal = 0;
-    let discount = 0;
+    let productDiscount = 0;
 
     for (const item of data.items) {
       const perfume = perfumeMap.get(item.perfumeId)!;
@@ -135,7 +143,7 @@ export async function createOrder(
       }
 
       subtotal += originalPrice * item.quantity;
-      discount += (originalPrice - unitPrice) * item.quantity;
+      productDiscount += (originalPrice - unitPrice) * item.quantity;
 
       orderItems.push({
         perfumeId: item.perfumeId,
@@ -145,17 +153,61 @@ export async function createOrder(
       });
     }
 
-    const itemsTotal = subtotal - discount;
+    const itemsTotal = subtotal - productDiscount;
     const isDelivery = data.deliveryMethod === "DELIVERY";
-    const shipping =
-      isDelivery && itemsTotal < FREE_SHIPPING_THRESHOLD ? SHIPPING_FEE : 0;
-    const total = itemsTotal + shipping;
 
     const order = await db.$transaction(async (tx) => {
+      let coupon: CouponData | null = null;
+
+      if (data.couponCode) {
+        const record = await tx.coupon.findUnique({
+          where: { code: data.couponCode },
+        });
+        const candidate = record ? serializeCoupon(record) : null;
+        const validationError = getCouponValidationError(candidate, itemsTotal);
+
+        if (!candidate || validationError) {
+          throw new InvalidCouponError(
+            validationError ?? "El cupón no existe."
+          );
+        }
+
+        const consumed = await tx.coupon.updateMany({
+          where: {
+            id: candidate.id,
+            usedCount: candidate.usedCount,
+            isActive: true,
+            OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+          },
+          data: { usedCount: { increment: 1 } },
+        });
+
+        if (consumed.count !== 1) {
+          throw new InvalidCouponError(
+            "El cupón ya no está disponible. Inténtalo de nuevo."
+          );
+        }
+
+        coupon = candidate;
+      }
+
+      const couponDiscount = coupon
+        ? calculateCouponDiscount(coupon, itemsTotal)
+        : 0;
+      const discountedTotal = itemsTotal - couponDiscount;
+      const shipping =
+        isDelivery && discountedTotal < FREE_SHIPPING_THRESHOLD
+          ? SHIPPING_FEE
+          : 0;
+      const total = discountedTotal + shipping;
+
       const created = await tx.order.create({
         data: {
           userId,
           status: "PENDING",
+          couponId: coupon?.id ?? null,
+          couponCode: coupon?.code ?? null,
+          couponDiscount: new Prisma.Decimal(couponDiscount),
           deliveryMethod: DELIVERY_METHOD_MAP[data.deliveryMethod],
           currency: CURRENCY_MAP[data.paymentCurrency],
           paymentMethod: PAYMENT_METHOD_MAP[data.paymentProvider],
@@ -165,7 +217,7 @@ export async function createOrder(
           city: data.city || null,
           address: data.address || null,
           subtotal: new Prisma.Decimal(subtotal),
-          discount: new Prisma.Decimal(discount),
+          discount: new Prisma.Decimal(productDiscount + couponDiscount),
           shipping: new Prisma.Decimal(shipping),
           total: new Prisma.Decimal(total),
           items: {
@@ -216,6 +268,14 @@ export async function createOrder(
       message: "Pedido creado con éxito.",
     };
   } catch (error: unknown) {
+    if (error instanceof InvalidCouponError) {
+      return {
+        success: false,
+        status: 400,
+        message: error.message,
+      };
+    }
+
     return {
       success: false,
       status: 500,

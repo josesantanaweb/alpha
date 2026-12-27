@@ -25,3 +25,7 @@ export function formatPrice(
     maximumFractionDigits: 2,
   }).format(num);
 }
+
+export function formatUsd(price: PriceValue): string {
+  return formatPrice(price, { locale: "es-ES", currency: "USD" });
+}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { CouponCodeSchema } from "@/modules/coupons/schema";
 
 export const DeliveryMethodEnum = z.enum(["DELIVERY", "PICKUP"], {
   errorMap: () => ({ message: "Método de entrega inválido" }),
@@ -22,6 +23,7 @@ const orderItemSchema = z.object({
 });
 
 export const CreateOrderSchema = z.object({
+  couponCode: CouponCodeSchema.optional(),
   deliveryMethod: DeliveryMethodEnum,
   paymentCurrency: PaymentCurrencyEnum,
   paymentProvider: PaymentProviderEnum,

@@ -1,6 +1,7 @@
 import { Prisma } from "@prisma/client";
 
 export const orderInclude = {
+  coupon: true,
   items: {
     include: {
       perfume: {

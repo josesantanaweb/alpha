@@ -108,6 +108,36 @@ const DECANT_CONFIGS = [
   { ml: 10, priceFactor: 0.5, image: "/images/10ml.png" },
 ] as const;
 
+const INITIAL_COUPONS = [
+  {
+    code: "BIENVENIDO10",
+    type: "PERCENTAGE" as const,
+    value: 10,
+    minPurchase: null,
+    maxUses: 100,
+    expiresAt: null,
+    isActive: true,
+  },
+  {
+    code: "AURA20",
+    type: "PERCENTAGE" as const,
+    value: 20,
+    minPurchase: 100,
+    maxUses: 50,
+    expiresAt: null,
+    isActive: true,
+  },
+  {
+    code: "AURA50",
+    type: "FIXED" as const,
+    value: 50,
+    minPurchase: 200,
+    maxUses: 50,
+    expiresAt: null,
+    isActive: true,
+  },
+];
+
 const INITIAL_PERFUMES: SeedPerfume[] = (
   perfumesData as SeedPerfumeInput[]
 ).map((perfume) => ({
@@ -395,6 +425,14 @@ async function main() {
   for (const post of INITIAL_POSTS) {
     await prisma.post.create({
       data: post,
+    });
+  }
+
+  for (const coupon of INITIAL_COUPONS) {
+    await prisma.coupon.upsert({
+      where: { code: coupon.code },
+      update: coupon,
+      create: coupon,
     });
   }
 

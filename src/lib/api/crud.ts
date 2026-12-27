@@ -4,15 +4,23 @@ async function requestResource<T>(
   url: string,
   method: "POST" | "PUT",
   data: unknown,
-  errorMessage: string
+  errorMessage: string,
+  token?: string
 ): Promise<ApiResult<T>> {
   try {
     const response = await fetch(url, {
       method,
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       body: JSON.stringify(data),
     });
     const json = await response.json().catch(() => ({}));
+
+    if (typeof json === "object" && json !== null && "success" in json) {
+      return json as ApiResult<T>;
+    }
 
     if (!response.ok) {
       return {
@@ -36,35 +44,44 @@ async function requestResource<T>(
 export function createResource<T>(
   url: string,
   data: unknown,
-  errorMessage: string
+  errorMessage: string,
+  token?: string
 ): Promise<ApiResult<T>> {
-  return requestResource<T>(url, "POST", data, errorMessage);
+  return requestResource<T>(url, "POST", data, errorMessage, token);
 }
 
 export function updateResource<T>(
   url: string,
   id: string,
   data: unknown,
-  errorMessage: string
+  errorMessage: string,
+  token?: string
 ): Promise<ApiResult<T>> {
   return requestResource<T>(
     `${url}/${encodeURIComponent(id)}`,
     "PUT",
     data,
-    errorMessage
+    errorMessage,
+    token
   );
 }
 
 export async function deleteResource(
   url: string,
   id: string,
-  errorMessage: string
+  errorMessage: string,
+  token?: string
 ): Promise<ApiResult<null>> {
   try {
     const response = await fetch(`${url}/${encodeURIComponent(id)}`, {
       method: "DELETE",
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
     const json = await response.json().catch(() => ({}));
+
+    if (typeof json === "object" && json !== null && "success" in json) {
+      return json as ApiResult<null>;
+    }
 
     if (!response.ok) {
       return {
