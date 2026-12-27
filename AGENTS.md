@@ -305,7 +305,12 @@ Order creation must be a Prisma transaction: create order + items + validate/dec
 - JWT-based (access token in Authorization header).
 - Google OAuth via `googleId` field on User.
 - Password field is null for Google users.
-- Pending: refresh tokens, password reset flow, email verification.
+- `AdminGuard` protects `/admin`: guests go to `/login?redirect=admin`, `USER` goes home, and `ADMIN` renders the dashboard.
+- Login supports allowlisted `admin` and `checkout` destinations; admins default to `/admin`, while checkout takes priority.
+- Admin mutations use `authenticateAdmin`; shared admin API helpers attach the stored bearer token.
+- Login, register, and Google OAuth set the `aura_session` HttpOnly cookie; logout clears it.
+- The async admin layout reads that cookie, verifies the JWT, and checks the database role before rendering admin data.
+- Pending: refresh tokens, password reset flow, and email verification.
 
 ## graphify
 

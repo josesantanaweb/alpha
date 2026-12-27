@@ -1,5 +1,6 @@
 import { API_ROUTES } from "@/constants";
 import type { ApiResult } from "@/modules/shared/types";
+import { getAuthHeaders } from "./auth-headers";
 
 export interface UploadedImage {
   url: string;
@@ -17,6 +18,7 @@ export async function uploadImage(
 
     const response = await fetch(API_ROUTES.UPLOADS, {
       method: "POST",
+      headers: getAuthHeaders(),
       body: formData,
     });
     const json = await response.json().catch(() => null);

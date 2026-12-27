@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { authenticateAdmin } from "@/lib/admin-auth";
 import { getOne, remove, update } from "@/modules/accords/actions";
 
 type RouteParams = {
@@ -20,7 +21,12 @@ export async function GET(request: Request, { params }: RouteParams) {
   return NextResponse.json(result.data, { status: result.status });
 }
 
-export async function PUT(request: Request, { params }: RouteParams) {
+export async function PUT(request: NextRequest, { params }: RouteParams) {
+  const admin = await authenticateAdmin(request);
+  if (!admin) {
+    return NextResponse.json({ message: "No autorizado." }, { status: 401 });
+  }
+
   try {
     const { id } = await params;
     const body = await request.json();
@@ -42,7 +48,12 @@ export async function PUT(request: Request, { params }: RouteParams) {
   }
 }
 
-export async function DELETE(request: Request, { params }: RouteParams) {
+export async function DELETE(request: NextRequest, { params }: RouteParams) {
+  const admin = await authenticateAdmin(request);
+  if (!admin) {
+    return NextResponse.json({ message: "No autorizado." }, { status: 401 });
+  }
+
   try {
     const { id } = await params;
 

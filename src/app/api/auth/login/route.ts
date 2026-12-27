@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { setAuthSessionCookie } from "@/lib/auth-cookie";
 import { login } from "@/modules/auth/actions";
 
 export async function POST(request: NextRequest) {
@@ -6,14 +7,21 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const result = await login(body);
 
-    if (!result.success) {
+    if (!result.success || !result.data) {
       return NextResponse.json(
-        { message: result.message, errors: result.errors },
+        {
+          message: result.message,
+          errors: "errors" in result ? result.errors : undefined,
+        },
         { status: result.status }
       );
     }
 
-    return NextResponse.json(result.data, { status: result.status });
+    const response = NextResponse.json(result.data, {
+      status: result.status,
+    });
+    setAuthSessionCookie(response, result.data.token);
+    return response;
   } catch {
     return NextResponse.json({ message: "JSON inválido" }, { status: 400 });
   }

@@ -57,6 +57,11 @@ Los beneficios asociados a la suscripción se definirán en una etapa posterior.
 
 - Las rutas `/login` y `/register` son **inaccesibles** para usuarios con sesión activa (redirigen a `/`).
 - La ruta `/account` es **inaccesible** para usuarios sin sesión (redirige a `/login`).
+- `/admin` requiere autenticación y rol `ADMIN`; los invitados se redirigen a `/login?redirect=admin` y los usuarios `USER` a `/`.
+- Después del login, un administrador entra a `/admin`; `redirect=checkout` conserva prioridad sobre el destino por rol.
+- Las mutaciones administrativas del catálogo y contenido requieren un token válido con rol `ADMIN`; los GET públicos permanecen disponibles.
+- Login, registro y Google OAuth guardan el JWT en la cookie `HttpOnly` `aura_session`; logout la elimina.
+- El layout de servidor de `/admin` verifica la cookie y el rol en la base antes de renderizar datos administrativos, evitando que las consultas dependan solo del guard de cliente.
 
 ### Favoritos
 

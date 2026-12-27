@@ -5,6 +5,7 @@ import type {
   CreatePerfumeInput,
   UpdatePerfumePayload,
 } from "@/modules/perfumes/schema";
+import { getAuthHeaders } from "./auth-headers";
 
 export interface GetPerfumesParams {
   search?: string;
@@ -55,7 +56,10 @@ export async function createPerfume(
   try {
     const response = await fetch(API_ROUTES.PERFUMES, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...getAuthHeaders(),
+      },
       body: JSON.stringify(data),
     });
     const json = await response.json().catch(() => ({}));
@@ -88,7 +92,10 @@ export async function updatePerfume(
       `${API_ROUTES.PERFUMES}/${encodeURIComponent(id)}`,
       {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...getAuthHeaders(),
+        },
         body: JSON.stringify(data),
       }
     );
@@ -117,7 +124,7 @@ export async function deletePerfume(id: string): Promise<ApiResult<null>> {
   try {
     const response = await fetch(
       `${API_ROUTES.PERFUMES}/${encodeURIComponent(id)}`,
-      { method: "DELETE" }
+      { method: "DELETE", headers: getAuthHeaders() }
     );
     const json = await response.json().catch(() => ({}));
 

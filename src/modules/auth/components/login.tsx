@@ -15,6 +15,8 @@ import { ROUTES } from "@/constants";
 import { completeGoogleLogin, login, loginWithGoogle } from "@/lib/api/auth";
 import { Button, Input, Logo } from "@/modules/shared/components/ui";
 import { LoginSchema } from "@/modules/auth/schema";
+import { useAuth } from "@/modules/auth/store";
+import { getPostLoginRoute } from "@/modules/auth/utils/login-redirect";
 
 export const Login = (): ReactElement => {
   return (
@@ -37,8 +39,6 @@ const LoginContent = (): ReactElement => {
   const [showPassword, setShowPassword] = useState(false);
 
   const redirect = searchParams.get("redirect");
-  const postLoginRoute =
-    redirect === "checkout" ? ROUTES.CHECKOUT : ROUTES.HOME;
 
   useEffect(() => {
     const token = searchParams.get("token");
@@ -47,7 +47,8 @@ const LoginContent = (): ReactElement => {
     if (token) {
       completeGoogleLogin(token).then((success) => {
         if (success) {
-          router.replace(postLoginRoute);
+          const role = useAuth.getState().user?.role ?? null;
+          router.replace(getPostLoginRoute(redirect, role));
         } else {
           setGeneralError("No se pudo iniciar sesión con Google");
           router.replace(ROUTES.LOGIN);
@@ -56,7 +57,7 @@ const LoginContent = (): ReactElement => {
     } else if (error) {
       router.replace(ROUTES.LOGIN);
     }
-  }, [searchParams, router, postLoginRoute]);
+  }, [searchParams, router, redirect]);
 
   const hasErrors = !!errors.email || !!errors.password;
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
@@ -115,7 +116,8 @@ const LoginContent = (): ReactElement => {
     const result = await login(formData.email, formData.password);
 
     if (result.success) {
-      router.push(postLoginRoute);
+      const role = useAuth.getState().user?.role ?? null;
+      router.push(getPostLoginRoute(redirect, role));
     } else {
       setGeneralError(result.message ?? "Correo o contraseña no válidos");
       if (result.errors) {

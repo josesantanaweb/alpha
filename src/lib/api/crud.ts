@@ -1,4 +1,5 @@
 import type { ApiResult } from "@/modules/shared/types";
+import { getAuthHeaders } from "./auth-headers";
 
 async function requestResource<T>(
   url: string,
@@ -12,7 +13,7 @@ async function requestResource<T>(
       method,
       headers: {
         "Content-Type": "application/json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...getAuthHeaders(token),
       },
       body: JSON.stringify(data),
     });
@@ -75,7 +76,7 @@ export async function deleteResource(
   try {
     const response = await fetch(`${url}/${encodeURIComponent(id)}`, {
       method: "DELETE",
-      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      headers: getAuthHeaders(token),
     });
     const json = await response.json().catch(() => ({}));
 

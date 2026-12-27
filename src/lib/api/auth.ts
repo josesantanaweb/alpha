@@ -35,6 +35,9 @@ export async function initialize() {
     });
 
     if (!res.ok) {
+      await fetch(API_ROUTES.AUTH.LOGOUT, { method: "POST" }).catch(
+        () => undefined
+      );
       clearSession();
       useAuth.setState({ isLoading: false });
       window.location.href = "/";
@@ -111,6 +114,9 @@ export async function register(
 }
 
 export async function logout() {
+  await fetch(API_ROUTES.AUTH.LOGOUT, { method: "POST" }).catch(
+    () => undefined
+  );
   useAuth.getState().clearSession();
   useCartStore.getState().clearCart();
   window.location.href = "/";

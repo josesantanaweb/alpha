@@ -16,6 +16,7 @@ export const API_ROUTES = {
   AUTH: {
     ME: "/api/auth/me",
     LOGIN: "/api/auth/login",
+    LOGOUT: "/api/auth/logout",
     REGISTER: "/api/auth/register",
     GOOGLE: "/api/auth/google",
   },

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { setAuthSessionCookie } from "@/lib/auth-cookie";
 import { googleCallback } from "@/modules/auth/actions";
 
 export async function GET(request: NextRequest) {
@@ -18,10 +19,12 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  return NextResponse.redirect(
+  const response = NextResponse.redirect(
     new URL(
       `/login?token=${encodeURIComponent(result.data.token)}`,
       request.url
     )
   );
+  setAuthSessionCookie(response, result.data.token);
+  return response;
 }

@@ -24,7 +24,7 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { ROUTES } from "@/constants";
+import { API_ROUTES, ROUTES } from "@/constants";
 import { useAuth } from "@/modules/auth/store";
 
 export interface AdminOrderRow {
@@ -217,7 +217,7 @@ export const MENU: Item[] = [
 export const LOGOUT_ITEM: Item = {
   label: "Salir",
   icon: MENU_ICONS.logout,
-  path: "/api/auth/logout",
+  path: API_ROUTES.AUTH.LOGOUT,
 };
 
 export function filterMenuByRole(

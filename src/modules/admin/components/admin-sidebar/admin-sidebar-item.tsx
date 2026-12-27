@@ -3,6 +3,8 @@
 import { usePathname, useRouter } from "next/navigation";
 import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
+import { API_ROUTES } from "@/constants";
+import { logout } from "@/lib/api/auth";
 import type { Item } from "../../types";
 import { AdminSidebarSubmenu } from "./admin-sidebar-submenu";
 
@@ -26,6 +28,11 @@ export const AdminSidebarItem = ({
   const isActive = item.path === pathname || hasActiveSubmenu;
 
   const handleClick = () => {
+    if (item.path === API_ROUTES.AUTH.LOGOUT) {
+      void logout();
+      return;
+    }
+
     if (item.submenu) {
       toggleDropdown(item.label);
       return;
