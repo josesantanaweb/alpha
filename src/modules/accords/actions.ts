@@ -1,4 +1,5 @@
 import "server-only";
+import { revalidatePath } from "next/cache";
 import { Accord } from "@prisma/client";
 import { db, isPrismaError } from "@/lib/db";
 import {
@@ -44,6 +45,22 @@ export async function getAll(
         error instanceof Error
           ? error.message
           : "Error al obtener los acordes.",
+    };
+  }
+}
+
+export async function getAdminList(): Promise<ApiResult<Accord[]>> {
+  try {
+    const accords = await db.accord.findMany({ orderBy: { name: "asc" } });
+    return { success: true, status: 200, data: accords };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener los acordes para administración.",
     };
   }
 }
@@ -95,6 +112,10 @@ export async function create(rawData: unknown): Promise<ApiResult<Accord>> {
     const accord = await db.accord.create({
       data: { ...result.data },
     });
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/accords");
+
     return {
       success: true,
       status: 201,
@@ -133,10 +154,15 @@ export async function update(id: string, rawData: unknown) {
   }
 
   try {
+    const { id: validatedId, ...updateData } = result.data;
+    void validatedId;
     const accord = await db.accord.update({
       where: { id },
-      data: { ...result.data },
+      data: updateData,
     });
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/accords");
 
     return { success: true, status: 200, data: accord };
   } catch (error: unknown) {
@@ -145,6 +171,14 @@ export async function update(id: string, rawData: unknown) {
         success: false,
         status: 409,
         message: "Ese nombre de acorde ya existe.",
+      };
+    }
+
+    if (isPrismaError(error) && error.code === "P2025") {
+      return {
+        success: false,
+        status: 404,
+        message: "Acorde no encontrado.",
       };
     }
 
@@ -169,6 +203,9 @@ export async function remove(id: string) {
     await db.accord.delete({
       where: { id },
     });
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/accords");
 
     return {
       success: true,

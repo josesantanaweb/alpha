@@ -1,4 +1,5 @@
 import "server-only";
+import { revalidatePath } from "next/cache";
 import { Note } from "@prisma/client";
 import { db, isPrismaError } from "@/lib/db";
 import {
@@ -17,6 +18,7 @@ export async function getAll(
   try {
     const [notes, total] = await Promise.all([
       db.note.findMany({
+        orderBy: { name: "asc" },
         take: limit,
         skip: offset,
       }),
@@ -46,6 +48,24 @@ export async function getAll(
   }
 }
 
+export async function getAdminList(): Promise<ApiResult<Note[]>> {
+  try {
+    const notes = await db.note.findMany({
+      orderBy: { name: "asc" },
+    });
+    return { success: true, status: 200, data: notes };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener las notas para administración.",
+    };
+  }
+}
+
 export async function getOne(id: string): Promise<ApiResult<Note>> {
   if (!id) {
     return {
@@ -64,7 +84,7 @@ export async function getOne(id: string): Promise<ApiResult<Note>> {
       return {
         success: false,
         status: 404,
-        message: "Nota de Perfume no encontrada.",
+        message: "Nota no encontrada.",
       };
     }
 
@@ -96,6 +116,10 @@ export async function create(rawData: unknown): Promise<ApiResult<Note>> {
         ...result.data,
       },
     });
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/notes");
+
     return {
       success: true,
       status: 201,
@@ -106,7 +130,7 @@ export async function create(rawData: unknown): Promise<ApiResult<Note>> {
       return {
         success: false,
         status: 409,
-        message: "Esa nota de perfume ya existe.",
+        message: "Esa nota ya existe.",
       };
     }
 
@@ -137,19 +161,23 @@ export async function update(
   }
 
   try {
-    const { id: _, ...updateData } = result.data;
-    const updatedPerfume = await db.note.update({
+    const { id: validatedId, ...updateData } = result.data;
+    void validatedId;
+    const updatedNote = await db.note.update({
       where: { id },
       data: updateData,
     });
 
-    return { success: true, status: 200, data: updatedPerfume };
+    revalidatePath("/admin");
+    revalidatePath("/admin/notes");
+
+    return { success: true, status: 200, data: updatedNote };
   } catch (error: unknown) {
     if (isPrismaError(error) && error.code === "P2025") {
       return {
         success: false,
         status: 404,
-        message: "Nota de perfume no encontrada.",
+        message: "Nota no encontrada.",
       };
     }
 
@@ -176,18 +204,21 @@ export async function remove(id: string) {
       where: { id },
     });
 
+    revalidatePath("/admin");
+    revalidatePath("/admin/notes");
+
     return {
       success: true,
       status: 200,
       data: null,
-      message: "Nota de perfume eliminado con éxito.",
+      message: "Nota eliminada con éxito.",
     };
   } catch (error: unknown) {
     if (isPrismaError(error) && error.code === "P2025") {
       return {
         success: false,
         status: 404,
-        message: "Nota de perfume no encontrada.",
+        message: "Nota no encontrada.",
       };
     }
     return {

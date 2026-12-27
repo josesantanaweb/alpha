@@ -1,6 +1,6 @@
 import "dotenv/config";
-import { PrismaClient } from "@prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import perfumesData from "./data/perfumes.json";
 
@@ -72,9 +72,17 @@ const INITIAL_DESIGNERS: SeedDesigner[] = [
   { name: "Versace", slug: "versace", image: "/images/designers/versace.svg" },
   { name: "Dior", slug: "dior", image: "/images/designers/dior.svg" },
   { name: "Xerjoff", slug: "xerjoff", image: "/images/designers/xerjoff.svg" },
-  { name: "Tom Ford", slug: "tom-ford", image: "/images/designers/tom-ford.svg" },
+  {
+    name: "Tom Ford",
+    slug: "tom-ford",
+    image: "/images/designers/tom-ford.svg",
+  },
   { name: "Gucci", slug: "gucci", image: "/images/designers/gucci.svg" },
-  { name: "Louis Vuitton", slug: "louis-vuitton", image: "/images/designers/louis-vuitton.svg" },
+  {
+    name: "Louis Vuitton",
+    slug: "louis-vuitton",
+    image: "/images/designers/louis-vuitton.svg",
+  },
 ];
 
 const INITIAL_ACCORDS = [
@@ -193,7 +201,9 @@ async function main() {
   await prisma.order.deleteMany();
   await prisma.review.deleteMany();
   await prisma.userVote.deleteMany();
+  await prisma.perfumeNote.deleteMany();
   await prisma.perfume.deleteMany();
+  await prisma.note.deleteMany();
   await prisma.banner.deleteMany();
   await prisma.accord.deleteMany();
   await prisma.designer.deleteMany();
@@ -219,6 +229,23 @@ async function main() {
       create: accord,
     });
     createdAccords.push(created);
+  }
+
+  const notePool = [
+    { name: "Mandarina", image: "/images/notes/mandarina.png", stage: "TOP" },
+    { name: "Moscada", image: "/images/notes/moscada.png", stage: "TOP" },
+    { name: "Jasmine", image: "/images/notes/jasmine.png", stage: "HEART" },
+    { name: "Esclarea", image: "/images/notes/esclarea.png", stage: "HEART" },
+    { name: "Tabaco", image: "/images/notes/tabaco.png", stage: "BASE" },
+    { name: "Vainilla", image: "/images/notes/vainilla.png", stage: "BASE" },
+  ] as const;
+  const createdNotes = [];
+
+  for (const note of notePool) {
+    const createdNote = await prisma.note.create({
+      data: { name: note.name, image: note.image },
+    });
+    createdNotes.push({ ...createdNote, stage: note.stage });
   }
 
   for (const perfume of INITIAL_PERFUMES) {
@@ -263,7 +290,10 @@ async function main() {
     }
 
     const shuffledAccords = [...createdAccords].sort(() => 0.5 - Math.random());
-    const selectedAccords = shuffledAccords.slice(0, Math.floor(Math.random() * 3) + 3);
+    const selectedAccords = shuffledAccords.slice(
+      0,
+      Math.floor(Math.random() * 3) + 3
+    );
 
     for (let i = 0; i < selectedAccords.length; i++) {
       const percentage = Math.floor(Math.random() * 80) + 10;
@@ -272,7 +302,7 @@ async function main() {
           perfumeId: createdPerfume.id,
           accordId: selectedAccords[i].id,
           percentage,
-        }
+        },
       });
     }
 
@@ -283,7 +313,7 @@ async function main() {
         spring: Math.floor(Math.random() * 500),
         summer: Math.floor(Math.random() * 500),
         autumn: Math.floor(Math.random() * 500),
-      }
+      },
     });
 
     await prisma.timeOfDay.create({
@@ -291,7 +321,7 @@ async function main() {
         perfumeId: createdPerfume.id,
         day: Math.floor(Math.random() * 500),
         night: Math.floor(Math.random() * 500),
-      }
+      },
     });
 
     await prisma.longevity.create({
@@ -301,7 +331,7 @@ async function main() {
         moderate: Math.floor(Math.random() * 400),
         long: Math.floor(Math.random() * 400),
         veryLong: Math.floor(Math.random() * 200),
-      }
+      },
     });
 
     await prisma.feeling.create({
@@ -311,7 +341,7 @@ async function main() {
         dislike: Math.floor(Math.random() * 100),
         like: Math.floor(Math.random() * 400),
         love: Math.floor(Math.random() * 500),
-      }
+      },
     });
 
     await prisma.sillage.create({
@@ -321,7 +351,7 @@ async function main() {
         moderate: Math.floor(Math.random() * 400),
         heavy: Math.floor(Math.random() * 300),
         huge: Math.floor(Math.random() * 100),
-      }
+      },
     });
 
     await prisma.projection.create({
@@ -331,28 +361,18 @@ async function main() {
         moderate: Math.floor(Math.random() * 400),
         heavy: Math.floor(Math.random() * 300),
         huge: Math.floor(Math.random() * 100),
-      }
+      },
     });
 
-    const notePool = [
-      { name: "Mandarina", image: "/images/notes/mandarina.png", stage: "TOP" },
-      { name: "Moscada", image: "/images/notes/moscada.png", stage: "TOP" },
-      { name: "Jasmine", image: "/images/notes/jasmine.png", stage: "HEART" },
-      { name: "Esclarea", image: "/images/notes/esclarea.png", stage: "HEART" },
-      { name: "Tabaco", image: "/images/notes/tabaco.png", stage: "BASE" },
-      { name: "Vainilla", image: "/images/notes/vainilla.png", stage: "BASE" },
-    ] as const;
-
-    const shuffledNotes = [...notePool].sort(() => 0.5 - Math.random());
+    const shuffledNotes = [...createdNotes].sort(() => 0.5 - Math.random());
     const selectedNotes = shuffledNotes.slice(0, 4);
 
     for (const note of selectedNotes) {
-      await prisma.note.create({
+      await prisma.perfumeNote.create({
         data: {
           perfumeId: createdPerfume.id,
-          name: note.name,
-          image: note.image,
-          stage: note.stage as "TOP" | "HEART" | "BASE",
+          noteId: note.id,
+          stage: note.stage,
         },
       });
     }

@@ -67,8 +67,10 @@ export async function upload(
 
   const bucket = process.env.S3_BUCKET_NAME;
   const publicUrl = process.env.S3_PUBLIC_URL;
+  const accessKeyId = process.env.S3_ACCESS_KEY_ID;
+  const secretAccessKey = process.env.S3_SECRET_ACCESS_KEY;
 
-  if (!bucket || !publicUrl) {
+  if (!bucket || !publicUrl || !accessKeyId || !secretAccessKey) {
     return {
       success: false,
       status: 500,

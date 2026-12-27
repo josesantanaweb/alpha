@@ -37,7 +37,7 @@ export async function PUT(request: Request, { params }: RouteParams) {
     return NextResponse.json(result.data, { status: result.status });
   } catch (error: unknown) {
     const message =
-      error instanceof Error ? error.message : "Invalid JSON format";
+      error instanceof Error ? error.message : "Formato JSON inválido.";
     return NextResponse.json({ message }, { status: 400 });
   }
 }
@@ -59,9 +59,9 @@ export async function DELETE(request: Request, { params }: RouteParams) {
       { message: result.message },
       { status: result.status }
     );
-  } catch (error: unknown) {
+  } catch {
     return NextResponse.json(
-      { message: "Internal server error" },
+      { message: "Error interno del servidor." },
       { status: 500 }
     );
   }

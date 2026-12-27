@@ -1,5 +1,10 @@
-import { Prisma } from "@prisma/client";
+import { Prisma, type Perfume } from "@prisma/client";
 import { API_ROUTES } from "@/constants";
+import type { ApiResult } from "@/modules/shared/types";
+import type {
+  CreatePerfumeInput,
+  UpdatePerfumePayload,
+} from "@/modules/perfumes/schema";
 
 export interface GetPerfumesParams {
   search?: string;
@@ -42,4 +47,99 @@ export async function getPerfumes(
 
   const json = await response.json();
   return json.data;
+}
+
+export async function createPerfume(
+  data: CreatePerfumeInput
+): Promise<ApiResult<Perfume>> {
+  try {
+    const response = await fetch(API_ROUTES.PERFUMES, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    const json = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      return {
+        success: false,
+        status: response.status,
+        message: json.message ?? "Error al crear el perfume.",
+        errors: json.errors,
+      };
+    }
+
+    return { success: true, status: response.status, data: json };
+  } catch {
+    return {
+      success: false,
+      status: 500,
+      message: "No pudimos conectar con el servidor. Inténtalo de nuevo.",
+    };
+  }
+}
+
+export async function updatePerfume(
+  id: string,
+  data: UpdatePerfumePayload
+): Promise<ApiResult<Perfume>> {
+  try {
+    const response = await fetch(
+      `${API_ROUTES.PERFUMES}/${encodeURIComponent(id)}`,
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      }
+    );
+    const json = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      return {
+        success: false,
+        status: response.status,
+        message: json.message ?? "Error al actualizar el perfume.",
+        errors: json.errors,
+      };
+    }
+
+    return { success: true, status: response.status, data: json };
+  } catch {
+    return {
+      success: false,
+      status: 500,
+      message: "No pudimos conectar con el servidor. Inténtalo de nuevo.",
+    };
+  }
+}
+
+export async function deletePerfume(id: string): Promise<ApiResult<null>> {
+  try {
+    const response = await fetch(
+      `${API_ROUTES.PERFUMES}/${encodeURIComponent(id)}`,
+      { method: "DELETE" }
+    );
+    const json = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      return {
+        success: false,
+        status: response.status,
+        message: json.message ?? "Error al eliminar el perfume.",
+      };
+    }
+
+    return {
+      success: true,
+      status: response.status,
+      data: null,
+      message: json.message ?? "Perfume eliminado con éxito.",
+    };
+  } catch {
+    return {
+      success: false,
+      status: 500,
+      message: "No pudimos conectar con el servidor. Inténtalo de nuevo.",
+    };
+  }
 }

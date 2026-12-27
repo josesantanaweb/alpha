@@ -5,6 +5,18 @@ export type PerfumeCard = Prisma.PerfumeGetPayload<{
   include: { designer: true };
 }>;
 
+export type AdminPerfume = Prisma.PerfumeGetPayload<{
+  include: {
+    designer: true;
+    accords: true;
+    notes: { include: { note: true } };
+  };
+}>;
+
+export type PerfumeNoteWithNote = Prisma.PerfumeNoteGetPayload<{
+  include: { note: true };
+}>;
+
 export type PerfumeWithRelations = Prisma.PerfumeGetPayload<{
   include: {
     decants: true;
@@ -16,7 +28,7 @@ export type PerfumeWithRelations = Prisma.PerfumeGetPayload<{
     feeling: true;
     sillage: true;
     projection: true;
-    notes: true;
+    notes: { include: { note: true } };
   };
 }>;
 

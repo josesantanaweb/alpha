@@ -1,6 +1,7 @@
 export * from "./logo";
 export * from "./avatar";
 export * from "./input";
+export * from "./image-upload";
 export * from "./button";
 export * from "./badge";
 export * from "./slider";

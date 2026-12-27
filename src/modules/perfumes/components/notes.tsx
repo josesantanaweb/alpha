@@ -1,11 +1,11 @@
 import type { ReactElement } from "react";
 import Image from "next/image";
-import type { Note as NoteType } from "@prisma/client";
 import { Info } from "lucide-react";
 import { CollapsibleSection } from "@/modules/shared/components";
+import type { PerfumeNoteWithNote } from "../types";
 
 interface NotesProps {
-  notes: NoteType[];
+  notes: PerfumeNoteWithNote[];
 }
 
 const STAGE_TITLE: Record<string, string> = {
@@ -15,11 +15,14 @@ const STAGE_TITLE: Record<string, string> = {
 };
 
 export const Notes = ({ notes }: NotesProps): ReactElement => {
-  const grouped = notes.reduce<Record<string, NoteType[]>>((acc, note) => {
-    if (!acc[note.stage]) acc[note.stage] = [];
-    acc[note.stage].push(note);
-    return acc;
-  }, {});
+  const grouped = notes.reduce<Record<string, PerfumeNoteWithNote[]>>(
+    (acc, assignment) => {
+      if (!acc[assignment.stage]) acc[assignment.stage] = [];
+      acc[assignment.stage].push(assignment);
+      return acc;
+    },
+    {}
+  );
 
   return (
     <CollapsibleSection title="Notas destacadas" defaultOpen={true}>
@@ -35,7 +38,7 @@ export const Notes = ({ notes }: NotesProps): ReactElement => {
               </button>
             </div>
             <div className="flex w-full flex-wrap gap-3">
-              {stageNotes.map((note) => (
+              {stageNotes.map(({ note }) => (
                 <div
                   key={note.id}
                   className="bg-surface border-stroke flex h-22 w-22 cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border"

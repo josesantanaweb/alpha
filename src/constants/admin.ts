@@ -6,6 +6,43 @@ export const ADMIN_DASHBOARD_SALES_MONTHS = 6;
 export const ADMIN_DASHBOARD_RECENT_ORDERS_LIMIT = 5;
 export const ADMIN_DASHBOARD_LOW_STOCK_LIMIT = 4;
 export const ADMIN_LOW_STOCK_THRESHOLD = 5;
+export const ADMIN_DESIGNER_OPTIONS_LIMIT = 100;
+export const ADMIN_NOTE_OPTIONS_LIMIT = 1000;
+
+export const ADMIN_NOTIFICATIONS = [
+  {
+    id: "new-order",
+    type: "ORDER",
+    title: "Nuevo pedido recibido",
+    description: "La orden #A82710 está esperando confirmación.",
+    time: "Hace 5 min",
+    read: false,
+  },
+  {
+    id: "low-stock",
+    type: "STOCK",
+    title: "Inventario por atender",
+    description: "Aventus tiene pocas unidades disponibles.",
+    time: "Hace 1 h",
+    read: false,
+  },
+  {
+    id: "new-review",
+    type: "REVIEW",
+    title: "Nueva reseña de cliente",
+    description: "9pm recibió una valoración de 5 estrellas.",
+    time: "Hace 3 h",
+    read: true,
+  },
+  {
+    id: "confirmed-payment",
+    type: "PAYMENT",
+    title: "Pago confirmado",
+    description: "El pago de la orden #A726F8 fue verificado.",
+    time: "Ayer",
+    read: true,
+  },
+] as const;
 
 export const ADMIN_ORDER_STATUSES = [
   "PENDING",

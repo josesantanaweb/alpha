@@ -1,4 +1,5 @@
 import "server-only";
+import { revalidatePath } from "next/cache";
 import { Designer } from "@prisma/client";
 import { db, isPrismaError } from "@/lib/db";
 import {
@@ -44,6 +45,22 @@ export async function getAll(
         error instanceof Error
           ? error.message
           : "Error al obtener los diseñadores.",
+    };
+  }
+}
+
+export async function getAdminList(): Promise<ApiResult<Designer[]>> {
+  try {
+    const designers = await db.designer.findMany({ orderBy: { name: "asc" } });
+    return { success: true, status: 200, data: designers };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener los diseñadores para administración.",
     };
   }
 }
@@ -95,6 +112,11 @@ export async function create(rawData: unknown): Promise<ApiResult<Designer>> {
     const designer = await db.designer.create({
       data: { ...result.data },
     });
+
+    revalidatePath("/");
+    revalidatePath("/admin");
+    revalidatePath("/admin/designers");
+
     return {
       success: true,
       status: 201,
@@ -140,6 +162,10 @@ export async function update(id: string, rawData: unknown) {
       data: { ...updateData },
     });
 
+    revalidatePath("/");
+    revalidatePath("/admin");
+    revalidatePath("/admin/designers");
+
     return { success: true, status: 200, data: designer };
   } catch (error: unknown) {
     if (isPrismaError(error) && error.code === "P2002") {
@@ -180,6 +206,10 @@ export async function remove(id: string) {
       where: { id },
     });
 
+    revalidatePath("/");
+    revalidatePath("/admin");
+    revalidatePath("/admin/designers");
+
     return {
       success: true,
       status: 200,
@@ -191,6 +221,17 @@ export async function remove(id: string) {
         success: false,
         status: 404,
         message: "Diseñador no encontrado.",
+      };
+    }
+    if (
+      isPrismaError(error) &&
+      (error.code === "P2003" || error.code === "P2014")
+    ) {
+      return {
+        success: false,
+        status: 409,
+        message:
+          "No se puede eliminar el diseñador porque tiene perfumes asociados.",
       };
     }
     return {

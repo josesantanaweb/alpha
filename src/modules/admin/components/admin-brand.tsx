@@ -9,7 +9,7 @@ interface AdminBrandProps {
 }
 
 export const AdminBrand = ({ collapse }: AdminBrandProps): ReactElement => (
-  <div className="border-stroke flex h-15 bg-surface shrink-0 flex-col items-center justify-center gap-1 border-b">
+  <div className="flex h-15 bg-surface shrink-0 flex-col items-center justify-center gap-1">
     <Image
       src={collapse ? ASSETS.IMAGES.LOGO_SMALL : ASSETS.IMAGES.LOGO}
       alt="Aura"

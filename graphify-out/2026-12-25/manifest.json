@@ -690,9 +690,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-navbar.tsx": {
-    "mtime": 1791822006.7259977,
-    "seen": 1792807035.4169679,
-    "ast_hash": "a328fb6df0fdc47c63cb15647664353c",
+    "mtime": 1798255470.0762098,
+    "seen": 1798255495.150743,
+    "ast_hash": "60151e226ae5f1d9665d9ce86e90bae8",
     "semantic_hash": ""
   },
   "src/modules/admin/components/index.ts": {
@@ -2508,27 +2508,27 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-brand.tsx": {
-    "mtime": 1791818948.744761,
-    "seen": 1792807035.416966,
-    "ast_hash": "ed3a8d5b043b80c9b77ee04e07e6fb73",
+    "mtime": 1798254216.510938,
+    "seen": 1798255366.765416,
+    "ast_hash": "5a678473e061eb4b08d79e3967179fa0",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-sidebar/admin-sidebar-item.tsx": {
-    "mtime": 1791772506.1630592,
-    "seen": 1792807035.416975,
-    "ast_hash": "5e4d5a298d5e0eb6fc5a9e3ebb572cac",
+    "mtime": 1798255036.350517,
+    "seen": 1798255366.765776,
+    "ast_hash": "6c102add71ad0151e9367d3651a59327",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-sidebar/admin-sidebar-submenu.tsx": {
-    "mtime": 1789348001.491117,
-    "seen": 1790643688.102983,
-    "ast_hash": "996047fa9286fd2726b8e9da1b45a444",
+    "mtime": 1798253340.8413763,
+    "seen": 1798253400.3378718,
+    "ast_hash": "a2d19f5378f6060775423d0241ac1170",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-sidebar/admin-sidebar.tsx": {
-    "mtime": 1790557538.4406357,
-    "seen": 1790643688.102984,
-    "ast_hash": "ea1a237bf8564e4371487ce4a9ff40af",
+    "mtime": 1798254120.8132734,
+    "seen": 1798255366.765855,
+    "ast_hash": "5e736fedeb76930baa6d12fa03c3bdde",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-sidebar/index.ts": {
@@ -2604,21 +2604,21 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-navbar/admin-notifications-button.tsx": {
-    "mtime": 1791822050.3055155,
-    "seen": 1792807035.416969,
-    "ast_hash": "915bb85b131d402cbd8e8d85d3534695",
+    "mtime": 1798255310.7365386,
+    "seen": 1798255366.765528,
+    "ast_hash": "18c75d4716fce29ee4a9be9293d80367",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-navbar/admin-sidebar-toggle.tsx": {
-    "mtime": 1791819537.0202594,
-    "seen": 1792807035.416969,
-    "ast_hash": "155b7c71b3796753d64156fa1614bb00",
+    "mtime": 1798254748.4047277,
+    "seen": 1798255366.7655292,
+    "ast_hash": "a3703c19b3b7f86f4428dad8ff017fa4",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-navbar/admin-user-info.tsx": {
-    "mtime": 1791821881.8567278,
-    "seen": 1792807035.41697,
-    "ast_hash": "7ed0d12f6c6f4dce70a1078a90f24cef",
+    "mtime": 1798253340.8853414,
+    "seen": 1798253400.3377228,
+    "ast_hash": "fb7004c728906ecb5ed4867610b851c0",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-orders-table.tsx": {
@@ -2628,9 +2628,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-sidebar/admin-sidebar-menu.tsx": {
-    "mtime": 1790564782.4574761,
-    "seen": 1790643688.102837,
-    "ast_hash": "e11757117303dc8d55d40f40a65a5ce1",
+    "mtime": 1798254237.6384563,
+    "seen": 1798255366.7657769,
+    "ast_hash": "eb3182c7e896487b5dd291c85227c8d0",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-row-actions.tsx": {
@@ -3210,9 +3210,9 @@
     "semantic_hash": ""
   },
   "src/constants/admin.ts": {
-    "mtime": 1798247007.4124868,
-    "seen": 1798247229.716823,
-    "ast_hash": "157176ac3535bb07b32b6101ac5a092e",
+    "mtime": 1798255291.4225488,
+    "seen": 1798255366.764203,
+    "ast_hash": "6e8abf5c8c560114a4069ee602c409c8",
     "semantic_hash": ""
   },
   "src/constants/perfumes.ts": {
@@ -3240,45 +3240,51 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-dashboard-metric-card.tsx": {
-    "mtime": 1798247150.846177,
-    "seen": 1798247229.718129,
-    "ast_hash": "9e3e9a07d25a62fcd179e6a9bf2866b7",
+    "mtime": 1798253340.5842507,
+    "seen": 1798253400.3376799,
+    "ast_hash": "7aebacd961c29524222635cb215d1b71",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-dashboard.tsx": {
-    "mtime": 1798247307.5101054,
-    "seen": 1798247344.553029,
-    "ast_hash": "e9b12fabc12e15743a6c6c3dc7366a60",
+    "mtime": 1798253340.5704346,
+    "seen": 1798253400.3376808,
+    "ast_hash": "ca45658a12faf94025553abf3e7f5f25",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-inventory-alerts.tsx": {
-    "mtime": 1798247150.8648908,
-    "seen": 1798247229.718132,
-    "ast_hash": "d12ea89836b75db29c739e60b80dd15b",
+    "mtime": 1798253340.61419,
+    "seen": 1798253400.337682,
+    "ast_hash": "d2598d0bab55b204d6c76533ea13d209",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-order-status-summary.tsx": {
-    "mtime": 1798247150.8856986,
-    "seen": 1798247229.718292,
-    "ast_hash": "b6226150b7db08c381a2b1a5cf1d236a",
+    "mtime": 1798253340.6676416,
+    "seen": 1798253400.337724,
+    "ast_hash": "367f59a722474da2ed3eb5c1090a237e",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-recent-orders.tsx": {
-    "mtime": 1798247150.90845,
-    "seen": 1798247229.718368,
-    "ast_hash": "a360cbae2f5b06926893e09f2bbfb733",
+    "mtime": 1798253340.713686,
+    "seen": 1798253400.337794,
+    "ast_hash": "5c39a5fd890d84ddee05bd7373ca5493",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-sales-chart.tsx": {
-    "mtime": 1798247150.9260652,
-    "seen": 1798247229.718411,
-    "ast_hash": "346b4333f9e6ded2d0431d18633826fa",
+    "mtime": 1798253340.7443268,
+    "seen": 1798253400.337829,
+    "ast_hash": "75140166416ba1648117917cb1fd70d6",
     "semantic_hash": ""
   },
   "src/modules/admin/utils/dashboard.ts": {
     "mtime": 1798247150.7890346,
     "seen": 1798247229.718652,
     "ast_hash": "265616b7a5851b109323890a6dd5068d",
+    "semantic_hash": ""
+  },
+  "src/modules/admin/components/admin-navbar/admin-notifications-button.test.tsx": {
+    "mtime": 1798255291.4473844,
+    "seen": 1798255366.765526,
+    "ast_hash": "745d6f03f1a2a710f4a44af87c35f3e9",
     "semantic_hash": ""
   }
 }

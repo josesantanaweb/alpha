@@ -1,10 +1,12 @@
 import "server-only";
+import { revalidatePath } from "next/cache";
 import { OrderStatus, Perfume, Prisma } from "@prisma/client";
 import { db, isPrismaError } from "@/lib/db";
 import { ApiResult, PaginatedResult } from "@/modules/shared/types";
 import { CreatePerfumeSchema, UpdatePerfumeSchema } from "./schema";
 import {
   VoteCategory,
+  type AdminPerfume,
   type GetPerfumesParams,
   type PerfumeCard,
   type PerfumeWithRelations,
@@ -34,7 +36,7 @@ export async function getAll(
           feeling: true,
           sillage: true,
           projection: true,
-          notes: true,
+          notes: { include: { note: true } },
         },
         take: limit,
         skip: offset,
@@ -67,10 +69,14 @@ export async function getAll(
   }
 }
 
-export async function getAdminList(): Promise<ApiResult<PerfumeCard[]>> {
+export async function getAdminList(): Promise<ApiResult<AdminPerfume[]>> {
   try {
     const perfumes = await db.perfume.findMany({
-      include: { designer: true },
+      include: {
+        designer: true,
+        accords: true,
+        notes: { include: { note: true } },
+      },
       orderBy: { createdAt: "desc" },
     });
 
@@ -248,7 +254,7 @@ export async function getOne(
         feeling: true,
         sillage: true,
         projection: true,
-        notes: true,
+        notes: { include: { note: true } },
       },
     });
 
@@ -295,7 +301,7 @@ export async function getBySlug(
         feeling: true,
         sillage: true,
         projection: true,
-        notes: true,
+        notes: { include: { note: true } },
       },
     });
 
@@ -352,7 +358,7 @@ export async function create(rawData: unknown): Promise<ApiResult<Perfume>> {
   }
 
   try {
-    const { accordIds, ...perfumeData } = result.data;
+    const { accordIds, notes, ...perfumeData } = result.data;
     const perfume = await db.perfume.create({
       data: {
         ...perfumeData,
@@ -361,8 +367,17 @@ export async function create(rawData: unknown): Promise<ApiResult<Perfume>> {
               create: accordIds.map((id) => ({ accordId: id, percentage: 50 })),
             }
           : undefined,
+        notes: notes?.length
+          ? {
+              create: notes.map(({ noteId, stage }) => ({ noteId, stage })),
+            }
+          : undefined,
       },
     });
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/perfumes");
+
     return {
       success: true,
       status: 201,
@@ -404,7 +419,7 @@ export async function update(
   }
 
   try {
-    const { id, accordIds, ...updateData } = result.data;
+    const { id, accordIds, notes, ...updateData } = result.data;
     void id;
 
     const updatedPerfume = await db.perfume.update({
@@ -417,11 +432,28 @@ export async function update(
             create: accordIds.map((accordId) => ({ accordId, percentage: 50 })),
           },
         }),
+        ...(notes && {
+          notes: {
+            deleteMany: {},
+            create: notes.map(({ noteId, stage }) => ({ noteId, stage })),
+          },
+        }),
       },
     });
 
+    revalidatePath("/admin");
+    revalidatePath("/admin/perfumes");
+
     return { success: true, status: 200, data: updatedPerfume };
   } catch (error: unknown) {
+    if (isPrismaError(error) && error.code === "P2002") {
+      return {
+        success: false,
+        status: 409,
+        message: "Ese nombre o slug de perfume ya existe.",
+      };
+    }
+
     if (isPrismaError(error) && error.code === "P2025") {
       return {
         success: false,
@@ -453,6 +485,9 @@ export async function remove(id: string) {
       where: { id },
     });
 
+    revalidatePath("/admin");
+    revalidatePath("/admin/perfumes");
+
     return {
       success: true,
       status: 200,
@@ -467,6 +502,19 @@ export async function remove(id: string) {
         message: "Perfume no encontrado.",
       };
     }
+
+    if (
+      isPrismaError(error) &&
+      (error.code === "P2003" || error.code === "P2014")
+    ) {
+      return {
+        success: false,
+        status: 409,
+        message:
+          "No se puede eliminar el perfume porque tiene carritos u órdenes asociados.",
+      };
+    }
+
     return {
       success: false,
       status: 500,

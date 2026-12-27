@@ -3,16 +3,20 @@
 import type {
   Currency,
   Gender,
+  NoteStage,
   OrderStatus,
   PerfumeType,
 } from "@prisma/client";
 import {
   Boxes,
+  Building2,
   CreditCard,
+  FlaskConical,
+  Flower2,
   FolderKanban,
   Gift,
+  Layers3,
   LayoutDashboard,
-  ListTree,
   LogOut,
   ShoppingBag,
   Ticket,
@@ -57,15 +61,58 @@ export interface AdminOrderStatusSummary {
   percentage: number;
 }
 
+export interface AdminPerfumeDesignerOption {
+  id: string;
+  name: string;
+}
+
+export interface AdminPerfumeOption {
+  id: string;
+  name: string;
+}
+
 export interface AdminPerfumeRow {
   id: string;
   image: string | null;
   name: string;
+  slug: string;
   designer: string;
+  designerId: string;
+  description: string | null;
   type: PerfumeType;
   gender: Gender;
   price: number;
+  discount: number;
   stock: number;
+  remainingMl: number;
+  accordIds: string[];
+  notes: AdminPerfumeNoteAssignment[];
+}
+
+export interface AdminNoteRow {
+  id: string;
+  name: string;
+  image: string | null;
+}
+
+export interface AdminNoteOption {
+  id: string;
+  name: string;
+}
+
+export interface AdminPerfumeNoteAssignment {
+  noteId: string;
+  stage: NoteStage;
+}
+
+export interface AdminDecantRow {
+  id: string;
+  ml: number;
+  price: number;
+  stock: number;
+  image: string | null;
+  perfumeId: string;
+  perfumeName: string;
 }
 
 export interface SubmenuItem {
@@ -85,7 +132,10 @@ const MENU_ICONS = {
   dashboard: LayoutDashboard,
   perfumes: Boxes,
   management: FolderKanban,
-  catalog: ListTree,
+  designers: Building2,
+  accords: Layers3,
+  notes: Flower2,
+  decants: FlaskConical,
   orders: ShoppingBag,
   customers: Users,
   payments: CreditCard,
@@ -137,12 +187,28 @@ export const MENU: Item[] = [
     path: `${ROUTES.ADMIN}/giftcards`,
   },
   {
-    label: "Gestión",
+    label: "Catálogo",
     icon: MENU_ICONS.management,
     submenu: [
       {
-        label: "Inventario",
-        icon: MENU_ICONS.catalog,
+        label: "Diseñadores",
+        icon: MENU_ICONS.designers,
+        path: `${ROUTES.ADMIN}/designers`,
+      },
+      {
+        label: "Acordes",
+        icon: MENU_ICONS.accords,
+        path: `${ROUTES.ADMIN}/accords`,
+      },
+      {
+        label: "Notas olfativas",
+        icon: MENU_ICONS.notes,
+        path: `${ROUTES.ADMIN}/notes`,
+      },
+      {
+        label: "Decants",
+        icon: MENU_ICONS.decants,
+        path: `${ROUTES.ADMIN}/decants`,
       },
     ],
   },

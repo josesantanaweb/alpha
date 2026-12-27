@@ -34,14 +34,14 @@ export const AdminSidebarSubmenu = ({
             aria-label={isCollapse ? label : undefined}
             title={isCollapse ? label : undefined}
             className={clsx(
-              "focus-visible:outline-foreground flex h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
+              "focus-visible:outline-foreground flex h-9 w-full cursor-pointer items-center gap-2 rounded-lg px-3 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2",
               path === pathname
                 ? "bg-surface text-white"
                 : "text-body hover:bg-surface hover:text-foreground",
               !path && "cursor-default"
             )}
           >
-            <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
+            <Icon size={16} strokeWidth={1.75} aria-hidden="true" />
             {!isCollapse && <span>{label}</span>}
           </button>
         </li>

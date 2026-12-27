@@ -25,6 +25,9 @@ export const API_ROUTES = {
   PERFUMES: "/api/perfumes",
   ACCORDS: "/api/accords",
   DESIGNERS: "/api/designers",
+  NOTES: "/api/notes",
+  DECANTS: "/api/decants",
+  UPLOADS: "/api/uploads",
   TAGS: "/api/tags",
   VIBES: "/api/vibes",
   BANNERS: {

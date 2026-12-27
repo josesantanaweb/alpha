@@ -1,5 +1,6 @@
-import { Gender, PerfumeType } from "@prisma/client";
+import { Gender, NoteStage, PerfumeType } from "@prisma/client";
 import { z } from "zod";
+import { createPerfumeSlug } from "./utils/slug";
 
 export const CreatePerfumeSchemaBase = z.object({
   name: z.string().min(3, "El nombre debe tener al menos 3 caracteres").max(50),
@@ -17,30 +18,35 @@ export const CreatePerfumeSchemaBase = z.object({
   price: z.number().min(0, "El precio debe ser mayor o igual a 0"),
   discount: z
     .number()
+    .int("El descuento debe ser un número entero")
     .min(0, "El descuento debe ser mayor o igual a 0")
     .max(100, "El descuento debe ser menor o igual a 100")
     .default(0),
-  stock: z.number().min(0, "El stock debe ser mayor o igual a 0"),
+  stock: z
+    .number()
+    .int("El stock debe ser un número entero")
+    .min(0, "El stock debe ser mayor o igual a 0"),
   remainingMl: z
     .number()
-    .min(0, "El stock debe ser mayor o igual a 0")
-    .max(100, "El stock debe ser menor o igual a 100"),
+    .int("Los mililitros deben ser un número entero")
+    .min(0, "Los mililitros deben ser mayores o iguales a 0")
+    .max(100, "Los mililitros deben ser menores o iguales a 100"),
   accordIds: z.array(z.string().uuid()).optional().default([]),
+  notes: z
+    .array(
+      z.object({
+        noteId: z.string().uuid("ID de nota inválido"),
+        stage: z.nativeEnum(NoteStage),
+      })
+    )
+    .optional()
+    .default([]),
 });
-
-function createSlug(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
 
 export const CreatePerfumeSchema = CreatePerfumeSchemaBase.transform(
   (data) => ({
     ...data,
-    slug: data.slug || createSlug(data.name),
+    slug: data.slug || createPerfumeSlug(data.name),
   })
 );
 
@@ -50,3 +56,4 @@ export const UpdatePerfumeSchema = CreatePerfumeSchemaBase.partial().extend({
 
 export type CreatePerfumeInput = z.infer<typeof CreatePerfumeSchema>;
 export type UpdatePerfumeInput = z.infer<typeof UpdatePerfumeSchema>;
+export type UpdatePerfumePayload = Omit<UpdatePerfumeInput, "id">;

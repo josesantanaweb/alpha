@@ -1,4 +1,5 @@
 import "server-only";
+import { revalidatePath } from "next/cache";
 import { Decant } from "@prisma/client";
 import { db, isPrismaError } from "@/lib/db";
 import {
@@ -7,6 +8,7 @@ import {
   PaginationParams,
 } from "@/modules/shared/types";
 import { CreateDecantSchema, UpdateDecantSchema } from "./schema";
+import type { DecantWithPerfume } from "./types";
 
 export async function getAll(
   params: PaginationParams = {}
@@ -47,6 +49,25 @@ export async function getAll(
         error instanceof Error
           ? error.message
           : "Error al obtener los decants.",
+    };
+  }
+}
+
+export async function getAdminList(): Promise<ApiResult<DecantWithPerfume[]>> {
+  try {
+    const decants = await db.decant.findMany({
+      include: { perfume: true },
+      orderBy: [{ perfume: { name: "asc" } }, { ml: "asc" }],
+    });
+    return { success: true, status: 200, data: decants };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error
+          ? error.message
+          : "Error al obtener los decants para administración.",
     };
   }
 }
@@ -104,6 +125,11 @@ export async function create(rawData: unknown): Promise<ApiResult<Decant>> {
         ...result.data,
       },
     });
+
+    revalidatePath("/admin");
+    revalidatePath("/admin/perfumes");
+    revalidatePath("/admin/decants");
+
     return {
       success: true,
       status: 201,
@@ -145,14 +171,27 @@ export async function update(
   }
 
   try {
-    const { id: _, ...updateData } = result.data;
-    const updatedPerfume = await db.decant.update({
+    const { id: validatedId, ...updateData } = result.data;
+    void validatedId;
+    const updatedDecant = await db.decant.update({
       where: { id },
       data: updateData,
     });
 
-    return { success: true, status: 200, data: updatedPerfume };
+    revalidatePath("/admin");
+    revalidatePath("/admin/perfumes");
+    revalidatePath("/admin/decants");
+
+    return { success: true, status: 200, data: updatedDecant };
   } catch (error: unknown) {
+    if (isPrismaError(error) && error.code === "P2002") {
+      return {
+        success: false,
+        status: 409,
+        message: "Ese tamaño de decant ya existe para el perfume.",
+      };
+    }
+
     if (isPrismaError(error) && error.code === "P2025") {
       return {
         success: false,
@@ -184,6 +223,10 @@ export async function remove(id: string) {
       where: { id },
     });
 
+    revalidatePath("/admin");
+    revalidatePath("/admin/perfumes");
+    revalidatePath("/admin/decants");
+
     return {
       success: true,
       status: 200,
@@ -195,7 +238,18 @@ export async function remove(id: string) {
       return {
         success: false,
         status: 404,
-        message: "Decant no encontrada.",
+        message: "Decant no encontrado.",
+      };
+    }
+    if (
+      isPrismaError(error) &&
+      (error.code === "P2003" || error.code === "P2014")
+    ) {
+      return {
+        success: false,
+        status: 409,
+        message:
+          "No se puede eliminar el decant porque tiene carritos u órdenes asociados.",
       };
     }
     return {

@@ -1,5 +1,11 @@
 import type { Designer } from "@prisma/client";
 import { API_ROUTES } from "@/constants";
+import type { ApiResult } from "@/modules/shared/types";
+import type {
+  CreateDesignerInput,
+  UpdateDesignerPayload,
+} from "@/modules/designers/schema";
+import { createResource, deleteResource, updateResource } from "./crud";
 
 export async function getDesigners(): Promise<
   Pick<Designer, "id" | "name" | "image">[]
@@ -12,4 +18,34 @@ export async function getDesigners(): Promise<
 
   const json = await response.json();
   return json.data;
+}
+
+export function createDesigner(
+  data: CreateDesignerInput
+): Promise<ApiResult<Designer>> {
+  return createResource(
+    API_ROUTES.DESIGNERS,
+    data,
+    "Error al crear el diseñador."
+  );
+}
+
+export function updateDesigner(
+  id: string,
+  data: UpdateDesignerPayload
+): Promise<ApiResult<Designer>> {
+  return updateResource(
+    API_ROUTES.DESIGNERS,
+    id,
+    data,
+    "Error al actualizar el diseñador."
+  );
+}
+
+export function deleteDesigner(id: string): Promise<ApiResult<null>> {
+  return deleteResource(
+    API_ROUTES.DESIGNERS,
+    id,
+    "Error al eliminar el diseñador."
+  );
 }

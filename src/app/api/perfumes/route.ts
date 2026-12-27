@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     return NextResponse.json(result.data, { status: result.status });
   } catch (error: unknown) {
     const message =
-      error instanceof Error ? error.message : "Invalid JSON format";
+      error instanceof Error ? error.message : "Formato JSON inválido.";
     return NextResponse.json({ message }, { status: 400 });
   }
 }

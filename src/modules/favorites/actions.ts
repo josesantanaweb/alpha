@@ -23,7 +23,7 @@ export async function getByIds(
         feeling: true,
         sillage: true,
         projection: true,
-        notes: true,
+        notes: { include: { note: true } },
       },
     });
 
@@ -62,7 +62,7 @@ export async function getUserFavorites(
             feeling: true,
             sillage: true,
             projection: true,
-            notes: true,
+            notes: { include: { note: true } },
           },
         },
       },
