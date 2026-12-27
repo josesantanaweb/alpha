@@ -73,7 +73,11 @@ export async function notifyAdminsOnNewOrder(
           payload
         );
 
-        if (!result.ok && result.status && EXPIRED_STATUS_CODES.has(result.status)) {
+        if (
+          !result.ok &&
+          result.status &&
+          EXPIRED_STATUS_CODES.has(result.status)
+        ) {
           await db.pushSubscription.deleteMany({ where: { id: sub.id } });
         }
       })

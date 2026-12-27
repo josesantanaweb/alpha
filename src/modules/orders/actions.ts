@@ -9,7 +9,7 @@ import {
   getCouponValidationError,
   serializeCoupon,
 } from "@/modules/coupons/utils";
-import { notifyAdminsOnNewOrder } from "@/modules/push/actions";
+import { notifyAdminsOnNewOrder } from "@/modules/notifications/actions";
 import { CreateOrderSchema } from "./schema";
 import { orderInclude, type OrderWithItems } from "./types";
 

@@ -1,0 +1,61 @@
+import { perfumeFixture } from "@/test/perfume-fixture";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { useApp } from "@/modules/shared/stores";
+import { Perfume } from "./perfume";
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ back: vi.fn() }),
+}));
+vi.mock("@/modules/favorites/hooks", () => ({
+  useFavorites: () => ({ ids: [], toggle: vi.fn() }),
+}));
+vi.mock("@/modules/shared/components", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/modules/shared/components")>()),
+  TopBar: () => <div>Barra superior</div>,
+}));
+vi.mock("@/modules/accords/components", () => ({ Accords: () => null }));
+vi.mock("@/modules/reviews/components", () => ({ RatingSummary: () => null }));
+vi.mock("./about-perfume", () => ({
+  AboutPerfume: ({ description }: { description: string }) => (
+    <p>{description}</p>
+  ),
+}));
+vi.mock("./experience", () => ({ Experience: () => null }));
+vi.mock("./notes", () => ({ Notes: () => null }));
+vi.mock("./similar", () => ({ Similar: () => null }));
+vi.mock("./add-to-cart", () => ({
+  AddToCart: ({ perfume }: { perfume: { price: number; ml?: number } }) => (
+    <div>
+      Carrito: {perfume.price} / {perfume.ml ?? "botella"}
+    </div>
+  ),
+}));
+
+describe("Perfume", () => {
+  beforeEach(() => {
+    useApp.setState({ hideHeader: false, hideBottomNav: false });
+  });
+
+  it("updates the displayed price and cart product when selecting a decant", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <Perfume perfume={perfumeFixture} similarPerfumes={[]} />
+    );
+
+    expect(
+      screen.getByRole("heading", { name: "Sauvage" })
+    ).toBeInTheDocument();
+    expect(screen.getByText("Carrito: 100 / botella")).toBeInTheDocument();
+    expect(useApp.getState().hideHeader).toBe(true);
+    expect(useApp.getState().hideBottomNav).toBe(true);
+
+    await user.click(screen.getByRole("button", { name: "10ml" }));
+
+    expect(screen.getByText("Carrito: 50 / 10")).toBeInTheDocument();
+    unmount();
+    expect(useApp.getState().hideHeader).toBe(false);
+    expect(useApp.getState().hideBottomNav).toBe(false);
+  });
+});

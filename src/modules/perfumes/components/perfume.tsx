@@ -48,8 +48,8 @@ export const Perfume = ({
   }, [setHideHeader, setHideBottomNav]);
 
   return (
-    <div className="mb-40 flex w-full flex-col gap-4 p-5">
-      <TopBar />
+    <div className="mb-40 flex w-full flex-col gap-4 p-5 pt-16">
+      <TopBar isFixed />
       <Breadcrumbs
         items={[
           { label: "Inicio", href: "/" },

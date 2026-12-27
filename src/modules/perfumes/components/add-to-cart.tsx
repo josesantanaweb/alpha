@@ -32,6 +32,7 @@ export const AddToCart = ({
       <Button
         onClick={handleAddToCart}
         disabled={added}
+        fullWidth
         className="relative overflow-hidden"
       >
         <AnimatePresence mode="wait" initial={false}>

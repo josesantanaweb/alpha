@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { subscribePush, unsubscribePush } from "@/lib/api/push";
 import { useAuth } from "@/modules/auth/store";
-import { urlBase64ToUint8Array } from "@/modules/push/utils/vapid";
+import { urlBase64ToUint8Array } from "@/modules/notifications/utils/vapid";
 
 interface UsePushSubscription {
   support: boolean;
@@ -43,13 +43,13 @@ export const usePushSubscription = (): UsePushSubscription => {
     ? Notification.permission
     : null;
 
-  const getExistingSubscription = useCallback(async (): Promise<
-    PushSubscription | null
-  > => {
-    if (!isSupported()) return null;
-    const registration = await navigator.serviceWorker.getRegistration("/sw.js");
-    return registration ? registration.pushManager.getSubscription() : null;
-  }, []);
+  const getExistingSubscription =
+    useCallback(async (): Promise<PushSubscription | null> => {
+      if (!isSupported()) return null;
+      const registration =
+        await navigator.serviceWorker.getRegistration("/sw.js");
+      return registration ? registration.pushManager.getSubscription() : null;
+    }, []);
 
   const enable = useCallback(async (): Promise<void> => {
     if (!isAdmin || !token || !isSupported()) return;
@@ -68,9 +68,7 @@ export const usePushSubscription = (): UsePushSubscription => {
 
       const vapidKey = getVapidPublicKey();
       if (!vapidKey) {
-        setError(
-          "VAPID public key no configurada. Contacta al administrador."
-        );
+        setError("VAPID public key no configurada. Contacta al administrador.");
         return;
       }
 
@@ -132,7 +130,9 @@ export const usePushSubscription = (): UsePushSubscription => {
       setSubscribed(false);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Error al desactivar notificaciones."
+        err instanceof Error
+          ? err.message
+          : "Error al desactivar notificaciones."
       );
     } finally {
       setLoading(false);

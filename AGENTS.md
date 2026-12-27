@@ -45,33 +45,34 @@ src/modules/<name>/
 
 ### Existing modules
 
-| Module        | Description                                                |
-| ------------- | ---------------------------------------------------------- |
-| `auth`        | JWT login / register / Google OAuth                        |
-| `perfumes`    | Perfume catalog CRUD, detail page, filtering               |
-| `designers`   | Brand / maison management                                  |
-| `accords`     | Accord taxonomy and similarity results                     |
-| `notes`       | Olfactive notes and note-based perfume discovery           |
-| `tags`        | Tag taxonomy                                               |
-| `decants`     | Decant sizes and pricing per perfume                       |
-| `banners`     | Home promotional banners                                   |
-| `vibes`       | Mood/vibe categories                                       |
-| `home`        | Home page data assembly                                    |
-| `explorer`    | Search, filter, sort catalog                               |
-| `favorites`   | User ↔ Perfume many-to-many favorites                      |
-| `cart`        | Guest + authenticated cart (Zustand + backend sync)        |
-| `checkout`    | Order creation flow                                        |
-| `coupons`     | Percentage/fixed coupons, admin CRUD, checkout redemption  |
-| `orders`      | Order history and status                                   |
-| `reviews`     | Star ratings and review comments                           |
-| `feelings`    | Community vote: love / like / dislike / hate               |
-| `longevities` | Community vote: longevity (weak → veryLong)                |
-| `sillages`    | Community vote: sillage projection (soft → huge)           |
-| `seasons`     | Community vote: season (winter / spring / summer / autumn) |
-| `posts`       | Blog / editorial posts                                     |
-| `uploads`     | Image upload utility                                       |
-| `account`     | User profile and settings                                  |
-| `shared`      | Generic infrastructure (see below)                         |
+| Module          | Description                                                |
+| --------------- | ---------------------------------------------------------- |
+| `auth`          | JWT login / register / Google OAuth                        |
+| `perfumes`      | Perfume catalog CRUD, detail page, filtering               |
+| `designers`     | Brand / maison management                                  |
+| `accords`       | Accord taxonomy and similarity results                     |
+| `notes`         | Olfactive notes and note-based perfume discovery           |
+| `tags`          | Tag taxonomy                                               |
+| `decants`       | Decant sizes and pricing per perfume                       |
+| `banners`       | Home promotional banners                                   |
+| `vibes`         | Mood/vibe categories                                       |
+| `home`          | Home page data assembly                                    |
+| `explorer`      | Search, filter, sort catalog                               |
+| `favorites`     | User ↔ Perfume many-to-many favorites                      |
+| `cart`          | Guest + authenticated cart (Zustand + backend sync)        |
+| `checkout`      | Order creation flow                                        |
+| `coupons`       | Percentage/fixed coupons, admin CRUD, checkout redemption  |
+| `orders`        | Order history and status                                   |
+| `reviews`       | Star ratings and review comments                           |
+| `feelings`      | Community vote: love / like / dislike / hate               |
+| `longevities`   | Community vote: longevity (weak → veryLong)                |
+| `sillages`      | Community vote: sillage projection (soft → huge)           |
+| `seasons`       | Community vote: season (winter / spring / summer / autumn) |
+| `posts`         | Blog / editorial posts                                     |
+| `notifications` | Web Push subscriptions and admin notification activation   |
+| `uploads`       | Image upload utility                                       |
+| `account`       | User profile and settings                                  |
+| `shared`        | Generic infrastructure (see below)                         |
 
 ### Shared infrastructure (`src/modules/shared/`)
 

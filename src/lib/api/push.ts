@@ -1,7 +1,7 @@
 "use client";
 
 import { API_ROUTES } from "@/constants";
-import type { PushSubscriptionInput } from "@/modules/push/schema";
+import type { PushSubscriptionInput } from "@/modules/notifications/schema";
 
 async function authHeaders(token: string): Promise<HeadersInit> {
   return {

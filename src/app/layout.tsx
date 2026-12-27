@@ -11,7 +11,7 @@ import { QueryProvider } from "@/modules/shared/components/providers/query-provi
 import { JsonLd } from "@/modules/shared/components/seo/json-ld";
 import { getAbsoluteUrl } from "@/modules/shared/utils/absolute-url";
 import { AuthInitializer } from "@/modules/auth/components/auth-initializer";
-import { PushNotificationManager } from "@/modules/push/components/push-notification-manager";
+import { NotificationManager } from "@/modules/notifications/components/notification-manager";
 import "./globals.css";
 
 const lato = Lato({
@@ -102,7 +102,7 @@ export default function RootLayout({
         />
         <QueryProvider>
           <AuthInitializer />
-          <PushNotificationManager />
+          <NotificationManager />
           {children}
         </QueryProvider>
       </body>

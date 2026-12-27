@@ -3,17 +3,23 @@
 import { useState, type ReactElement } from "react";
 import { Share } from "lucide-react";
 import { BackButton } from "@/modules/shared/components/navigation/back-button";
+import { cn } from "@/modules/shared/utils/cn";
 import { sharePage } from "@/modules/shared/utils/share-page";
 import { CartButton } from "@/modules/cart/components/cart-button";
 
 interface TopBarProps {
   title?: string;
   isCheckout?: boolean;
+  isFixed?: boolean;
 }
 
 type ShareStatus = "copied" | "error" | null;
 
-export const TopBar = ({ title, isCheckout }: TopBarProps): ReactElement => {
+export const TopBar = ({
+  title,
+  isCheckout,
+  isFixed = false,
+}: TopBarProps): ReactElement => {
   const [shareStatus, setShareStatus] = useState<ShareStatus>(null);
 
   const handleShare = async () => {
@@ -30,7 +36,13 @@ export const TopBar = ({ title, isCheckout }: TopBarProps): ReactElement => {
   };
 
   return (
-    <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center">
+    <div
+      className={cn(
+        "flex w-full items-center justify-between",
+        isFixed &&
+          "bg-canvas fixed top-0 right-0 left-0 z-40 mx-auto px-5 py-4 md:max-w-md"
+      )}
+    >
       <div className="justify-self-start">
         <BackButton />
       </div>

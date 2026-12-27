@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getTokenFromHeaders, verifyToken } from "@/lib/auth";
-import { unsubscribeUser } from "@/modules/push/actions";
-import { UnsubscribeSchema } from "@/modules/push/schema";
+import { unsubscribeUser } from "@/modules/notifications/actions";
+import { UnsubscribeSchema } from "@/modules/notifications/schema";
 
 async function authenticate(request: NextRequest) {
   const token = getTokenFromHeaders(request);

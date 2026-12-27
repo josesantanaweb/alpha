@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "src/app/(main)/explorer/page.tsx": {
-    "mtime": 1797814353.9483292,
-    "seen": 1797814786.4937432,
-    "ast_hash": "1bca44fa979d01a0238f91f5d7ac4c13",
+    "mtime": 1798393244.8588574,
+    "seen": 1798393503.0182369,
+    "ast_hash": "a75c9727042277a380c19a0e0f69f5ec",
     "semantic_hash": ""
   },
   "src/app/(main)/favorites/page.tsx": {
@@ -372,9 +372,9 @@
     "semantic_hash": "d8cbb959a7bf7fcf5cc1174d06caba2b"
   },
   "src/app/api/perfumes/route.ts": {
-    "mtime": 1798388426.4109178,
-    "seen": 1798388891.3238158,
-    "ast_hash": "1fa4690826e51f69ae2a73d57cb1ee1d",
+    "mtime": 1798393220.6168225,
+    "seen": 1798393503.0201118,
+    "ast_hash": "6c558f55e000e55b9cee335c1f60a283",
     "semantic_hash": ""
   },
   "src/app/api/posts/[id]/route.ts": {
@@ -510,9 +510,9 @@
     "semantic_hash": ""
   },
   "src/constants/routes.ts": {
-    "mtime": 1798390444.5735927,
-    "seen": 1798391534.6588218,
-    "ast_hash": "989c207e6ca3714f77fd4be2485057ac",
+    "mtime": 1798393297.6922083,
+    "seen": 1798393503.021089,
+    "ast_hash": "37aa4190e6e233efb0775a6d0a83b541",
     "semantic_hash": ""
   },
   "src/lib/api/accords.ts": {
@@ -1080,9 +1080,9 @@
     "semantic_hash": ""
   },
   "src/modules/explorer/components/explorer.tsx": {
-    "mtime": 1797883946.0607998,
-    "seen": 1797884087.293792,
-    "ast_hash": "eb49c1801c804ae3ed279fd1a337f949",
+    "mtime": 1798393239.4420922,
+    "seen": 1798393503.0272331,
+    "ast_hash": "2f25d7ba5c2c8a37e6ee558220e578fb",
     "semantic_hash": ""
   },
   "src/modules/explorer/components/index.ts": {
@@ -1440,9 +1440,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/notes.tsx": {
-    "mtime": 1798341797.7457523,
-    "seen": 1798342221.079689,
-    "ast_hash": "b9b87d5b0548807fa8044524dae3bfd1",
+    "mtime": 1798393312.8901503,
+    "seen": 1798393503.029637,
+    "ast_hash": "a851cbec48e90f36e427173b261a7363",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-box/index.ts": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume.tsx": {
-    "mtime": 1798390444.8597748,
-    "seen": 1798391534.668952,
-    "ast_hash": "99370000a215fa1d07111fd289fc93d9",
+    "mtime": 1798403683.6979146,
+    "seen": 1798403752.361343,
+    "ast_hash": "3ffe885530979ea66c5ef984c2270daa",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/similar.tsx": {
@@ -1566,9 +1566,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/types.ts": {
-    "mtime": 1798390331.7808862,
-    "seen": 1798391534.669468,
-    "ast_hash": "28fde570a8162c5d12f8589b6d76640b",
+    "mtime": 1798393220.594512,
+    "seen": 1798393503.030334,
+    "ast_hash": "3ab9c66133d39aeb93c18639170cd011",
     "semantic_hash": ""
   },
   "src/modules/push/actions.ts": {
@@ -1782,9 +1782,9 @@
     "semantic_hash": ""
   },
   "src/modules/shared/components/layout/top-bar.tsx": {
-    "mtime": 1797883730.1153443,
-    "seen": 1797883883.8603551,
-    "ast_hash": "91e78b18367c29f2140ff5ef9713f1f3",
+    "mtime": 1798403694.4172935,
+    "seen": 1798403752.36371,
+    "ast_hash": "d54c4b33320940048b4cfd94ee3f57fe",
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/avatar.tsx": {
@@ -2070,9 +2070,9 @@
     "semantic_hash": "157dc92bcca43dd88b595f36de1acf78"
   },
   "AGENTS.md": {
-    "mtime": 1798390916.2736726,
-    "seen": 1798391534.676414,
-    "ast_hash": "a97820ab5783b7cc2981b59eabe64459",
+    "mtime": 1798393364.741199,
+    "seen": 1798393503.0359318,
+    "ast_hash": "27c0b730c1cfea175f7c4ca5072b811b",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -2106,9 +2106,9 @@
     "semantic_hash": "94ced530516885fee6c11d82381f8cab"
   },
   "docs/business-rules.md": {
-    "mtime": 1798390916.2787347,
-    "seen": 1798391534.676546,
-    "ast_hash": "eb55b636d15a7de584cb803fc1864ad0",
+    "mtime": 1798393364.7447798,
+    "seen": 1798393503.0360541,
+    "ast_hash": "448bfb243d9fe241a0f0b37bd78cbd2a",
     "semantic_hash": ""
   },
   "docs/overview.md": {
@@ -2748,15 +2748,15 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/utils/where.test.ts": {
-    "mtime": 1798390514.589957,
-    "seen": 1798391534.669618,
-    "ast_hash": "8fcd06158061aeb814afabcfb25f4edd",
+    "mtime": 1798393342.9229193,
+    "seen": 1798393503.030538,
+    "ast_hash": "48139aa6b976c473dd0b715638e05354",
     "semantic_hash": ""
   },
   "src/modules/perfumes/utils/where.ts": {
-    "mtime": 1797813849.7607973,
-    "seen": 1797814786.502084,
-    "ast_hash": "b64036653f29ca1bb740a3cf02b48b19",
+    "mtime": 1798393220.612635,
+    "seen": 1798393503.030539,
+    "ast_hash": "a1102bfe195bab096721f35fc6f32201",
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/date-picker.tsx": {
@@ -2814,9 +2814,9 @@
     "semantic_hash": ""
   },
   "src/modules/shared/components/layout/top-bar.test.tsx": {
-    "mtime": 1797883323.0611744,
-    "seen": 1797883883.860353,
-    "ast_hash": "fa808c126774d308939d58f0acacba59",
+    "mtime": 1798403683.6997447,
+    "seen": 1798403752.363709,
+    "ast_hash": "9c2083d7a65ce68e3869cad43e2b4c31",
     "semantic_hash": ""
   },
   "src/modules/shared/utils/share-page.test.ts": {
@@ -3741,6 +3741,30 @@
     "mtime": 1798390331.7856011,
     "seen": 1798391534.6695108,
     "ast_hash": "7192aebd57ebb4fb1a2cf54f7750bade",
+    "semantic_hash": ""
+  },
+  "src/app/(main)/notas/[id]/page.tsx": {
+    "mtime": 1798393289.6229253,
+    "seen": 1798393503.018307,
+    "ast_hash": "02baadf5c86bb8d6e603630047bb642c",
+    "semantic_hash": ""
+  },
+  "src/modules/notes/components/index.ts": {
+    "mtime": 1798393289.6111708,
+    "seen": 1798393503.02844,
+    "ast_hash": "03defa0bce306390b0821a868519b74e",
+    "semantic_hash": ""
+  },
+  "src/modules/notes/components/note-perfumes.test.tsx": {
+    "mtime": 1798393380.391547,
+    "seen": 1798393503.0284421,
+    "ast_hash": "cf1a6e50cf5d0afe631d4873161a86fb",
+    "semantic_hash": ""
+  },
+  "src/modules/notes/components/note-perfumes.tsx": {
+    "mtime": 1798393380.4047668,
+    "seen": 1798393503.0284429,
+    "ast_hash": "0eb7d380d734cd7801d2c92c8c37570a",
     "semantic_hash": ""
   }
 }

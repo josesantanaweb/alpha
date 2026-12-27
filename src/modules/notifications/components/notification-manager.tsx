@@ -1,16 +1,14 @@
 "use client";
 
-import type { ReactElement } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactElement } from "react";
 import { BellRing } from "lucide-react";
-import { useAuth } from "@/modules/auth/store";
 import { Button } from "@/modules/shared/components";
+import { useAuth } from "@/modules/auth/store";
 import { usePushSubscription } from "../hooks/use-push-subscription";
 
-export const PushNotificationManager = (): ReactElement | null => {
+export const NotificationManager = (): ReactElement | null => {
   const user = useAuth((s) => s.user);
-  const { support, subscribed, loading, error, enable } =
-    usePushSubscription();
+  const { support, subscribed, loading, error, enable } = usePushSubscription();
   const [actionMessage, setActionMessage] = useState<string | null>(null);
 
   const isAdmin = user?.role === "ADMIN";

@@ -67,6 +67,12 @@ describe("TopBar", () => {
     ).toBeInTheDocument();
   });
 
+  it("stays fixed at the top when enabled", () => {
+    const { container } = render(<TopBar isFixed />);
+
+    expect(container.firstChild).toHaveClass("fixed", "top-0");
+  });
+
   it("shares the current page with its title", async () => {
     const user = userEvent.setup();
     render(<TopBar title="Mi pedido" />);

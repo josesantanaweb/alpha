@@ -53,7 +53,7 @@ export const Accords = ({
             />
           ))}
         </div>
-        <Button asChild variant="outline">
+        <Button asChild variant="outline" fullWidth>
           <Link href={`${ROUTES.ACCORDS}/${perfumeSlug}`}>
             <Search size={16} />
             Buscar por acordes similares
