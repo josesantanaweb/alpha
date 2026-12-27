@@ -30,8 +30,15 @@ export const PerfumeBox = ({
   return (
     <div className={cn("flex shrink-0 flex-col gap-3", className)}>
       <div className="bg-surface border-stroke relative flex h-45 w-full items-center justify-center overflow-hidden rounded-2xl border p-3">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute top-1/2 left-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#D9D9D9]/20 blur-[30px]" />
+        <div
+          aria-hidden="true"
+          className="perfume-card-texture pointer-events-none absolute inset-0 opacity-40"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+        >
+          <div className="perfume-card-glow absolute top-1/2 left-1/2 h-24 w-24 rounded-full bg-white/20 blur-[20px]" />
         </div>
         <div className="absolute top-0 left-0 flex w-full items-center justify-between p-3">
           {perfumeBadge ? <PerfumeBadge label={perfumeBadge} /> : <span />}
@@ -41,7 +48,7 @@ export const PerfumeBox = ({
         </div>
         <Link href={`/perfume/${slug}`} className="flex w-full justify-center">
           <motion.div
-            className="relative h-26 w-24.5 overflow-hidden"
+            className="relative h-28 w-26.5 overflow-hidden"
             whileHover={{ scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           >
@@ -58,11 +65,11 @@ export const PerfumeBox = ({
       <div className="flex w-full items-center justify-between">
         <div className="flex w-full flex-col">
           <div className="flex w-full items-center justify-between">
-            <p className="text-body text-sm italic">{designer.name}</p>
+            <p className="text-body text-xs uppercase">{designer.name}</p>
           </div>
           <div className="flex w-full items-center justify-between">
             <Link href={`/perfume/${slug}`} className="cursor-pointer">
-              <h3 className="max-w-27.5 truncate text-base font-semibold text-white">
+              <h3 className="max-w-27.5 truncate text-sm font-bold text-white">
                 {name}
               </h3>
             </Link>

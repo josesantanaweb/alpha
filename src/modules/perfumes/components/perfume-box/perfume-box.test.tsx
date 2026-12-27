@@ -45,6 +45,22 @@ describe("PerfumeBox components", () => {
     expect(onLikeToggle).toHaveBeenCalledOnce();
   });
 
+  it("renders the decorative glow and grain texture", () => {
+    const { container } = render(
+      <PerfumeBox
+        perfume={perfumeCardFixture}
+        liked={false}
+        onLikeToggle={vi.fn()}
+      />
+    );
+
+    expect(container.querySelector(".perfume-card-glow")).toBeInTheDocument();
+    expect(container.querySelector(".perfume-card-texture")).toHaveAttribute(
+      "aria-hidden",
+      "true"
+    );
+  });
+
   it("renders an accessible-hidden loading skeleton", () => {
     const { container } = render(<PerfumeBoxSkeleton />);
 

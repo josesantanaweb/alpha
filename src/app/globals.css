@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme inline {
   --color-canvas: var(--canvas);
@@ -8,18 +8,18 @@
   --color-stroke: var(--stroke);
   --color-error: var(--error);
   --color-success: var(--success);
-  --font-sans: var(--font-lato, 'Lato');
-  --font-mono: var(--font-fira-code, 'Fira Code');
+  --font-sans: var(--font-lato, "Lato");
+  --font-mono: var(--font-fira-code, "Fira Code");
 }
 
 :root {
   color-scheme: dark;
   --canvas: #131217;
-  --surface: #19181D;
+  --surface: #19181d;
   --body: #686767;
   --foreground: #fff;
   --stroke: #282830;
-  --error: #DB4446;
+  --error: #db4446;
   --success: #19ebb6;
 }
 
@@ -27,7 +27,7 @@
   :root:not(.dark) {
     color-scheme: light;
     --canvas: #131217;
-    --surface: #19181D;
+    --surface: #19181d;
     --body: #686767;
     --foreground: #fff;
     --stroke: #282830;
@@ -37,12 +37,12 @@
 :root.light {
   color-scheme: light;
   --canvas: #131217;
-  --surface: #19181D;
+  --surface: #19181d;
   --foreground: #fff;
   --body: #686767;
   --success: #19ebb6;
   --warning: #f2c94c;
-  --error: #DB4446;
+  --error: #db4446;
   --stroke: #282830;
   --primary: #e0fb32;
   --secondary: #98ed20;
@@ -67,13 +67,45 @@ body {
 
 .skeleton-shimmer {
   background-color: var(--body);
-  background: linear-gradient(100deg,
-      color-mix(in srgb, var(--body) 8%, transparent) 20%,
-      color-mix(in srgb, var(--body) 24%, transparent) 50%,
-      color-mix(in srgb, var(--body) 8%, transparent) 100%);
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--body) 8%, transparent) 20%,
+    color-mix(in srgb, var(--body) 24%, transparent) 50%,
+    color-mix(in srgb, var(--body) 8%, transparent) 100%
+  );
   background-size: 220% 100%;
   animation: skeleton-shimmer 2.2s ease-in-out infinite;
   will-change: background-position;
+}
+
+@keyframes perfume-card-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translate(-46%, -54%) scale(1.15);
+  }
+}
+
+.perfume-card-glow {
+  animation: perfume-card-glow 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.perfume-card-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.65'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  mix-blend-mode: soft-light;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfume-card-glow {
+    animation: none;
+  }
 }
 
 .scrollbar-hide {

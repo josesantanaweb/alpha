@@ -15,12 +15,12 @@ export const PerfumePrice = ({
     return (
       <div className="flex items-center gap-2">
         <p className="text-body text-lg line-through">${Number(price)}</p>
-        <p className="text-lg font-bold text-white">
+        <p className="text-base font-bold text-white">
           ${Number(price) - Number(discount)}
         </p>
       </div>
     );
   }
 
-  return <p className="text-lg font-bold text-white">${Number(price)}</p>;
+  return <p className="text-base font-bold text-white">${Number(price)}</p>;
 };

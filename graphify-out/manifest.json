@@ -1464,9 +1464,9 @@
     "semantic_hash": "c1db3add6299a0094d596546a2bcb774"
   },
   "src/modules/perfumes/components/perfume-box/perfume-box.tsx": {
-    "mtime": 1797814143.476454,
-    "seen": 1797814786.5016582,
-    "ast_hash": "56092aef0ba812190681c82bd766b461",
+    "mtime": 1798407288.3228326,
+    "seen": 1798407363.1549592,
+    "ast_hash": "af6d58d9b72c3eb44ddaaf57bdf95f14",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-box/perfume-price.tsx": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume.tsx": {
-    "mtime": 1798403683.6979146,
-    "seen": 1798403752.361343,
-    "ast_hash": "3ffe885530979ea66c5ef984c2270daa",
+    "mtime": 1798406077.6751018,
+    "seen": 1798407025.9629922,
+    "ast_hash": "36b679244874e329631386d6b98daca5",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/similar.tsx": {
@@ -2028,9 +2028,9 @@
     "semantic_hash": "157dc92bcca43dd88b595f36de1acf78"
   },
   "AGENTS.md": {
-    "mtime": 1798405869.550598,
-    "seen": 1798405890.023707,
-    "ast_hash": "c0046faaa5f235102bf138b10b128a3e",
+    "mtime": 1798405891.3084161,
+    "seen": 1798407025.969161,
+    "ast_hash": "d7521bdcf20a5c3a42210f65a8b33f48",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -3954,9 +3954,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-box/perfume-box.test.tsx": {
-    "mtime": 1798405742.3549657,
-    "seen": 1798405890.0160902,
-    "ast_hash": "c41ec7fce1dbbded71dc91e374c9c6eb",
+    "mtime": 1798406915.953827,
+    "seen": 1798407025.962776,
+    "ast_hash": "94d7c0e69c1e080d4035ff7a9e68f48b",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-catalog-sections.test.tsx": {
