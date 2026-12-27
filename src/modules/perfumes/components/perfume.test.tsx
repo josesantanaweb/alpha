@@ -40,7 +40,7 @@ describe("Perfume", () => {
 
   it("updates the displayed price and cart product when selecting a decant", async () => {
     const user = userEvent.setup();
-    const { unmount } = render(
+    const { container, unmount } = render(
       <Perfume perfume={perfumeFixture} similarPerfumes={[]} />
     );
 
@@ -48,6 +48,11 @@ describe("Perfume", () => {
       screen.getByRole("heading", { name: "Sauvage" })
     ).toBeInTheDocument();
     expect(screen.getByText("Carrito: 100 / botella")).toBeInTheDocument();
+    expect(container.querySelector(".perfume-card-glow")).toBeInTheDocument();
+    expect(container.querySelector(".perfume-card-texture")).toHaveAttribute(
+      "aria-hidden",
+      "true"
+    );
     expect(useApp.getState().hideHeader).toBe(true);
     expect(useApp.getState().hideBottomNav).toBe(true);
 
