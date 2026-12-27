@@ -11,6 +11,7 @@ export async function GET(request: NextRequest) {
     ...parsePaginationParams(searchParams),
     search: getParam("search"),
     accord: getParam("accord"),
+    noteId: getParam("noteId"),
     designer: getParam("designer"),
     tag: getParam("tag"),
     gender: getParam("gender"),

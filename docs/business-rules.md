@@ -209,6 +209,25 @@ Cada perfume puede tener votos de la comunidad en 4 dimensiones:
 
 ---
 
+## 6. Búsqueda por Acordes Similares
+
+- El detalle de cada perfume enlaza a `/acordes/[slug]`.
+- La búsqueda usa los IDs de todos los acordes del perfume seleccionado y excluye ese perfume de los resultados.
+- Un perfume aparece cuando comparte al menos uno de los acordes; no necesita contener todos.
+- Los resultados se ordenan por cantidad de acordes compartidos, rating y nombre.
+- Cada tarjeta indica cuántos y cuáles acordes comparte con el perfume de origen.
+
+---
+
+## 7. Búsqueda por Nota Olfativa
+
+- Cada nota del detalle enlaza a `/notas/[id]` usando su ID, ya que el nombre no es único.
+- `getCards` y `GET /api/perfumes` aceptan `noteId` y filtran mediante la relación `PerfumeNote`.
+- La pantalla muestra la nota, el total de perfumes y las tarjetas ordenadas por rating.
+- Las notas sin perfumes asociados muestran un estado vacío con acceso al catálogo.
+
+---
+
 ## Plantilla para nuevas reglas
 
 ```markdown

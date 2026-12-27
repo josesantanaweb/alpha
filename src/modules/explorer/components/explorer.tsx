@@ -15,6 +15,7 @@ interface ExplorerProps {
   tag?: string;
   gender?: string;
   accord?: string;
+  noteId?: string;
   designer?: string;
   type?: string;
   priceMin?: string;
@@ -28,6 +29,7 @@ export const Explorer = ({
   tag,
   gender,
   accord,
+  noteId,
   designer,
   type,
   priceMin,
@@ -55,6 +57,10 @@ export const Explorer = ({
 
     if (accord) {
       params.set("accord", accord);
+    }
+
+    if (noteId) {
+      params.set("noteId", noteId);
     }
 
     if (designer) {

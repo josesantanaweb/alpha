@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
+import Link from "next/link";
 import { Accord } from "@prisma/client";
 import { Search } from "lucide-react";
+import { ROUTES } from "@/constants";
 import { CollapsibleSection } from "@/modules/shared/components";
 import { Button } from "@/modules/shared/components/ui";
 
@@ -26,9 +28,13 @@ export interface PerfumeAccordData {
 
 interface AccordsProps {
   accords: PerfumeAccordData[];
+  perfumeSlug: string;
 }
 
-export const Accords = ({ accords }: AccordsProps): ReactElement => {
+export const Accords = ({
+  accords,
+  perfumeSlug,
+}: AccordsProps): ReactElement => {
   if (!accords || accords.length === 0) return <></>;
 
   const sortedAccords = [...accords].sort(
@@ -47,9 +53,11 @@ export const Accords = ({ accords }: AccordsProps): ReactElement => {
             />
           ))}
         </div>
-        <Button variant="outline">
-          <Search size={16} />
-          Buscar por acordes similares
+        <Button asChild variant="outline">
+          <Link href={`${ROUTES.ACCORDS}/${perfumeSlug}`}>
+            <Search size={16} />
+            Buscar por acordes similares
+          </Link>
         </Button>
       </div>
     </CollapsibleSection>

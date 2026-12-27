@@ -1,5 +1,7 @@
 import type { NoteStage, PerfumeType } from "@prisma/client";
 
+export const SIMILAR_ACCORDS_LIMIT = 50;
+
 export const PERFUME_TYPE_LABELS: Record<PerfumeType, string> = {
   ARABIC: "Árabe",
   DESIGNER: "Diseñador",

@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Info } from "lucide-react";
+import { ROUTES } from "@/constants";
 import { CollapsibleSection } from "@/modules/shared/components";
 import type { PerfumeNoteWithNote } from "../types";
 
@@ -39,9 +41,11 @@ export const Notes = ({ notes }: NotesProps): ReactElement => {
             </div>
             <div className="flex w-full flex-wrap gap-3">
               {stageNotes.map(({ note }) => (
-                <div
+                <Link
                   key={note.id}
-                  className="bg-surface border-stroke flex h-22 w-22 cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border"
+                  href={`${ROUTES.NOTES}/${note.id}`}
+                  aria-label={`Ver perfumes con ${note.name}`}
+                  className="bg-surface border-stroke hover:border-body focus-visible:outline-foreground flex h-22 w-22 cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border transition-colors focus-visible:outline-2"
                 >
                   <div className="h-10 w-10">
                     <Image
@@ -55,7 +59,7 @@ export const Notes = ({ notes }: NotesProps): ReactElement => {
                   <p className="text-xs font-semibold text-white">
                     {note.name}
                   </p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

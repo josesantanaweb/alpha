@@ -1,6 +1,7 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
 import { OrderStatus, Perfume, Prisma } from "@prisma/client";
+import { SIMILAR_ACCORDS_LIMIT } from "@/constants";
 import { db, isPrismaError } from "@/lib/db";
 import { ApiResult, PaginatedResult } from "@/modules/shared/types";
 import { CreatePerfumeSchema, UpdatePerfumeSchema } from "./schema";
@@ -10,7 +11,9 @@ import {
   type GetPerfumesParams,
   type PerfumeCard,
   type PerfumeWithRelations,
+  type SimilarAccordCard,
 } from "./types";
+import { rankAccordMatches } from "./utils/rank-accord-matches";
 import { buildPerfumeWhere } from "./utils/where";
 
 export async function getAll(
@@ -226,6 +229,43 @@ export async function getSimilarCards(
         error instanceof Error
           ? error.message
           : "Error al obtener los perfumes similares.",
+    };
+  }
+}
+
+export async function getSimilarAccordCards(
+  perfume: PerfumeWithRelations
+): Promise<ApiResult<SimilarAccordCard[]>> {
+  const accordIds = perfume.accords.map((accord) => accord.accordId);
+  if (accordIds.length === 0) {
+    return { success: true, status: 200, data: [] };
+  }
+
+  try {
+    const perfumes = await db.perfume.findMany({
+      where: {
+        id: { not: perfume.id },
+        accords: { some: { accordId: { in: accordIds } } },
+      },
+      include: {
+        designer: true,
+        accords: { include: { accord: true } },
+      },
+    });
+
+    return {
+      success: true,
+      status: 200,
+      data: rankAccordMatches(perfumes, accordIds).slice(
+        0,
+        SIMILAR_ACCORDS_LIMIT
+      ),
+    };
+  } catch {
+    return {
+      success: false,
+      status: 500,
+      message: "Error al obtener perfumes con acordes similares.",
     };
   }
 }

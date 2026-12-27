@@ -50,8 +50,8 @@ src/modules/<name>/
 | `auth`        | JWT login / register / Google OAuth                        |
 | `perfumes`    | Perfume catalog CRUD, detail page, filtering               |
 | `designers`   | Brand / maison management                                  |
-| `accords`     | Accord taxonomy                                            |
-| `notes`       | Olfactive notes (TOP / HEART / BASE)                       |
+| `accords`     | Accord taxonomy and similarity results                     |
+| `notes`       | Olfactive notes and note-based perfume discovery           |
 | `tags`        | Tag taxonomy                                               |
 | `decants`     | Decant sizes and pricing per perfume                       |
 | `banners`     | Home promotional banners                                   |

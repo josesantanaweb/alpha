@@ -40,6 +40,7 @@ export default async function ExplorerPage({
     tag: params.tag,
     gender: params.gender,
     accord: params.accord,
+    noteId: params.noteId,
     designer: params.designer,
     type: params.type,
     priceMin: params.priceMin,
@@ -56,6 +57,7 @@ export default async function ExplorerPage({
     params.tag ??
     params.gender ??
     params.accord ??
+    params.noteId ??
     params.designer ??
     params.type ??
     params.priceMin ??
@@ -71,6 +73,7 @@ export default async function ExplorerPage({
       tag={params.tag}
       gender={params.gender}
       accord={params.accord}
+      noteId={params.noteId}
       designer={params.designer}
       type={params.type}
       priceMin={params.priceMin}

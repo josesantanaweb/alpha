@@ -5,6 +5,18 @@ export type PerfumeCard = Prisma.PerfumeGetPayload<{
   include: { designer: true };
 }>;
 
+export type SimilarAccordCard = PerfumeCard & {
+  sharedAccords: { id: string; name: string; percentage: number }[];
+  sharedCount: number;
+};
+
+export type PerfumeWithAccords = Prisma.PerfumeGetPayload<{
+  include: {
+    designer: true;
+    accords: { include: { accord: true } };
+  };
+}>;
+
 export type AdminPerfume = Prisma.PerfumeGetPayload<{
   include: {
     designer: true;
@@ -35,6 +47,7 @@ export type PerfumeWithRelations = Prisma.PerfumeGetPayload<{
 export interface GetPerfumesParams extends PaginationParams {
   search?: string;
   accord?: string;
+  noteId?: string;
   designer?: string;
   tag?: string;
   gender?: string;

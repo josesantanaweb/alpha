@@ -1,6 +1,8 @@
 export const ROUTES = {
   HOME: "/",
   EXPLORER: "/explorer",
+  ACCORDS: "/acordes",
+  NOTES: "/notas",
   FAVORITES: "/favorites",
   ACCOUNT: "/account",
   ORDERS: "/orders",

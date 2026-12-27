@@ -84,7 +84,7 @@ export const Perfume = ({
           <AboutPerfume description={perfume.description} />
         )}
 
-        <Accords accords={perfume.accords} />
+        <Accords accords={perfume.accords} perfumeSlug={perfume.slug} />
 
         <Notes notes={perfume.notes} />
         <Experience

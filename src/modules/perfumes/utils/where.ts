@@ -18,6 +18,10 @@ export function buildPerfumeWhere(
     };
   }
 
+  if (params.noteId) {
+    where.notes = { some: { noteId: params.noteId } };
+  }
+
   if (params.designer) {
     where.designer = {
       name: { equals: params.designer, mode: "insensitive" },

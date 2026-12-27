@@ -17,6 +17,22 @@ describe("buildPerfumeWhere", () => {
     });
   });
 
+  it("filters accord names case-insensitively", () => {
+    expect(buildPerfumeWhere({ accord: "Amaderado" })).toEqual({
+      accords: {
+        some: {
+          accord: { name: { equals: "Amaderado", mode: "insensitive" } },
+        },
+      },
+    });
+  });
+
+  it("filters perfumes by note ID", () => {
+    expect(buildPerfumeWhere({ noteId: "note-id" })).toEqual({
+      notes: { some: { noteId: "note-id" } },
+    });
+  });
+
   it("returns an empty filter without params", () => {
     expect(buildPerfumeWhere({})).toEqual({});
   });
