@@ -45,24 +45,28 @@ vi.mock("@/lib/api/designers", () => ({
   createDesigner: createDesignerMock,
   updateDesigner: updateDesignerMock,
   deleteDesigner: deleteDesignerMock,
+  deleteDesigners: vi.fn(),
 }));
 
 vi.mock("@/lib/api/accords", () => ({
   createAccord: createAccordMock,
   updateAccord: updateAccordMock,
   deleteAccord: deleteAccordMock,
+  deleteAccords: vi.fn(),
 }));
 
 vi.mock("@/lib/api/notes", () => ({
   createNote: createNoteMock,
   updateNote: updateNoteMock,
   deleteNote: deleteNoteMock,
+  deleteNotes: vi.fn(),
 }));
 
 vi.mock("@/lib/api/decants", () => ({
   createDecant: createDecantMock,
   updateDecant: updateDecantMock,
   deleteDecant: deleteDecantMock,
+  deleteDecants: vi.fn(),
 }));
 
 const perfume = {
@@ -138,10 +142,10 @@ describe("Admin catalog managers", () => {
       title: "decants",
       ui: <AdminDecantsManager decants={[decant]} perfumes={[perfume]} />,
     },
-  ])("places ID first in the $title table", ({ ui }) => {
+  ])("places ID after the selection column in the $title table", ({ ui }) => {
     render(ui);
 
-    expect(screen.getAllByRole("columnheader")[0]).toHaveTextContent("ID");
+    expect(screen.getAllByRole("columnheader")[1]).toHaveTextContent("ID");
     expect(screen.getByText("#123E4567")).toBeInTheDocument();
   });
 

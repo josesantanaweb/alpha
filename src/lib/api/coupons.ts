@@ -6,7 +6,12 @@ import type {
   UpdateCouponInput,
 } from "@/modules/coupons/schema";
 import type { AppliedCoupon, CouponData } from "@/modules/coupons/types";
-import { createResource, deleteResource, updateResource } from "./crud";
+import {
+  createResource,
+  deleteResource,
+  deleteResources,
+  updateResource,
+} from "./crud";
 
 export function createCoupon(
   data: CreateCouponInput,
@@ -64,4 +69,16 @@ export async function validateCouponCode(
       message: "No pudimos conectar con el servidor. Inténtalo de nuevo.",
     };
   }
+}
+
+export function deleteCoupons(
+  ids: string[],
+  token?: string
+): Promise<ApiResult<null>> {
+  return deleteResources(
+    API_ROUTES.COUPONS,
+    ids,
+    "Error al eliminar los cupones.",
+    token
+  );
 }

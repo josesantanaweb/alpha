@@ -1,11 +1,22 @@
 "use client";
 
-import { useMemo, useState, type ReactElement, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Plus } from "lucide-react";
-import { ADMIN_DEFAULT_PAGE_SIZE, ADMIN_PAGE_SIZE_OPTIONS } from "@/constants";
+import { CheckCircle2, Plus, Trash2 } from "lucide-react";
+import {
+  ADMIN_DEFAULT_PAGE_SIZE,
+  ADMIN_PAGE_SIZE_OPTIONS,
+  ADMIN_SUCCESS_MESSAGE_DURATION_MS,
+} from "@/constants";
 import {
   Button,
+  Checkbox,
   SearchInput,
   Select,
   TablePagination,
@@ -38,6 +49,7 @@ interface AdminResourceManagerProps<T extends { id: string }> {
   getItemName: (item: T) => string;
   renderForm: (props: AdminResourceFormProps<T>) => ReactElement;
   deleteItem: (id: string) => Promise<ApiResult<null>>;
+  deleteItems: (ids: string[]) => Promise<ApiResult<null>>;
 }
 
 export function AdminResourceManager<T extends { id: string }>({
@@ -50,6 +62,7 @@ export function AdminResourceManager<T extends { id: string }>({
   getItemName,
   renderForm,
   deleteItem,
+  deleteItems,
 }: AdminResourceManagerProps<T>): ReactElement {
   const router = useRouter();
   const [searchValue, setSearchValue] = useState("");
@@ -58,9 +71,22 @@ export function AdminResourceManager<T extends { id: string }>({
   const [isCreating, setIsCreating] = useState(false);
   const [editingItem, setEditingItem] = useState<T | null>(null);
   const [deletingItem, setDeletingItem] = useState<T | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const capitalizedLabel =
     singularLabel.charAt(0).toUpperCase() + singularLabel.slice(1);
+
+  useEffect(() => {
+    if (!successMessage) return;
+
+    const timeoutId = window.setTimeout(
+      () => setSuccessMessage(""),
+      ADMIN_SUCCESS_MESSAGE_DURATION_MS
+    );
+
+    return () => window.clearTimeout(timeoutId);
+  }, [successMessage]);
 
   const filteredItems = useMemo(() => {
     const search = searchValue.trim().toLocaleLowerCase("es");
@@ -89,6 +115,10 @@ export function AdminResourceManager<T extends { id: string }>({
     currentPage * pageSize,
     currentPage * pageSize + pageSize
   );
+  const selectedCount = selectedIds.size;
+  const allPageSelected =
+    pageItems.length > 0 && pageItems.every((item) => selectedIds.has(item.id));
+  const somePageSelected = pageItems.some((item) => selectedIds.has(item.id));
   const pageOptions = Array.from({ length: pageCount }, (_, index) => index);
   const formItem = isCreating ? null : editingItem;
 
@@ -109,11 +139,50 @@ export function AdminResourceManager<T extends { id: string }>({
   };
 
   const handleDeleted = () => {
+    const deletedId = deletingItem?.id;
     setDeletingItem(null);
+    if (deletedId) {
+      setSelectedIds((current) => {
+        const next = new Set(current);
+        next.delete(deletedId);
+        return next;
+      });
+    }
     setSuccessMessage(
       `${capitalizedLabel} eliminad${feminine ? "a" : "o"} correctamente.`
     );
     router.refresh();
+  };
+
+  const handleBulkDeleted = () => {
+    setIsBulkDeleteOpen(false);
+    setSelectedIds(new Set());
+    setSuccessMessage(
+      `Se ${selectedCount === 1 ? "eliminó" : "eliminaron"} ${selectedCount} ${
+        selectedCount === 1 ? singularLabel : pluralLabel
+      } correctamente.`
+    );
+    router.refresh();
+  };
+
+  const toggleItemSelection = (id: string) => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const togglePageSelection = () => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      pageItems.forEach((item) => {
+        if (allPageSelected) next.delete(item.id);
+        else next.add(item.id);
+      });
+      return next;
+    });
   };
 
   return (
@@ -139,19 +208,35 @@ export function AdminResourceManager<T extends { id: string }>({
               className="w-full sm:w-64"
               inputSize="sm"
             />
-            <Button
-              variant="primary"
-              size="sm"
-              className="w-fit capitalize"
-              onClick={() => {
-                setSuccessMessage("");
-                setEditingItem(null);
-                setIsCreating(true);
-              }}
-            >
-              <Plus size={16} />
-              Agregar {singularLabel}
-            </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              {selectedCount > 0 && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="bg-error/10 text-error hover:bg-error/20 w-fit normal-case"
+                  onClick={() => {
+                    setSuccessMessage("");
+                    setIsBulkDeleteOpen(true);
+                  }}
+                >
+                  <Trash2 size={16} />
+                  Eliminar selección ({selectedCount})
+                </Button>
+              )}
+              <Button
+                variant="primary"
+                size="sm"
+                className="w-fit capitalize"
+                onClick={() => {
+                  setSuccessMessage("");
+                  setEditingItem(null);
+                  setIsCreating(true);
+                }}
+              >
+                <Plus size={16} />
+                Agregar {singularLabel}
+              </Button>
+            </div>
           </div>
 
           {successMessage && (
@@ -168,6 +253,14 @@ export function AdminResourceManager<T extends { id: string }>({
             <table className="w-full min-w-175 text-left">
               <thead>
                 <tr className="border-stroke bg-surface border-b text-sm font-medium text-white">
+                  <th className="w-11 px-4 py-2.5">
+                    <Checkbox
+                      checked={allPageSelected}
+                      indeterminate={somePageSelected && !allPageSelected}
+                      onChange={togglePageSelection}
+                      aria-label={`Seleccionar ${pluralLabel} de esta página`}
+                    />
+                  </th>
                   <th className="px-4 py-2.5">ID</th>
                   {columns.map((column) => (
                     <th key={column.id} className="px-4 py-2.5">
@@ -183,6 +276,13 @@ export function AdminResourceManager<T extends { id: string }>({
                     key={item.id}
                     className="border-stroke border-b last:border-0 hover:bg-white/3"
                   >
+                    <td className="px-4 py-3">
+                      <Checkbox
+                        checked={selectedIds.has(item.id)}
+                        onChange={() => toggleItemSelection(item.id)}
+                        aria-label={`Seleccionar ${getItemName(item)}`}
+                      />
+                    </td>
                     <td className="text-body px-4 py-3 text-sm">
                       #{item.id.slice(0, 8).toUpperCase()}
                     </td>
@@ -213,7 +313,7 @@ export function AdminResourceManager<T extends { id: string }>({
                 {pageItems.length === 0 && (
                   <tr>
                     <td
-                      colSpan={columns.length + 2}
+                      colSpan={columns.length + 3}
                       className="text-body px-4 py-12 text-center text-sm"
                     >
                       No se encontraron {pluralLabel}.
@@ -272,6 +372,17 @@ export function AdminResourceManager<T extends { id: string }>({
           onClose={() => setDeletingItem(null)}
           onDeleted={handleDeleted}
           deleteItem={() => deleteItem(deletingItem.id)}
+        />
+      )}
+      {isBulkDeleteOpen && (
+        <AdminResourceDeleteModal
+          name={`${selectedCount} ${
+            selectedCount === 1 ? singularLabel : pluralLabel
+          }`}
+          resourceLabel={selectedCount === 1 ? singularLabel : pluralLabel}
+          onClose={() => setIsBulkDeleteOpen(false)}
+          onDeleted={handleBulkDeleted}
+          deleteItem={() => deleteItems(Array.from(selectedIds))}
         />
       )}
     </>

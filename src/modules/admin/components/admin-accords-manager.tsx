@@ -2,7 +2,7 @@
 
 import type { ReactElement } from "react";
 import type { Accord } from "@prisma/client";
-import { deleteAccord } from "@/lib/api/accords";
+import { deleteAccord, deleteAccords } from "@/lib/api/accords";
 import { AdminAccordFormModal } from "./admin-accord-form-modal";
 import {
   AdminResourceManager,
@@ -35,6 +35,7 @@ export const AdminAccordsManager = ({
     columns={columns}
     getItemName={getAccordName}
     deleteItem={deleteAccord}
+    deleteItems={deleteAccords}
     renderForm={(props) => <AdminAccordFormModal {...props} />}
   />
 );

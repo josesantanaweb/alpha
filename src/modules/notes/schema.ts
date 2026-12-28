@@ -1,7 +1,12 @@
 import { z } from "zod";
 
 export const CreateNoteSchema = z.object({
-  name: z.string().min(3, "El nombre debe tener al menos 3 caracteres").max(30),
+  name: z
+    .string()
+    .trim()
+    .min(3, "El nombre debe tener al menos 3 caracteres")
+    .max(30)
+    .transform((value) => value.replace(/\s+/g, " ")),
   image: z.string().optional().nullable(),
 });
 

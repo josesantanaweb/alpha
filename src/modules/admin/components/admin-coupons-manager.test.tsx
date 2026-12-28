@@ -21,6 +21,7 @@ vi.mock("@/lib/api/coupons", () => ({
   createCoupon: createCouponMock,
   updateCoupon: updateCouponMock,
   deleteCoupon: deleteCouponMock,
+  deleteCoupons: vi.fn(),
 }));
 
 describe("AdminCouponsManager", () => {

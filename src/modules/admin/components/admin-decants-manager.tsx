@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import { deleteDecant } from "@/lib/api/decants";
+import { deleteDecant, deleteDecants } from "@/lib/api/decants";
 import { cn, formatPrice } from "@/modules/shared/utils";
 import type { AdminDecantRow, AdminPerfumeOption } from "../types";
 import { AdminDecantFormModal } from "./admin-decant-form-modal";
@@ -74,6 +74,7 @@ export const AdminDecantsManager = ({
     columns={columns}
     getItemName={getDecantName}
     deleteItem={deleteDecant}
+    deleteItems={deleteDecants}
     renderForm={(props) => (
       <AdminDecantFormModal {...props} perfumes={perfumes} />
     )}

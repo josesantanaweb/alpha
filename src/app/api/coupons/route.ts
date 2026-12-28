@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { authenticateAdmin } from "@/lib/admin-auth";
+import { handleAdminBulkDelete } from "@/lib/admin-bulk-delete";
 import { parsePaginationParams } from "@/lib/pagination";
-import { create, getAll } from "@/modules/coupons/actions";
+import { create, getAll, removeMany } from "@/modules/coupons/actions";
 
 export async function GET(request: NextRequest) {
   const admin = await authenticateAdmin(request);
@@ -40,4 +41,8 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
+}
+
+export async function DELETE(request: NextRequest) {
+  return handleAdminBulkDelete(request, removeMany);
 }

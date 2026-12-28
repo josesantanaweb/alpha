@@ -114,10 +114,10 @@ const FilterSheetContent = ({
               </div>
 
               <div className="flex items-center gap-3">
-                <Button variant="outline" onClick={handleClear}>
+                <Button variant="outline" onClick={handleClear} fullWidth>
                   Limpiar
                 </Button>
-                <Button onClick={handleApply} disabled={!hasActiveFilters}>
+                <Button onClick={handleApply} disabled={!hasActiveFilters} fullWidth>
                   Aplicar
                 </Button>
               </div>

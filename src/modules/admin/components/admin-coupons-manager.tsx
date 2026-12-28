@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactElement } from "react";
-import { deleteCoupon } from "@/lib/api/coupons";
+import { deleteCoupon, deleteCoupons } from "@/lib/api/coupons";
 import { formatDate } from "@/modules/shared/utils/format-date";
 import { formatPrice } from "@/modules/shared/utils/format-price";
 import { useAuth } from "@/modules/auth/store";
@@ -85,6 +85,7 @@ export const AdminCouponsManager = ({
       columns={columns}
       getItemName={getCouponName}
       deleteItem={(id) => deleteCoupon(id, token ?? undefined)}
+      deleteItems={(ids) => deleteCoupons(ids, token ?? undefined)}
       renderForm={(props) => <AdminCouponFormModal {...props} />}
     />
   );

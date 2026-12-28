@@ -22,10 +22,14 @@ const response = {
   userReview: null,
 };
 
-function renderSummary() {
+function renderSummary(reviewCount = 1) {
   return render(
     <QueryProvider>
-      <RatingSummary perfumeId="perfume-1" rating={4.5} reviewCount={1} />
+      <RatingSummary
+        perfumeId="perfume-1"
+        rating={4.5}
+        reviewCount={reviewCount}
+      />
     </QueryProvider>
   );
 }
@@ -45,16 +49,23 @@ describe("RatingSummary", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders the empty state", async () => {
+  it("renders the empty state without the rating summary", async () => {
     vi.mocked(getReviews).mockResolvedValue({
       ...response,
       data: [],
       total: 0,
     });
-    renderSummary();
+    renderSummary(0);
 
     expect(
       await screen.findByText("No hay reseñas aún. Sé el primero en opinar.")
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "4.5" })
+    ).not.toBeInTheDocument();
+    expect(screen.queryByText("0 Reseñas")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Agrega tu Reseña" })
     ).toBeInTheDocument();
   });
 

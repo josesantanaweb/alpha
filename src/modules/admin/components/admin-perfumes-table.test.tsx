@@ -1,10 +1,13 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminPerfumeRow } from "../types";
 import { AdminPerfumesTable } from "./admin-perfumes-table";
 
-const { refreshMock } = vi.hoisted(() => ({ refreshMock: vi.fn() }));
+const { deletePerfumesMock, refreshMock } = vi.hoisted(() => ({
+  deletePerfumesMock: vi.fn(),
+  refreshMock: vi.fn(),
+}));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: refreshMock }),
@@ -14,6 +17,7 @@ vi.mock("@/lib/api/perfumes", () => ({
   createPerfume: vi.fn(),
   updatePerfume: vi.fn(),
   deletePerfume: vi.fn(),
+  deletePerfumes: deletePerfumesMock,
 }));
 
 const designers = [
@@ -44,6 +48,11 @@ const renderTable = () =>
   );
 
 describe("AdminPerfumesTable", () => {
+  beforeEach(() => {
+    deletePerfumesMock.mockReset();
+    refreshMock.mockReset();
+  });
+
   it("opens the edit form for the selected row", async () => {
     const user = userEvent.setup();
     renderTable();
@@ -64,5 +73,31 @@ describe("AdminPerfumesTable", () => {
 
     expect(screen.getByRole("dialog")).toHaveAccessibleName("Eliminar perfume");
     expect(screen.getByRole("dialog")).toHaveTextContent(perfume.name);
+  });
+
+  it("deletes the selected perfumes after confirmation", async () => {
+    const user = userEvent.setup();
+    deletePerfumesMock.mockResolvedValue({
+      success: true,
+      status: 200,
+      data: null,
+    });
+    renderTable();
+
+    await user.click(
+      screen.getByRole("checkbox", { name: "Seleccionar Naxos" })
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Eliminar selección (1)" })
+    );
+    await user.click(screen.getByRole("button", { name: "Eliminar" }));
+
+    await waitFor(() =>
+      expect(deletePerfumesMock).toHaveBeenCalledWith([perfume.id])
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Se eliminó 1 perfume correctamente."
+    );
+    expect(refreshMock).toHaveBeenCalledOnce();
   });
 });

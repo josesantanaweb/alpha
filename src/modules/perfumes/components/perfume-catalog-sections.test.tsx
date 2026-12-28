@@ -102,4 +102,10 @@ describe("Perfume catalog sections", () => {
       "/explorer"
     );
   });
+
+  it("hides the similar section when there are no perfumes", () => {
+    const { container } = render(<Similar perfumes={[]} isLoading={false} />);
+
+    expect(container).toBeEmptyDOMElement();
+  });
 });

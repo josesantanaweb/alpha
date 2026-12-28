@@ -228,3 +228,33 @@ export async function remove(id: string) {
     };
   }
 }
+
+export async function removeMany(ids: string[]): Promise<ApiResult<null>> {
+  if (ids.length === 0) {
+    return {
+      success: false,
+      status: 400,
+      message: "Selecciona al menos un acorde.",
+    };
+  }
+
+  try {
+    await db.accord.deleteMany({ where: { id: { in: ids } } });
+    revalidatePath("/admin");
+    revalidatePath("/admin/accords");
+
+    return {
+      success: true,
+      status: 200,
+      data: null,
+      message: "Acordes eliminados con éxito.",
+    };
+  } catch (error: unknown) {
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Error interno del servidor.",
+    };
+  }
+}

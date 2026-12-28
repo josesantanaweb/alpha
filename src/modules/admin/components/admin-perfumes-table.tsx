@@ -16,13 +16,14 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
-import { Boxes, CheckCircle2, Mars, Plus, Tags } from "lucide-react";
+import { Boxes, CheckCircle2, Mars, Plus, Tags, Trash2 } from "lucide-react";
 import {
   ADMIN_ALL_FILTER_VALUE,
   ADMIN_DEFAULT_PAGE_SIZE,
   ADMIN_PAGE_SIZE_OPTIONS,
   PERFUME_TYPE_LABELS,
 } from "@/constants";
+import { deletePerfumes } from "@/lib/api/perfumes";
 import {
   Button,
   Checkbox,
@@ -40,6 +41,7 @@ import type {
 } from "@/modules/admin/types";
 import { AdminDeletePerfumeModal } from "./admin-delete-perfume-modal";
 import { AdminPerfumeFormModal } from "./admin-perfume-form-modal";
+import { AdminResourceDeleteModal } from "./admin-resource-delete-modal";
 import { AdminRowActions } from "./admin-row-actions";
 
 export interface AdminPerfumesTableProps {
@@ -215,6 +217,8 @@ export const AdminPerfumesTable = ({
   );
   const [deletingPerfume, setDeletingPerfume] =
     useState<AdminPerfumeRow | null>(null);
+  const [rowSelection, setRowSelection] = useState<Record<string, true>>({});
+  const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const columns = useMemo(
     () =>
@@ -301,17 +305,24 @@ export const AdminPerfumesTable = ({
     features,
     columns,
     data: filteredPerfumes,
+    getRowId: (perfume) => perfume.id,
     globalFilterFn: "includesString",
     getColumnCanGlobalFilter: (column) =>
       column.id === "name" || column.id === "designer",
     state: {
       globalFilter: searchValue,
       pagination,
+      rowSelection,
     },
     onGlobalFilterChange: setSearchValue,
     onPaginationChange: setPagination,
+    onRowSelectionChange: setRowSelection,
   });
 
+  const selectedPerfumeIds = Object.keys(rowSelection).filter(
+    (id) => rowSelection[id]
+  );
+  const selectedCount = selectedPerfumeIds.length;
   const { pageIndex } = table.state.pagination;
   const totalRows = table.getRowCount();
   const pageCount = table.getPageCount();
@@ -335,7 +346,19 @@ export const AdminPerfumesTable = ({
 
   const handleDeleted = () => {
     setDeletingPerfume(null);
+    setRowSelection({});
     setSuccessMessage("Perfume eliminado correctamente.");
+    router.refresh();
+  };
+
+  const handleBulkDeleted = () => {
+    setIsBulkDeleteOpen(false);
+    setRowSelection({});
+    setSuccessMessage(
+      `Se ${selectedCount === 1 ? "eliminó" : "eliminaron"} ${selectedCount} ${
+        selectedCount === 1 ? "perfume" : "perfumes"
+      } correctamente.`
+    );
     router.refresh();
   };
 
@@ -382,18 +405,34 @@ export const AdminPerfumesTable = ({
               </div>
             </div>
 
-            <Button
-              variant="primary"
-              size="sm"
-              className="w-fit capitalize"
-              onClick={() => {
-                setSuccessMessage("");
-                setIsCreateOpen(true);
-              }}
-            >
-              <Plus size={16} />
-              Agregar perfume
-            </Button>
+            <div className="flex flex-wrap items-center gap-3">
+              {selectedCount > 0 && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  className="bg-error/10 text-error hover:bg-error/20 w-fit normal-case"
+                  onClick={() => {
+                    setSuccessMessage("");
+                    setIsBulkDeleteOpen(true);
+                  }}
+                >
+                  <Trash2 size={16} />
+                  Eliminar selección ({selectedCount})
+                </Button>
+              )}
+              <Button
+                variant="primary"
+                size="sm"
+                className="w-fit capitalize"
+                onClick={() => {
+                  setSuccessMessage("");
+                  setIsCreateOpen(true);
+                }}
+              >
+                <Plus size={16} />
+                Agregar perfume
+              </Button>
+            </div>
           </div>
 
           {successMessage && (
@@ -505,6 +544,17 @@ export const AdminPerfumesTable = ({
           perfume={deletingPerfume}
           onClose={() => setDeletingPerfume(null)}
           onDeleted={handleDeleted}
+        />
+      )}
+      {isBulkDeleteOpen && (
+        <AdminResourceDeleteModal
+          name={`${selectedCount} ${
+            selectedCount === 1 ? "perfume" : "perfumes"
+          }`}
+          resourceLabel={selectedCount === 1 ? "perfume" : "perfumes"}
+          onClose={() => setIsBulkDeleteOpen(false)}
+          onDeleted={handleBulkDeleted}
+          deleteItem={() => deletePerfumes(selectedPerfumeIds)}
         />
       )}
     </>

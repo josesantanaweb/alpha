@@ -5,7 +5,12 @@ import type {
   CreateDecantInput,
   UpdateDecantPayload,
 } from "@/modules/decants/schema";
-import { createResource, deleteResource, updateResource } from "./crud";
+import {
+  createResource,
+  deleteResource,
+  deleteResources,
+  updateResource,
+} from "./crud";
 
 export function createDecant(
   data: CreateDecantInput
@@ -27,4 +32,12 @@ export function updateDecant(
 
 export function deleteDecant(id: string): Promise<ApiResult<null>> {
   return deleteResource(API_ROUTES.DECANTS, id, "Error al eliminar el decant.");
+}
+
+export function deleteDecants(ids: string[]): Promise<ApiResult<null>> {
+  return deleteResources(
+    API_ROUTES.DECANTS,
+    ids,
+    "Error al eliminar los decants."
+  );
 }

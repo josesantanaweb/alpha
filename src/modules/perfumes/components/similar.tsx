@@ -17,7 +17,9 @@ export const Similar = ({
   isLoading,
   likedIds,
   onLikeToggle,
-}: SimilarProps): ReactElement => {
+}: SimilarProps): ReactElement | null => {
+  if (!isLoading && perfumes.length === 0) return null;
+
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">

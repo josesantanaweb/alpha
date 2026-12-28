@@ -4,7 +4,7 @@ import type { ReactElement } from "react";
 import Image from "next/image";
 import type { Designer } from "@prisma/client";
 import { Boxes } from "lucide-react";
-import { deleteDesigner } from "@/lib/api/designers";
+import { deleteDesigner, deleteDesigners } from "@/lib/api/designers";
 import { AdminDesignerFormModal } from "./admin-designer-form-modal";
 import {
   AdminResourceManager,
@@ -77,6 +77,7 @@ export const AdminDesignersManager = ({
     columns={columns}
     getItemName={getDesignerName}
     deleteItem={deleteDesigner}
+    deleteItems={deleteDesigners}
     renderForm={(props) => <AdminDesignerFormModal {...props} />}
   />
 );

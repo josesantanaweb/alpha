@@ -6,6 +6,7 @@ import type {
   UpdatePerfumePayload,
 } from "@/modules/perfumes/schema";
 import { getAuthHeaders } from "./auth-headers";
+import { deleteResources } from "./crud";
 
 export interface GetPerfumesParams {
   search?: string;
@@ -149,4 +150,12 @@ export async function deletePerfume(id: string): Promise<ApiResult<null>> {
       message: "No pudimos conectar con el servidor. Inténtalo de nuevo.",
     };
   }
+}
+
+export function deletePerfumes(ids: string[]): Promise<ApiResult<null>> {
+  return deleteResources(
+    API_ROUTES.PERFUMES,
+    ids,
+    "Error al eliminar los perfumes."
+  );
 }

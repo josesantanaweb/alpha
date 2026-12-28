@@ -676,3 +676,45 @@ export async function getUserVotes(
     };
   }
 }
+
+export async function removeMany(ids: string[]): Promise<ApiResult<null>> {
+  if (ids.length === 0) {
+    return {
+      success: false,
+      status: 400,
+      message: "Selecciona al menos un perfume.",
+    };
+  }
+
+  try {
+    await db.perfume.deleteMany({ where: { id: { in: ids } } });
+    revalidatePath("/admin");
+    revalidatePath("/admin/perfumes");
+
+    return {
+      success: true,
+      status: 200,
+      data: null,
+      message: "Perfumes eliminados con éxito.",
+    };
+  } catch (error: unknown) {
+    if (
+      isPrismaError(error) &&
+      (error.code === "P2003" || error.code === "P2014")
+    ) {
+      return {
+        success: false,
+        status: 409,
+        message:
+          "No se pueden eliminar los perfumes seleccionados porque tienen carritos u órdenes asociados.",
+      };
+    }
+
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Error interno del servidor.",
+    };
+  }
+}

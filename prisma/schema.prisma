@@ -31,6 +31,7 @@ model Perfume {
   slug        String      @unique
   type        PerfumeType
   gender      Gender
+  releaseYear Int?
   description String?
   image       String?
   price       Decimal     @db.Decimal(10, 2)
@@ -166,7 +167,7 @@ model Accord {
 model PerfumeAccord {
   perfumeId  String
   accordId   String
-  percentage Int
+  percentage Float
 
   perfume Perfume @relation(fields: [perfumeId], references: [id], onDelete: Cascade)
   accord  Accord  @relation(fields: [accordId], references: [id], onDelete: Cascade)
@@ -181,10 +182,11 @@ model Tag {
 }
 
 model Note {
-  id       String        @id @default(uuid())
-  name     String
-  image    String?
-  perfumes PerfumeNote[]
+  id             String        @id @default(uuid())
+  name           String
+  normalizedName String        @unique
+  image          String?
+  perfumes       PerfumeNote[]
 }
 
 model PerfumeNote {

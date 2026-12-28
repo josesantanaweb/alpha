@@ -28,7 +28,12 @@ vi.mock("@/modules/perfumes/components", () => ({
   ),
 }));
 
-const note = { id: "mandarina-id", name: "Mandarina", image: null };
+const note = {
+  id: "mandarina-id",
+  name: "Mandarina",
+  normalizedName: "mandarina",
+  image: null,
+};
 const assignment = {
   perfumeId: "perfume-id",
   noteId: note.id,

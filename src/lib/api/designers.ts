@@ -5,7 +5,12 @@ import type {
   CreateDesignerInput,
   UpdateDesignerPayload,
 } from "@/modules/designers/schema";
-import { createResource, deleteResource, updateResource } from "./crud";
+import {
+  createResource,
+  deleteResource,
+  deleteResources,
+  updateResource,
+} from "./crud";
 
 export async function getDesigners(): Promise<
   Pick<Designer, "id" | "name" | "image">[]
@@ -47,5 +52,13 @@ export function deleteDesigner(id: string): Promise<ApiResult<null>> {
     API_ROUTES.DESIGNERS,
     id,
     "Error al eliminar el diseñador."
+  );
+}
+
+export function deleteDesigners(ids: string[]): Promise<ApiResult<null>> {
+  return deleteResources(
+    API_ROUTES.DESIGNERS,
+    ids,
+    "Error al eliminar los diseñadores."
   );
 }

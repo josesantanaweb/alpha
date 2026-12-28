@@ -2,6 +2,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { normalizeNoteName } from "../src/modules/notes/utils/normalize-note-name";
 import perfumesData from "./data/perfumes.json";
 
 const prisma = new PrismaClient({
@@ -27,6 +28,7 @@ interface SeedPerfume {
   reviewCount: number;
   type: "ARABIC" | "DESIGNER";
   gender: "MALE" | "FEMALE" | "UNISEX";
+  releaseYear?: number | null;
   discount: number;
 }
 
@@ -39,6 +41,7 @@ interface SeedPerfumeInput {
   image: string;
   type: "ARABIC" | "DESIGNER";
   gender: "MALE" | "FEMALE" | "UNISEX";
+  releaseYear?: number | null;
   discount: number;
 }
 
@@ -233,7 +236,6 @@ async function main() {
   await prisma.userVote.deleteMany();
   await prisma.perfumeNote.deleteMany();
   await prisma.perfume.deleteMany();
-  await prisma.note.deleteMany();
   await prisma.banner.deleteMany();
   await prisma.accord.deleteMany();
   await prisma.designer.deleteMany();
@@ -272,8 +274,11 @@ async function main() {
   const createdNotes = [];
 
   for (const note of notePool) {
-    const createdNote = await prisma.note.create({
-      data: { name: note.name, image: note.image },
+    const normalizedName = normalizeNoteName(note.name);
+    const createdNote = await prisma.note.upsert({
+      where: { normalizedName },
+      update: { name: note.name, image: note.image },
+      create: { name: note.name, normalizedName, image: note.image },
     });
     createdNotes.push({ ...createdNote, stage: note.stage });
   }
@@ -299,6 +304,7 @@ async function main() {
         reviewCount: perfume.reviewCount,
         type: perfume.type,
         gender: perfume.gender,
+        releaseYear: perfume.releaseYear,
         discount: perfume.discount,
       },
     });

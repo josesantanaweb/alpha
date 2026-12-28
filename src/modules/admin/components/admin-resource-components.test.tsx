@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ADMIN_SUCCESS_MESSAGE_DURATION_MS } from "@/constants";
 import { AdminBrand } from "./admin-brand";
 import { AdminFormModal } from "./admin-form-modal";
 import { AdminResourceDeleteModal } from "./admin-resource-delete-modal";
@@ -21,6 +22,7 @@ const columns = [
 
 describe("Admin resource components", () => {
   beforeEach(() => refresh.mockReset());
+  afterEach(() => vi.useRealTimers());
 
   it("switches the admin logo when collapsed", () => {
     const { rerender } = render(<AdminBrand collapse={false} />);
@@ -134,6 +136,7 @@ describe("Admin resource components", () => {
           </button>
         )}
         deleteItem={vi.fn()}
+        deleteItems={vi.fn()}
       />
     );
 
@@ -149,5 +152,49 @@ describe("Admin resource components", () => {
       "Acorde creado correctamente."
     );
     expect(refresh).toHaveBeenCalledOnce();
+  });
+
+  it("deletes all selected resources and hides the success message", async () => {
+    vi.useFakeTimers();
+    const deleteItems = vi.fn().mockResolvedValue({
+      success: true,
+      status: 200,
+      data: null,
+    });
+    render(
+      <AdminResourceManager
+        title="Acordes"
+        singularLabel="acorde"
+        pluralLabel="acordes"
+        items={items}
+        columns={columns}
+        getItemName={(item) => item.name}
+        renderForm={() => <div />}
+        deleteItem={vi.fn()}
+        deleteItems={deleteItems}
+      />
+    );
+
+    fireEvent.click(
+      screen.getByRole("checkbox", {
+        name: "Seleccionar acordes de esta página",
+      })
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Eliminar selección (2)" })
+    );
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Eliminar" }));
+    });
+
+    expect(deleteItems).toHaveBeenCalledWith(items.map((item) => item.id));
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Se eliminaron 2 acordes correctamente."
+    );
+    expect(refresh).toHaveBeenCalledOnce();
+
+    act(() => vi.advanceTimersByTime(ADMIN_SUCCESS_MESSAGE_DURATION_MS));
+
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });

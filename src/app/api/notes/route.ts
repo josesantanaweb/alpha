@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { authenticateAdmin } from "@/lib/admin-auth";
+import { handleAdminBulkDelete } from "@/lib/admin-bulk-delete";
 import { parsePaginationParams } from "@/lib/pagination";
-import { create, getAll } from "@/modules/notes/actions";
+import { create, getAll, removeMany } from "@/modules/notes/actions";
 
 export async function GET(request: NextRequest) {
   const result = await getAll(
@@ -41,4 +42,8 @@ export async function POST(request: NextRequest) {
       error instanceof Error ? error.message : "Formato JSON inválido.";
     return NextResponse.json({ message }, { status: 400 });
   }
+}
+
+export async function DELETE(request: NextRequest) {
+  return handleAdminBulkDelete(request, removeMany);
 }

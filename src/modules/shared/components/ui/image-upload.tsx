@@ -9,7 +9,7 @@ import {
   type ReactElement,
 } from "react";
 import Image from "next/image";
-import { ImageIcon, Loader2, Trash2, Upload } from "lucide-react";
+import { ImageIcon, Loader2, Trash2 } from "lucide-react";
 import { uploadImage } from "@/lib/api/uploads";
 import { cn } from "@/modules/shared/utils";
 import { ALLOWED_MIME_TYPES, MAX_FILE_SIZE } from "@/modules/uploads/schema";
@@ -118,9 +118,13 @@ export const ImageUpload = ({
         {label}
       </label>
       <input type="hidden" name={name} value={imageUrl} readOnly />
-      <div
+      <button
+        type="button"
+        aria-label={imageUrl ? "Cambiar imagen" : "Seleccionar imagen"}
+        disabled={isDisabled}
+        onClick={() => inputRef.current?.click()}
         className={cn(
-          "border-stroke bg-canvas/40 relative flex h-52 w-full items-center justify-center overflow-hidden rounded-lg border border-dashed",
+          "border-stroke bg-canvas/40 focus-visible:outline-foreground relative flex h-52 w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-70",
           currentError && "border-error"
         )}
       >
@@ -154,20 +158,9 @@ export const ImageUpload = ({
             <span>Subiendo imagen...</span>
           </div>
         )}
-      </div>
-      <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={isDisabled}
-          onClick={() => inputRef.current?.click()}
-          className="normal-case"
-        >
-          <Upload size={16} aria-hidden="true" />
-          {imageUrl ? "Cambiar imagen" : "Seleccionar imagen"}
-        </Button>
-        {imageUrl && (
+      </button>
+      {imageUrl && (
+        <div className="flex flex-wrap gap-2">
           <Button
             type="button"
             variant="secondary"
@@ -179,8 +172,8 @@ export const ImageUpload = ({
             <Trash2 size={16} aria-hidden="true" />
             Eliminar
           </Button>
-        )}
-      </div>
+        </div>
+      )}
       <input
         ref={inputRef}
         id={inputId}

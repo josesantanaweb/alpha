@@ -252,3 +252,32 @@ export async function validateCoupon(
     };
   }
 }
+
+export async function removeMany(ids: string[]): Promise<ApiResult<null>> {
+  if (ids.length === 0) {
+    return {
+      success: false,
+      status: 400,
+      message: "Selecciona al menos un cupón.",
+    };
+  }
+
+  try {
+    await db.coupon.deleteMany({ where: { id: { in: ids } } });
+    revalidatePath("/admin");
+    revalidatePath("/admin/coupons");
+
+    return {
+      success: true,
+      status: 200,
+      data: null,
+      message: "Cupones eliminados con éxito.",
+    };
+  } catch {
+    return {
+      success: false,
+      status: 500,
+      message: "Error al eliminar los cupones.",
+    };
+  }
+}

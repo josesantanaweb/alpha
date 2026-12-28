@@ -8,6 +8,8 @@ import {
   PaginationParams,
 } from "@/modules/shared/types";
 import { CreateNoteSchema, UpdateNoteSchema } from "./schema";
+import { getNoteImagePath } from "./utils/get-note-image-path";
+import { normalizeNoteName } from "./utils/normalize-note-name";
 
 export async function getAll(
   params: PaginationParams = {}
@@ -111,9 +113,25 @@ export async function create(rawData: unknown): Promise<ApiResult<Note>> {
   }
 
   try {
+    const normalizedName = normalizeNoteName(result.data.name);
+    const existing = await db.note.findUnique({
+      where: { normalizedName },
+      select: { id: true },
+    });
+
+    if (existing) {
+      return {
+        success: false,
+        status: 409,
+        message: "Esa nota ya existe.",
+      };
+    }
+
     const note = await db.note.create({
       data: {
         ...result.data,
+        image: result.data.image || getNoteImagePath(result.data.name),
+        normalizedName,
       },
     });
 
@@ -165,7 +183,13 @@ export async function update(
     void validatedId;
     const updatedNote = await db.note.update({
       where: { id },
-      data: updateData,
+      data: {
+        ...updateData,
+        ...(updateData.name !== undefined && {
+          normalizedName: normalizeNoteName(updateData.name),
+          image: getNoteImagePath(updateData.name),
+        }),
+      },
     });
 
     revalidatePath("/admin");
@@ -173,6 +197,13 @@ export async function update(
 
     return { success: true, status: 200, data: updatedNote };
   } catch (error: unknown) {
+    if (isPrismaError(error) && error.code === "P2002") {
+      return {
+        success: false,
+        status: 409,
+        message: "Esa nota ya existe.",
+      };
+    }
     if (isPrismaError(error) && error.code === "P2025") {
       return {
         success: false,
@@ -221,6 +252,36 @@ export async function remove(id: string) {
         message: "Nota no encontrada.",
       };
     }
+    return {
+      success: false,
+      status: 500,
+      message:
+        error instanceof Error ? error.message : "Error interno del servidor.",
+    };
+  }
+}
+
+export async function removeMany(ids: string[]): Promise<ApiResult<null>> {
+  if (ids.length === 0) {
+    return {
+      success: false,
+      status: 400,
+      message: "Selecciona al menos una nota.",
+    };
+  }
+
+  try {
+    await db.note.deleteMany({ where: { id: { in: ids } } });
+    revalidatePath("/admin");
+    revalidatePath("/admin/notes");
+
+    return {
+      success: true,
+      status: 200,
+      data: null,
+      message: "Notas eliminadas con éxito.",
+    };
+  } catch (error: unknown) {
     return {
       success: false,
       status: 500,

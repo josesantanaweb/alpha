@@ -102,14 +102,14 @@ export const RatingSummary = ({
       defaultOpen={defaultOpen}
     >
       <div className="flex w-full flex-col items-center gap-6">
-        {isInitialLoad && (
+        {isInitialLoad && reviewCount > 0 && (
           <div className="flex w-full items-center gap-6">
             <RatingAverageSkeleton />
             <RatingBreakdownSkeleton />
           </div>
         )}
 
-        {!isInitialLoad && !isError && (
+        {!isInitialLoad && !isError && hasReviews && (
           <div className="flex w-full items-center gap-6">
             <RatingAverage rating={rating} reviewCount={reviewCount} />
             <RatingBreakdown distribution={distribution} />

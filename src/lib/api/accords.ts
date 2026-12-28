@@ -5,7 +5,12 @@ import type {
   CreateAccordInput,
   UpdateAccordInput,
 } from "@/modules/accords/schema";
-import { createResource, deleteResource, updateResource } from "./crud";
+import {
+  createResource,
+  deleteResource,
+  deleteResources,
+  updateResource,
+} from "./crud";
 
 export async function getAccords(): Promise<Pick<Accord, "id" | "name">[]> {
   const response = await fetch(API_ROUTES.ACCORDS);
@@ -38,4 +43,12 @@ export function updateAccord(
 
 export function deleteAccord(id: string): Promise<ApiResult<null>> {
   return deleteResource(API_ROUTES.ACCORDS, id, "Error al eliminar el acorde.");
+}
+
+export function deleteAccords(ids: string[]): Promise<ApiResult<null>> {
+  return deleteResources(
+    API_ROUTES.ACCORDS,
+    ids,
+    "Error al eliminar los acordes."
+  );
 }

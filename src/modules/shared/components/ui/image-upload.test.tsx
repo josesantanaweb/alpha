@@ -23,6 +23,22 @@ describe("ImageUpload", () => {
     URL.revokeObjectURL = revokeObjectURLMock;
   });
 
+  it("opens the file selector from the preview area", async () => {
+    const user = userEvent.setup();
+    render(<ImageUpload prefix="perfumes" />);
+    const input = screen.getByLabelText("Imagen (opcional)");
+    const clickSpy = vi.spyOn(input, "click");
+
+    await user.click(
+      screen.getByRole("button", { name: "Seleccionar imagen" })
+    );
+
+    expect(clickSpy).toHaveBeenCalledOnce();
+    expect(
+      screen.getAllByRole("button", { name: "Seleccionar imagen" })
+    ).toHaveLength(1);
+  });
+
   it("accepts one image and stores the uploaded URL", async () => {
     const user = userEvent.setup();
     const onUploadingChange = vi.fn();

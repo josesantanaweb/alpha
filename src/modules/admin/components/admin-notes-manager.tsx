@@ -3,7 +3,7 @@
 import type { ReactElement } from "react";
 import Image from "next/image";
 import { Boxes } from "lucide-react";
-import { deleteNote } from "@/lib/api/notes";
+import { deleteNote, deleteNotes } from "@/lib/api/notes";
 import type { AdminNoteRow } from "../types";
 import { AdminNoteFormModal } from "./admin-note-form-modal";
 import {
@@ -53,6 +53,7 @@ export const AdminNotesManager = ({
     columns={columns}
     getItemName={getNoteName}
     deleteItem={deleteNote}
+    deleteItems={deleteNotes}
     renderForm={(props) => <AdminNoteFormModal {...props} />}
   />
 );

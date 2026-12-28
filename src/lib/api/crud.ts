@@ -67,16 +67,20 @@ export function updateResource<T>(
   );
 }
 
-export async function deleteResource(
+async function requestDelete(
   url: string,
-  id: string,
   errorMessage: string,
-  token?: string
+  token?: string,
+  ids?: string[]
 ): Promise<ApiResult<null>> {
   try {
-    const response = await fetch(`${url}/${encodeURIComponent(id)}`, {
+    const response = await fetch(url, {
       method: "DELETE",
-      headers: getAuthHeaders(token),
+      headers: {
+        ...(ids ? { "Content-Type": "application/json" } : {}),
+        ...getAuthHeaders(token),
+      },
+      ...(ids ? { body: JSON.stringify({ ids }) } : {}),
     });
     const json = await response.json().catch(() => ({}));
 
@@ -105,4 +109,22 @@ export async function deleteResource(
       message: "No pudimos conectar con el servidor. Inténtalo de nuevo.",
     };
   }
+}
+
+export function deleteResource(
+  url: string,
+  id: string,
+  errorMessage: string,
+  token?: string
+): Promise<ApiResult<null>> {
+  return requestDelete(`${url}/${encodeURIComponent(id)}`, errorMessage, token);
+}
+
+export function deleteResources(
+  url: string,
+  ids: string[],
+  errorMessage: string,
+  token?: string
+): Promise<ApiResult<null>> {
+  return requestDelete(url, errorMessage, token, ids);
 }

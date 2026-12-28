@@ -86,6 +86,10 @@ export const AdminNoteFormModal = ({
           error={errors.image}
           onUploadingChange={setIsImageUploading}
         />
+        <p className="text-body text-xs">
+          Si no seleccionas una imagen, se usará una ruta como
+          /images/notes/vainilla.png según el nombre de la nota.
+        </p>
       </div>
     </AdminFormModal>
   );

@@ -206,7 +206,7 @@ const LoginContent = (): ReactElement => {
           </Link>
 
           <div className="flex w-full flex-col items-center gap-6">
-            <Button type="submit" disabled={isSubmitting || hasErrors}>
+            <Button type="submit" disabled={isSubmitting || hasErrors} fullWidth>
               {isSubmitting ? "Iniciando sesión..." : "Iniciar sesión"}
             </Button>
             <div className="relative flex w-full items-center justify-center">
@@ -215,7 +215,7 @@ const LoginContent = (): ReactElement => {
                 O
               </p>
             </div>
-            <Button variant="secondary" type="button" onClick={loginWithGoogle}>
+            <Button variant="secondary" type="button" onClick={loginWithGoogle} fullWidth>
               <Image
                 src="/images/google.png"
                 width={50}
