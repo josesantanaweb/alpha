@@ -1,19 +1,11 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { s3 } from "@/lib/s3";
+import type { UploadApiResponse } from "cloudinary";
+import { cloudinary } from "@/lib/cloudinary";
 import type { ApiResult } from "@/modules/shared/types";
 import { ALLOWED_MIME_TYPES, MAX_FILE_SIZE, MAX_FILES } from "./schema";
 
 type UploadResult = { url: string; key: string };
-
-function generateKey(file: File, prefix?: string): string {
-  const ext = file.name.split(".").pop() ?? "jpg";
-  const id = randomUUID();
-  const parts: string[] = [id];
-  if (prefix) parts.unshift(prefix);
-  return `${parts.join("/")}.${ext}`;
-}
 
 function validateFiles(files: File[]): ApiResult<File[]> {
   if (files.length === 0) {
@@ -65,12 +57,11 @@ export async function upload(
   const validation = validateFiles(files);
   if (!validation.success) return validation;
 
-  const bucket = process.env.S3_BUCKET_NAME;
-  const publicUrl = process.env.S3_PUBLIC_URL;
-  const accessKeyId = process.env.S3_ACCESS_KEY_ID;
-  const secretAccessKey = process.env.S3_SECRET_ACCESS_KEY;
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
 
-  if (!bucket || !publicUrl || !accessKeyId || !secretAccessKey) {
+  if (!cloudName || !apiKey || !apiSecret) {
     return {
       success: false,
       status: 500,
@@ -81,19 +72,34 @@ export async function upload(
   try {
     const results = await Promise.all(
       validation.data.map(async (file) => {
-        const key = generateKey(file, prefix);
         const buffer = Buffer.from(await file.arrayBuffer());
+        const result = await new Promise<UploadApiResponse>(
+          (resolve, reject) => {
+            const uploadStream = cloudinary.uploader.upload_stream(
+              {
+                folder: prefix,
+                public_id: randomUUID(),
+                resource_type: "image",
+                overwrite: false,
+              },
+              (error, uploadResult) => {
+                if (error) {
+                  reject(new Error(error.message));
+                  return;
+                }
+                if (!uploadResult) {
+                  reject(new Error("Cloudinary no devolvió la imagen subida."));
+                  return;
+                }
+                resolve(uploadResult);
+              }
+            );
 
-        await s3.send(
-          new PutObjectCommand({
-            Bucket: bucket,
-            Key: key,
-            Body: buffer,
-            ContentType: file.type,
-          })
+            uploadStream.end(buffer);
+          }
         );
 
-        return { url: `${publicUrl}/${key}`, key };
+        return { url: result.secure_url, key: result.public_id };
       })
     );
 

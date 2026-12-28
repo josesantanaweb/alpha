@@ -61,7 +61,7 @@ describe("ImageUpload", () => {
     uploadImageMock.mockResolvedValue({
       success: false,
       status: 500,
-      message: "S3 no está disponible.",
+      message: "Cloudinary no está disponible.",
     });
 
     const { container } = render(
@@ -74,7 +74,7 @@ describe("ImageUpload", () => {
     await user.upload(screen.getByLabelText("Imagen (opcional)"), file);
 
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "S3 no está disponible."
+      "Cloudinary no está disponible."
     );
     expect(
       container.querySelector<HTMLInputElement>('input[name="image"]')

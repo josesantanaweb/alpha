@@ -231,9 +231,9 @@ export async function googleCallback(
     }
 
     const user = await db.user.upsert({
-      where: { googleId: googleUser.id },
+      where: { email: googleUser.email },
       update: {
-        email: googleUser.email,
+        googleId: googleUser.id,
         name: googleUser.name || null,
         avatar: googleUser.picture || null,
       },
