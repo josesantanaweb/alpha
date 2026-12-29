@@ -12,12 +12,12 @@ const {
   updateCouponMock,
   deleteCouponMock,
 } = vi.hoisted(() => ({
-    refreshMock: vi.fn(),
-    toastSuccessMock: vi.fn(),
-    createCouponMock: vi.fn(),
-    updateCouponMock: vi.fn(),
-    deleteCouponMock: vi.fn(),
-  }));
+  refreshMock: vi.fn(),
+  toastSuccessMock: vi.fn(),
+  createCouponMock: vi.fn(),
+  updateCouponMock: vi.fn(),
+  deleteCouponMock: vi.fn(),
+}));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: refreshMock }),

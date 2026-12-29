@@ -11,16 +11,20 @@ import { FavoriteButton } from "@/modules/favorites/components/favorite-button";
 interface AddToCartProps {
   perfumeId: string;
   perfume: CartProduct;
+  disabled?: boolean;
 }
 
 export const AddToCart = ({
   perfumeId,
   perfume,
+  disabled = false,
 }: AddToCartProps): ReactElement => {
   const addItem = useCartStore((s) => s.addItem);
   const [added, setAdded] = useState(false);
 
   const handleAddToCart = () => {
+    if (disabled || added) return;
+
     addItem(perfumeId, perfume);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
@@ -31,7 +35,7 @@ export const AddToCart = ({
       <FavoriteButton perfumeId={perfumeId} />
       <Button
         onClick={handleAddToCart}
-        disabled={added}
+        disabled={added || disabled}
         fullWidth
         className="relative overflow-hidden"
       >

@@ -37,6 +37,8 @@ export const Perfume = ({
   const displayPrice = selectedDecant
     ? Number(selectedDecant.price)
     : perfume.price;
+  const selectedStock = selectedDecant ? selectedDecant.stock : perfume.stock;
+  const isOutOfStock = selectedStock <= 0;
 
   useEffect(() => {
     setHideHeader(true);
@@ -57,7 +59,7 @@ export const Perfume = ({
           { label: perfume.name },
         ]}
       />
-      <div className="relative flex w-full h-50 items-center justify-center overflow-hidden">
+      <div className="relative flex w-full h-60 items-center justify-center overflow-hidden">
         <div
           aria-hidden="true"
           className="perfume-card-texture pointer-events-none absolute inset-0 opacity-40"
@@ -66,7 +68,7 @@ export const Perfume = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          <div className="perfume-card-glow absolute top-1/2 left-1/2 h-36 w-36 rounded-full bg-[#D9D9D9]/30 blur-[24px]" />
+          <div className="perfume-card-glow absolute top-1/2 left-1/2 h-36 w-36 rounded-full bg-[#D9D9D9]/30 blur-[30px]" />
         </div>
         <div aria-hidden="true" className="perfume-detail-led" />
         <PerfumeImage src={perfume.image} alt={perfume.name} />
@@ -88,6 +90,14 @@ export const Perfume = ({
         value={selectedMl}
         onChange={setSelectedMl}
       />
+      {isOutOfStock && (
+        <p
+          role="status"
+          className="bg-error/10 text-error w-fit rounded-full px-3 py-1 text-xs font-semibold"
+        >
+          Sin stock en esta presentación
+        </p>
+      )}
 
       <div>
         {perfume.description && (
@@ -122,6 +132,7 @@ export const Perfume = ({
       <AddToCart
         perfumeId={perfume.id}
         perfume={toCartProduct(perfume, selectedDecant)}
+        disabled={isOutOfStock}
       />
     </div>
   );

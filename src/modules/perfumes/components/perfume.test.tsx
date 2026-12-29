@@ -26,9 +26,16 @@ vi.mock("./experience", () => ({ Experience: () => null }));
 vi.mock("./notes", () => ({ Notes: () => null }));
 vi.mock("./similar", () => ({ Similar: () => null }));
 vi.mock("./add-to-cart", () => ({
-  AddToCart: ({ perfume }: { perfume: { price: number; ml?: number } }) => (
+  AddToCart: ({
+    perfume,
+    disabled,
+  }: {
+    perfume: { price: number; ml?: number };
+    disabled?: boolean;
+  }) => (
     <div>
       Carrito: {perfume.price} / {perfume.ml ?? "botella"}
+      <button disabled={disabled}>Agregar al carrito</button>
     </div>
   ),
 }));
@@ -68,5 +75,58 @@ describe("Perfume", () => {
     unmount();
     expect(useApp.getState().hideHeader).toBe(false);
     expect(useApp.getState().hideBottomNav).toBe(false);
+  });
+
+  it("allows an available decant when the bottle is out of stock", async () => {
+    const user = userEvent.setup();
+    render(
+      <Perfume
+        perfume={{ ...perfumeFixture, stock: 0 }}
+        similarPerfumes={[]}
+      />
+    );
+
+    const addButton = screen.getByRole("button", {
+      name: "Agregar al carrito",
+    });
+    expect(addButton).toBeDisabled();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Sin stock en esta presentación"
+    );
+
+    await user.click(screen.getByRole("button", { name: "10ml" }));
+
+    expect(addButton).toBeEnabled();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.getByText("Carrito: 50 / 10")).toBeInTheDocument();
+  });
+
+  it("keeps the action disabled when no presentation has stock", async () => {
+    const user = userEvent.setup();
+    render(
+      <Perfume
+        perfume={{
+          ...perfumeFixture,
+          stock: 0,
+          decants: perfumeFixture.decants.map((decant) => ({
+            ...decant,
+            stock: 0,
+          })),
+        }}
+        similarPerfumes={[]}
+      />
+    );
+
+    const addButton = screen.getByRole("button", {
+      name: "Agregar al carrito",
+    });
+    expect(addButton).toBeDisabled();
+
+    await user.click(screen.getByRole("button", { name: "10ml" }));
+
+    expect(addButton).toBeDisabled();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Sin stock en esta presentación"
+    );
   });
 });

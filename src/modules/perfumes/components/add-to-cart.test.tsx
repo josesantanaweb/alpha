@@ -40,4 +40,16 @@ describe("AddToCart", () => {
     expect(await screen.findByText("Agregado")).toBeInTheDocument();
     expect(screen.getByTestId("favorite-button")).toBeInTheDocument();
   });
+
+  it("disables the action and does not add unavailable products", async () => {
+    const user = userEvent.setup();
+    render(<AddToCart perfumeId="perfume-1" perfume={PERFUME} disabled />);
+
+    const button = screen.getByRole("button", { name: "Agregar al carrito" });
+    expect(button).toBeDisabled();
+    await user.click(button);
+
+    expect(addItem).not.toHaveBeenCalled();
+    expect(screen.queryByText("Agregado")).not.toBeInTheDocument();
+  });
 });

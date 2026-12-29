@@ -4,17 +4,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminPerfumeRow } from "../types";
 import { AdminPerfumesTable } from "./admin-perfumes-table";
 
-const {
-  deletePerfumesMock,
-  refreshMock,
-  toastSuccessMock,
-  updatePerfumeMock,
-} = vi.hoisted(() => ({
-  deletePerfumesMock: vi.fn(),
-  refreshMock: vi.fn(),
-  toastSuccessMock: vi.fn(),
-  updatePerfumeMock: vi.fn(),
-}));
+const { deletePerfumesMock, refreshMock, toastSuccessMock, updatePerfumeMock } =
+  vi.hoisted(() => ({
+    deletePerfumesMock: vi.fn(),
+    refreshMock: vi.fn(),
+    toastSuccessMock: vi.fn(),
+    updatePerfumeMock: vi.fn(),
+  }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: refreshMock }),
