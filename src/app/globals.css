@@ -102,6 +102,32 @@ body {
   mix-blend-mode: soft-light;
 }
 
+.perfume-detail-led {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: 100%;
+  height: 170px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.perfume-detail-led::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 0 8px 2px rgba(255, 255, 255, 0.55),
+    0 0 24px 8px rgba(214, 232, 255, 0.22);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .perfume-card-glow {
     animation: none;

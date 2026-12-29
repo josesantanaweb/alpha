@@ -1,16 +1,21 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ADMIN_SUCCESS_MESSAGE_DURATION_MS } from "@/constants";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AdminBrand } from "./admin-brand";
 import { AdminFormModal } from "./admin-form-modal";
 import { AdminResourceDeleteModal } from "./admin-resource-delete-modal";
 import { AdminResourceManager } from "./admin-resource-manager";
 import { AdminRowActions } from "./admin-row-actions";
 
-const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }));
+const { refresh, toastSuccess } = vi.hoisted(() => ({
+  refresh: vi.fn(),
+  toastSuccess: vi.fn(),
+}));
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+vi.mock("react-hot-toast", () => ({
+  default: { success: toastSuccess },
+}));
 
 const items = [
   { id: "12345678-floral", name: "Floral" },
@@ -21,8 +26,10 @@ const columns = [
 ];
 
 describe("Admin resource components", () => {
-  beforeEach(() => refresh.mockReset());
-  afterEach(() => vi.useRealTimers());
+  beforeEach(() => {
+    refresh.mockReset();
+    toastSuccess.mockReset();
+  });
 
   it("switches the admin logo when collapsed", () => {
     const { rerender } = render(<AdminBrand collapse={false} />);
@@ -148,14 +155,11 @@ describe("Admin resource components", () => {
     await user.click(screen.getByRole("button", { name: "Agregar acorde" }));
     await user.click(screen.getByRole("button", { name: "Guardar acorde" }));
 
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Acorde creado correctamente."
-    );
+    expect(toastSuccess).toHaveBeenCalledWith("Acorde creado correctamente.");
     expect(refresh).toHaveBeenCalledOnce();
   });
 
-  it("deletes all selected resources and hides the success message", async () => {
-    vi.useFakeTimers();
+  it("deletes all selected resources and shows a success toast", async () => {
     const deleteItems = vi.fn().mockResolvedValue({
       success: true,
       status: 200,
@@ -188,13 +192,9 @@ describe("Admin resource components", () => {
     });
 
     expect(deleteItems).toHaveBeenCalledWith(items.map((item) => item.id));
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(toastSuccess).toHaveBeenCalledWith(
       "Se eliminaron 2 acordes correctamente."
     );
     expect(refresh).toHaveBeenCalledOnce();
-
-    act(() => vi.advanceTimersByTime(ADMIN_SUCCESS_MESSAGE_DURATION_MS));
-
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });

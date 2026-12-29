@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactElement } from "react";
+import { useMemo, useState, type ReactElement } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Gender, PerfumeType } from "@prisma/client";
@@ -16,12 +16,12 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
-import { Boxes, CheckCircle2, Mars, Plus, Tags, Trash2 } from "lucide-react";
+import { Boxes, Mars, Plus, Tags, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 import {
   ADMIN_ALL_FILTER_VALUE,
   ADMIN_DEFAULT_PAGE_SIZE,
   ADMIN_PAGE_SIZE_OPTIONS,
-  ADMIN_SUCCESS_MESSAGE_DURATION_MS,
   PERFUME_TYPE_LABELS,
 } from "@/constants";
 import { deletePerfumes } from "@/lib/api/perfumes";
@@ -220,28 +220,14 @@ export const AdminPerfumesTable = ({
     useState<AdminPerfumeRow | null>(null);
   const [rowSelection, setRowSelection] = useState<Record<string, true>>({});
   const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
-
-  useEffect(() => {
-    if (!successMessage) return;
-
-    const timeoutId = window.setTimeout(
-      () => setSuccessMessage(""),
-      ADMIN_SUCCESS_MESSAGE_DURATION_MS
-    );
-
-    return () => window.clearTimeout(timeoutId);
-  }, [successMessage]);
 
   const columns = useMemo(
     () =>
       createColumns(
         (perfume) => {
-          setSuccessMessage("");
           setEditingPerfume(perfume);
         },
         (perfume) => {
-          setSuccessMessage("");
           setDeletingPerfume(perfume);
         }
       ),
@@ -349,7 +335,7 @@ export const AdminPerfumesTable = ({
   const handleSaved = () => {
     setIsCreateOpen(false);
     setEditingPerfume(null);
-    setSuccessMessage(
+    toast.success(
       editingPerfume
         ? "Perfume actualizado correctamente."
         : "Perfume creado correctamente."
@@ -360,14 +346,14 @@ export const AdminPerfumesTable = ({
   const handleDeleted = () => {
     setDeletingPerfume(null);
     setRowSelection({});
-    setSuccessMessage("Perfume eliminado correctamente.");
+    toast.success("Perfume eliminado correctamente.");
     router.refresh();
   };
 
   const handleBulkDeleted = () => {
     setIsBulkDeleteOpen(false);
     setRowSelection({});
-    setSuccessMessage(
+    toast.success(
       `Se ${selectedCount === 1 ? "eliminó" : "eliminaron"} ${selectedCount} ${
         selectedCount === 1 ? "perfume" : "perfumes"
       } correctamente.`
@@ -424,10 +410,7 @@ export const AdminPerfumesTable = ({
                   variant="secondary"
                   size="sm"
                   className="bg-error/10 text-error hover:bg-error/20 w-fit normal-case"
-                  onClick={() => {
-                    setSuccessMessage("");
-                    setIsBulkDeleteOpen(true);
-                  }}
+                  onClick={() => setIsBulkDeleteOpen(true)}
                 >
                   <Trash2 size={16} />
                   Eliminar selección ({selectedCount})
@@ -437,26 +420,13 @@ export const AdminPerfumesTable = ({
                 variant="primary"
                 size="sm"
                 className="w-fit capitalize"
-                onClick={() => {
-                  setSuccessMessage("");
-                  setIsCreateOpen(true);
-                }}
+                onClick={() => setIsCreateOpen(true)}
               >
                 <Plus size={16} />
                 Agregar perfume
               </Button>
             </div>
           </div>
-
-          {successMessage && (
-            <p
-              role="status"
-              className="bg-success/10 text-success flex items-center gap-2 rounded-lg px-4 py-3 text-sm"
-            >
-              <CheckCircle2 size={17} aria-hidden="true" />
-              {successMessage}
-            </p>
-          )}
 
           <div className="border-stroke w-full overflow-x-auto rounded-sm border">
             <table className="w-full min-w-250 text-left">

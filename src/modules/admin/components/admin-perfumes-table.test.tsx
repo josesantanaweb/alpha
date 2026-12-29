@@ -1,22 +1,32 @@
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ADMIN_SUCCESS_MESSAGE_DURATION_MS } from "@/constants";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminPerfumeRow } from "../types";
 import { AdminPerfumesTable } from "./admin-perfumes-table";
 
-const { deletePerfumesMock, refreshMock } = vi.hoisted(() => ({
+const {
+  deletePerfumesMock,
+  refreshMock,
+  toastSuccessMock,
+  updatePerfumeMock,
+} = vi.hoisted(() => ({
   deletePerfumesMock: vi.fn(),
   refreshMock: vi.fn(),
+  toastSuccessMock: vi.fn(),
+  updatePerfumeMock: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: refreshMock }),
 }));
 
+vi.mock("react-hot-toast", () => ({
+  default: { success: toastSuccessMock },
+}));
+
 vi.mock("@/lib/api/perfumes", () => ({
   createPerfume: vi.fn(),
-  updatePerfume: vi.fn(),
+  updatePerfume: updatePerfumeMock,
   deletePerfume: vi.fn(),
   deletePerfumes: deletePerfumesMock,
 }));
@@ -52,8 +62,9 @@ describe("AdminPerfumesTable", () => {
   beforeEach(() => {
     deletePerfumesMock.mockReset();
     refreshMock.mockReset();
+    toastSuccessMock.mockReset();
+    updatePerfumeMock.mockReset();
   });
-  afterEach(() => vi.useRealTimers());
 
   it("opens the edit form for the selected row", async () => {
     const user = userEvent.setup();
@@ -97,37 +108,35 @@ describe("AdminPerfumesTable", () => {
     await waitFor(() =>
       expect(deletePerfumesMock).toHaveBeenCalledWith([perfume.id])
     );
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(toastSuccessMock).toHaveBeenCalledWith(
       "Se eliminó 1 perfume correctamente."
     );
     expect(refreshMock).toHaveBeenCalledOnce();
   });
 
-  it("hides the success message after the configured duration", async () => {
-    vi.useFakeTimers();
-    deletePerfumesMock.mockResolvedValue({
+  it("shows a success toast after updating a perfume", async () => {
+    const user = userEvent.setup();
+    updatePerfumeMock.mockResolvedValue({
       success: true,
       status: 200,
-      data: null,
+      data: {},
     });
     renderTable();
 
-    fireEvent.click(
-      screen.getByRole("checkbox", { name: "Seleccionar Naxos" })
-    );
-    fireEvent.click(
-      screen.getByRole("button", { name: "Eliminar selección (1)" })
-    );
-    await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: "Eliminar" }));
-    });
+    await user.click(screen.getByRole("button", { name: "Opciones de Naxos" }));
+    await user.click(screen.getByRole("button", { name: "Editar" }));
+    await user.clear(screen.getByLabelText("Stock"));
+    await user.type(screen.getByLabelText("Stock"), "12");
+    await user.click(screen.getByRole("button", { name: "Guardar cambios" }));
 
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Se eliminó 1 perfume correctamente."
+    await waitFor(() =>
+      expect(updatePerfumeMock).toHaveBeenCalledWith(
+        perfume.id,
+        expect.objectContaining({ stock: 12 })
+      )
     );
-
-    act(() => vi.advanceTimersByTime(ADMIN_SUCCESS_MESSAGE_DURATION_MS));
-
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(toastSuccessMock).toHaveBeenCalledWith(
+      "Perfume actualizado correctamente."
+    );
   });
 });

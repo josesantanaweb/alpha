@@ -37,6 +37,7 @@
     "react-datepicker": "^9.1.0",
     "react-day-picker": "^10.0.2",
     "react-dom": "19.2.4",
+    "react-hot-toast": "^2.6.1",
     "server-only": "^0.0.1",
     "tailwind-merge": "^2.6.0",
     "web-push": "^3.6.7",

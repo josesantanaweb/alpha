@@ -5,9 +5,15 @@ import { useAuth } from "@/modules/auth/store";
 import { DiscountType } from "@/modules/coupons/types";
 import { AdminCouponsManager } from "./admin-coupons-manager";
 
-const { refreshMock, createCouponMock, updateCouponMock, deleteCouponMock } =
-  vi.hoisted(() => ({
+const {
+  refreshMock,
+  toastSuccessMock,
+  createCouponMock,
+  updateCouponMock,
+  deleteCouponMock,
+} = vi.hoisted(() => ({
     refreshMock: vi.fn(),
+    toastSuccessMock: vi.fn(),
     createCouponMock: vi.fn(),
     updateCouponMock: vi.fn(),
     deleteCouponMock: vi.fn(),
@@ -15,6 +21,10 @@ const { refreshMock, createCouponMock, updateCouponMock, deleteCouponMock } =
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: refreshMock }),
+}));
+
+vi.mock("react-hot-toast", () => ({
+  default: { success: toastSuccessMock },
 }));
 
 vi.mock("@/lib/api/coupons", () => ({
@@ -27,6 +37,7 @@ vi.mock("@/lib/api/coupons", () => ({
 describe("AdminCouponsManager", () => {
   beforeEach(() => {
     refreshMock.mockReset();
+    toastSuccessMock.mockReset();
     createCouponMock.mockReset();
     useAuth.setState({ token: "admin-token" });
   });
@@ -60,7 +71,7 @@ describe("AdminCouponsManager", () => {
       },
       "admin-token"
     );
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(toastSuccessMock).toHaveBeenCalledWith(
       "Cupón creado correctamente."
     );
   });

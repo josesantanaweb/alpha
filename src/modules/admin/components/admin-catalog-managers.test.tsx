@@ -9,6 +9,7 @@ import { AdminNotesManager } from "./admin-notes-manager";
 
 const {
   refreshMock,
+  toastSuccessMock,
   createDesignerMock,
   updateDesignerMock,
   deleteDesignerMock,
@@ -23,6 +24,7 @@ const {
   deleteDecantMock,
 } = vi.hoisted(() => ({
   refreshMock: vi.fn(),
+  toastSuccessMock: vi.fn(),
   createDesignerMock: vi.fn(),
   updateDesignerMock: vi.fn(),
   deleteDesignerMock: vi.fn(),
@@ -39,6 +41,10 @@ const {
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: refreshMock }),
+}));
+
+vi.mock("react-hot-toast", () => ({
+  default: { success: toastSuccessMock },
 }));
 
 vi.mock("@/lib/api/designers", () => ({
@@ -87,6 +93,7 @@ const decant: AdminDecantRow = {
 describe("Admin catalog managers", () => {
   beforeEach(() => {
     refreshMock.mockReset();
+    toastSuccessMock.mockReset();
     createDesignerMock.mockReset();
     updateAccordMock.mockReset();
     deleteAccordMock.mockReset();
@@ -256,9 +263,7 @@ describe("Admin catalog managers", () => {
       name: "Vainilla",
       image: null,
     });
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Nota creada correctamente."
-    );
+    expect(toastSuccessMock).toHaveBeenCalledWith("Nota creada correctamente.");
   });
 
   it("loads and updates a decant", async () => {

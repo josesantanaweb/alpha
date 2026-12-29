@@ -2,7 +2,12 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { AUTH_SESSION_COOKIE, ROUTES } from "@/constants";
+import { Toaster } from "react-hot-toast";
+import {
+  ADMIN_SUCCESS_MESSAGE_DURATION_MS,
+  AUTH_SESSION_COOKIE,
+  ROUTES,
+} from "@/constants";
 import { verifyToken } from "@/lib/auth";
 import { AdminNavbar, AdminSidebar } from "@/modules/admin/components";
 import { getAdminById } from "@/modules/auth/actions";
@@ -40,6 +45,23 @@ export default async function AdminLayout({
           <div className="min-h-0 flex-1 px-5 py-6 lg:px-6">{children}</div>
         </main>
       </div>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: ADMIN_SUCCESS_MESSAGE_DURATION_MS,
+          style: {
+            background: "var(--surface)",
+            border: "1px solid var(--stroke)",
+            color: "var(--foreground)",
+          },
+          success: {
+            iconTheme: {
+              primary: "var(--success)",
+              secondary: "var(--surface)",
+            },
+          },
+        }}
+      />
     </AdminGuard>
   );
 }

@@ -50,6 +50,10 @@ describe("Perfume", () => {
     expect(screen.getByText("Carrito: 100 / botella")).toBeInTheDocument();
     expect(screen.getByText("100,00 US$")).toBeInTheDocument();
     expect(container.querySelector(".perfume-card-glow")).toBeInTheDocument();
+    expect(container.querySelector(".perfume-detail-led")).toHaveAttribute(
+      "aria-hidden",
+      "true"
+    );
     expect(container.querySelector(".perfume-card-texture")).toHaveAttribute(
       "aria-hidden",
       "true"

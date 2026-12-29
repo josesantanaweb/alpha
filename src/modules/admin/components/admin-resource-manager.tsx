@@ -1,19 +1,15 @@
 "use client";
 
 import {
-  useEffect,
   useMemo,
   useState,
   type ReactElement,
   type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Plus, Trash2 } from "lucide-react";
-import {
-  ADMIN_DEFAULT_PAGE_SIZE,
-  ADMIN_PAGE_SIZE_OPTIONS,
-  ADMIN_SUCCESS_MESSAGE_DURATION_MS,
-} from "@/constants";
+import { Plus, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
+import { ADMIN_DEFAULT_PAGE_SIZE, ADMIN_PAGE_SIZE_OPTIONS } from "@/constants";
 import {
   Button,
   Checkbox,
@@ -73,20 +69,8 @@ export function AdminResourceManager<T extends { id: string }>({
   const [deletingItem, setDeletingItem] = useState<T | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
-  const [successMessage, setSuccessMessage] = useState("");
   const capitalizedLabel =
     singularLabel.charAt(0).toUpperCase() + singularLabel.slice(1);
-
-  useEffect(() => {
-    if (!successMessage) return;
-
-    const timeoutId = window.setTimeout(
-      () => setSuccessMessage(""),
-      ADMIN_SUCCESS_MESSAGE_DURATION_MS
-    );
-
-    return () => window.clearTimeout(timeoutId);
-  }, [successMessage]);
 
   const filteredItems = useMemo(() => {
     const search = searchValue.trim().toLocaleLowerCase("es");
@@ -129,7 +113,7 @@ export function AdminResourceManager<T extends { id: string }>({
 
   const handleSaved = () => {
     const suffix = feminine ? "a" : "o";
-    setSuccessMessage(
+    toast.success(
       editingItem
         ? `${capitalizedLabel} actualizad${suffix} correctamente.`
         : `${capitalizedLabel} cread${suffix} correctamente.`
@@ -148,7 +132,7 @@ export function AdminResourceManager<T extends { id: string }>({
         return next;
       });
     }
-    setSuccessMessage(
+    toast.success(
       `${capitalizedLabel} eliminad${feminine ? "a" : "o"} correctamente.`
     );
     router.refresh();
@@ -157,7 +141,7 @@ export function AdminResourceManager<T extends { id: string }>({
   const handleBulkDeleted = () => {
     setIsBulkDeleteOpen(false);
     setSelectedIds(new Set());
-    setSuccessMessage(
+    toast.success(
       `Se ${selectedCount === 1 ? "eliminó" : "eliminaron"} ${selectedCount} ${
         selectedCount === 1 ? singularLabel : pluralLabel
       } correctamente.`
@@ -214,10 +198,7 @@ export function AdminResourceManager<T extends { id: string }>({
                   variant="secondary"
                   size="sm"
                   className="bg-error/10 text-error hover:bg-error/20 w-fit normal-case"
-                  onClick={() => {
-                    setSuccessMessage("");
-                    setIsBulkDeleteOpen(true);
-                  }}
+                  onClick={() => setIsBulkDeleteOpen(true)}
                 >
                   <Trash2 size={16} />
                   Eliminar selección ({selectedCount})
@@ -228,7 +209,6 @@ export function AdminResourceManager<T extends { id: string }>({
                 size="sm"
                 className="w-fit capitalize"
                 onClick={() => {
-                  setSuccessMessage("");
                   setEditingItem(null);
                   setIsCreating(true);
                 }}
@@ -238,16 +218,6 @@ export function AdminResourceManager<T extends { id: string }>({
               </Button>
             </div>
           </div>
-
-          {successMessage && (
-            <p
-              role="status"
-              className="bg-success/10 text-success flex items-center gap-2 rounded-lg px-4 py-3 text-sm"
-            >
-              <CheckCircle2 size={17} aria-hidden="true" />
-              {successMessage}
-            </p>
-          )}
 
           <div className="border-stroke w-full overflow-x-auto rounded-sm border">
             <table className="w-full min-w-175 text-left">
@@ -297,12 +267,10 @@ export function AdminResourceManager<T extends { id: string }>({
                           item={item}
                           ariaLabel={`Opciones de ${getItemName(item)}`}
                           onEdit={(selected) => {
-                            setSuccessMessage("");
                             setIsCreating(false);
                             setEditingItem(selected);
                           }}
                           onDelete={(selected) => {
-                            setSuccessMessage("");
                             setDeletingItem(selected);
                           }}
                         />
