@@ -2,6 +2,7 @@
 
 import { useMemo, type ReactElement } from "react";
 import { BOTTLE_ML } from "@/constants";
+import { getDecantImagePath } from "@/modules/decants/utils/get-decant-image-path";
 import type { PerfumeWithRelations } from "../types";
 import { SizeOption } from "./size-option";
 
@@ -31,7 +32,7 @@ export const SizeSelector = ({
       key: `${decant.ml}ml`,
       ml: decant.ml,
       price: Number(decant.price),
-      image: decant.image ?? perfume.image,
+      image: decant.image ?? getDecantImagePath(decant.ml),
       decantId: decant.id,
     }));
 

@@ -10,7 +10,6 @@ export const CreateDecantSchema = z.object({
     .number()
     .int("El stock debe ser un número entero")
     .min(0, "El stock debe ser mayor o igual a 0"),
-  image: z.string().url("URL inválida").optional().nullable(),
   perfumeId: z.string().uuid("ID inválido"),
 });
 

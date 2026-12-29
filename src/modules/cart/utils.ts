@@ -1,3 +1,4 @@
+import { getDecantImagePath } from "@/modules/decants/utils/get-decant-image-path";
 import type { CartWithItems } from "./actions";
 import type { CartProduct } from "./types";
 
@@ -33,7 +34,7 @@ export function toCartProduct(
       id: perfume.id,
       name: perfume.name,
       designer: perfume.designer.name,
-      image: decant.image ?? perfume.image ?? "",
+      image: decant.image ?? getDecantImagePath(decant.ml),
       price: decantPrice,
       originalPrice: decantPrice,
       ml: decant.ml,

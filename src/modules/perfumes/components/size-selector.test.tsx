@@ -33,6 +33,14 @@ describe("Size selector components", () => {
 
     expect(screen.getByRole("button", { name: "5ml" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "10ml" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "5ml" })).toHaveAttribute(
+      "src",
+      expect.stringContaining("5ml.png")
+    );
+    expect(screen.getByRole("img", { name: "10ml" })).toHaveAttribute(
+      "src",
+      expect.stringContaining("10ml.png")
+    );
     expect(screen.getByRole("button", { name: `${BOTTLE_ML}ml` })).toHaveClass(
       "border-white"
     );

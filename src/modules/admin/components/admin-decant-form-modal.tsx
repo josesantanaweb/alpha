@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent, type ReactElement } from "react";
 import { createDecant, updateDecant } from "@/lib/api/decants";
-import { ImageUpload, Input } from "@/modules/shared/components";
+import { Input } from "@/modules/shared/components";
 import { CreateDecantSchema } from "@/modules/decants/schema";
 import type { AdminDecantRow, AdminPerfumeOption } from "../types";
 import { toFirstErrorMap, type AdminFormErrors } from "../utils/form-errors";
@@ -23,8 +23,6 @@ export const AdminDecantFormModal = ({
   const [errors, setErrors] = useState<AdminFormErrors>({});
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isImageUploading, setIsImageUploading] = useState(false);
-  const isBusy = isSubmitting || isImageUploading;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -37,7 +35,6 @@ export const AdminDecantFormModal = ({
       ml: Number(formData.get("ml")),
       price: Number(formData.get("price")),
       stock: Number(formData.get("stock")),
-      image: String(formData.get("image") ?? "").trim() || null,
     });
 
     if (!parsed.success) {
@@ -65,15 +62,9 @@ export const AdminDecantFormModal = ({
       title={item ? "Editar decant" : "Agregar decant"}
       description="Configura una variante de tamaño, precio e inventario."
       error={formError}
-      isSubmitting={isBusy}
+      isSubmitting={isSubmitting}
       submitLabel={item ? "Guardar cambios" : "Crear decant"}
-      submittingLabel={
-        isImageUploading
-          ? "Subiendo imagen..."
-          : item
-            ? "Guardando..."
-            : "Creando..."
-      }
+      submittingLabel={item ? "Guardando..." : "Creando..."}
       onClose={onClose}
       onSubmit={handleSubmit}
     >
@@ -128,14 +119,6 @@ export const AdminDecantFormModal = ({
         required
         error={errors.stock}
       />
-      <div className="sm:col-span-2">
-        <ImageUpload
-          prefix="decants"
-          defaultValue={item?.image}
-          error={errors.image}
-          onUploadingChange={setIsImageUploading}
-        />
-      </div>
     </AdminFormModal>
   );
 };

@@ -93,10 +93,20 @@ describe("Perfume", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "Sin stock en esta presentación"
     );
+    expect(screen.getByRole("img", { name: "Sauvage" })).toHaveClass(
+      "grayscale"
+    );
 
     await user.click(screen.getByRole("button", { name: "10ml" }));
 
     expect(addButton).toBeEnabled();
+    expect(screen.getByRole("img", { name: "Sauvage" })).not.toHaveClass(
+      "grayscale"
+    );
+    expect(screen.getByRole("img", { name: "Sauvage" })).toHaveAttribute(
+      "src",
+      expect.stringContaining("10ml.png")
+    );
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
     expect(screen.getByText("Carrito: 50 / 10")).toBeInTheDocument();
   });

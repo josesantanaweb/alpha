@@ -8,6 +8,7 @@ import { useApp } from "@/modules/shared/stores";
 import { formatPrice, getGenderLabel } from "@/modules/shared/utils";
 import { Accords } from "@/modules/accords/components";
 import { toCartProduct } from "@/modules/cart/utils";
+import { getDecantImagePath } from "@/modules/decants/utils/get-decant-image-path";
 import { useFavorites } from "@/modules/favorites/hooks";
 import { RatingSummary } from "@/modules/reviews/components";
 import type { PerfumeCard, PerfumeWithRelations } from "../types";
@@ -37,6 +38,9 @@ export const Perfume = ({
   const displayPrice = selectedDecant
     ? Number(selectedDecant.price)
     : perfume.price;
+  const displayImage = selectedDecant
+    ? (selectedDecant.image ?? getDecantImagePath(selectedDecant.ml))
+    : perfume.image;
   const selectedStock = selectedDecant ? selectedDecant.stock : perfume.stock;
   const isOutOfStock = selectedStock <= 0;
 
@@ -71,7 +75,11 @@ export const Perfume = ({
           <div className="perfume-card-glow absolute top-1/2 left-1/2 h-36 w-36 rounded-full bg-[#D9D9D9]/30 blur-[30px]" />
         </div>
         <div aria-hidden="true" className="perfume-detail-led" />
-        <PerfumeImage src={perfume.image} alt={perfume.name} />
+        <PerfumeImage
+          src={displayImage}
+          alt={perfume.name}
+          outOfStock={isOutOfStock}
+        />
       </div>
       <div className="flex flex-col gap-1">
         <h1 className="text-xl font-bold text-white">{perfume.name}</h1>

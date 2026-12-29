@@ -9,6 +9,7 @@ import {
 } from "@/modules/shared/types";
 import { CreateDecantSchema, UpdateDecantSchema } from "./schema";
 import type { DecantWithPerfume } from "./types";
+import { getDecantImagePath } from "./utils/get-decant-image-path";
 
 export async function getAll(
   params: PaginationParams = {}
@@ -123,6 +124,7 @@ export async function create(rawData: unknown): Promise<ApiResult<Decant>> {
     const decant = await db.decant.create({
       data: {
         ...result.data,
+        image: getDecantImagePath(result.data.ml),
       },
     });
 
@@ -175,7 +177,12 @@ export async function update(
     void validatedId;
     const updatedDecant = await db.decant.update({
       where: { id },
-      data: updateData,
+      data: {
+        ...updateData,
+        ...(updateData.ml !== undefined && {
+          image: getDecantImagePath(updateData.ml),
+        }),
+      },
     });
 
     revalidatePath("/admin");

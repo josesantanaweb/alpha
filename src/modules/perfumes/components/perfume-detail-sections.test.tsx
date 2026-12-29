@@ -46,6 +46,21 @@ describe("Perfume detail sections", () => {
     );
   });
 
+  it("uses grayscale when the selected presentation is out of stock", () => {
+    const { rerender } = render(
+      <PerfumeImage src={null} alt="Perfume" outOfStock />
+    );
+
+    expect(screen.getByRole("img", { name: "Perfume" })).toHaveClass(
+      "grayscale"
+    );
+
+    rerender(<PerfumeImage src={null} alt="Perfume" />);
+    expect(screen.getByRole("img", { name: "Perfume" })).not.toHaveClass(
+      "grayscale"
+    );
+  });
+
   it("renders all trust badges", () => {
     render(<TrustBadges />);
 

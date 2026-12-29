@@ -103,9 +103,9 @@ describe("Admin catalog form modals", () => {
     );
   });
 
-  it("creates a decant with numeric values", async () => {
+  it("creates a decant with numeric values and no image upload", async () => {
     const user = userEvent.setup();
-    render(
+    const { container } = render(
       <AdminDecantFormModal
         item={null}
         perfumes={[{ id: perfumeId, name: "Sauvage" }]}
@@ -133,9 +133,9 @@ describe("Admin catalog form modals", () => {
         ml: 10,
         price: 25,
         stock: 4,
-        image: null,
       })
     );
+    expect(container.querySelector('input[name="image"]')).toBeNull();
   });
 
   it("creates an active coupon using the admin token", async () => {
