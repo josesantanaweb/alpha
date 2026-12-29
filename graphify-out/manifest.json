@@ -36,9 +36,9 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1798415668.3985338,
-    "seen": 1798415793.792908,
-    "ast_hash": "70d89298759a231b1812070219abc1eb",
+    "mtime": 1798470873.5844288,
+    "seen": 1798471149.562013,
+    "ast_hash": "f0aa64e47d5b55c89e973488100cbcbc",
     "semantic_hash": ""
   },
   "postcss.config.mjs": {
@@ -54,10 +54,10 @@
     "semantic_hash": "45f0c3ff90cfe5461b89a6230704af8b"
   },
   "prisma/data/perfumes.json": {
-    "mtime": 1784505053.2899253,
-    "seen": 1789173426.0823848,
-    "ast_hash": "af5a231c1068207bd988295b1b8a49ff",
-    "semantic_hash": "af5a231c1068207bd988295b1b8a49ff"
+    "mtime": 1798505197.2058482,
+    "seen": 1798505824.378156,
+    "ast_hash": "0eb84d63537bc1b8b438e5bd920b4070",
+    "semantic_hash": ""
   },
   "prisma/migrations/20260720192327/migration.sql": {
     "mtime": 1784672822.2748637,
@@ -90,9 +90,9 @@
     "semantic_hash": ""
   },
   "prisma/seed.ts": {
-    "mtime": 1798346324.365753,
-    "seen": 1798346671.865355,
-    "ast_hash": "85542ef5f2da0c28cc25e43276340a70",
+    "mtime": 1798490436.6813505,
+    "seen": 1798490725.631692,
+    "ast_hash": "7102c4aee9d9417a8105741f56b2c907",
     "semantic_hash": ""
   },
   "public/sw.js": {
@@ -204,9 +204,9 @@
     "semantic_hash": ""
   },
   "src/app/api/accords/route.ts": {
-    "mtime": 1798388426.3912396,
-    "seen": 1798388891.323013,
-    "ast_hash": "777b8674d0c055c49e55ce318abd755a",
+    "mtime": 1798420261.1867263,
+    "seen": 1798421095.439444,
+    "ast_hash": "1666d180f1f418cfd6502c8c91267356",
     "semantic_hash": ""
   },
   "src/app/api/auth/google/callback/route.ts": {
@@ -282,9 +282,9 @@
     "semantic_hash": ""
   },
   "src/app/api/decants/route.ts": {
-    "mtime": 1798388426.395049,
-    "seen": 1798388891.323482,
-    "ast_hash": "c3f3d8ba303277bf2ab3c8c55e85efe6",
+    "mtime": 1798420261.1935227,
+    "seen": 1798421095.440129,
+    "ast_hash": "724aebec8045ecea67692ad8542ba86f",
     "semantic_hash": ""
   },
   "src/app/api/designers/[id]/route.ts": {
@@ -294,9 +294,9 @@
     "semantic_hash": ""
   },
   "src/app/api/designers/route.ts": {
-    "mtime": 1798388426.399421,
-    "seen": 1798388891.323484,
-    "ast_hash": "74a329d424ad6cbe6de10880646c3f0e",
+    "mtime": 1798420261.1918633,
+    "seen": 1798421095.4401689,
+    "ast_hash": "352483b6210a044a8513e7a6f86b20a7",
     "semantic_hash": ""
   },
   "src/app/api/favorites/route.ts": {
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "src/app/api/notes/route.ts": {
-    "mtime": 1798388426.4062464,
-    "seen": 1798388891.323662,
-    "ast_hash": "cc63764d239abb9520efb614cc0faf14",
+    "mtime": 1798420261.1880875,
+    "seen": 1798421095.4403882,
+    "ast_hash": "693ecd1909f04846474055e683759a2e",
     "semantic_hash": ""
   },
   "src/app/api/orders/[id]/route.ts": {
@@ -372,9 +372,9 @@
     "semantic_hash": "d8cbb959a7bf7fcf5cc1174d06caba2b"
   },
   "src/app/api/perfumes/route.ts": {
-    "mtime": 1798393220.6168225,
-    "seen": 1798393503.0201118,
-    "ast_hash": "6c558f55e000e55b9cee335c1f60a283",
+    "mtime": 1798420261.1817787,
+    "seen": 1798421095.440584,
+    "ast_hash": "d8cfe9dcbbf8a1e358e2ce0fb9767954",
     "semantic_hash": ""
   },
   "src/app/api/posts/[id]/route.ts": {
@@ -516,9 +516,9 @@
     "semantic_hash": ""
   },
   "src/lib/api/accords.ts": {
-    "mtime": 1798314342.89063,
-    "seen": 1798314813.718266,
-    "ast_hash": "b8ac210ffa75ea2f4f209691a5a092c7",
+    "mtime": 1798420866.6133456,
+    "seen": 1798421095.4416692,
+    "ast_hash": "d67594c1379eeefbf0c73c0bd9149abb",
     "semantic_hash": ""
   },
   "src/lib/api/auth.ts": {
@@ -540,9 +540,9 @@
     "semantic_hash": "e5ff6e5cb65ecc548000e9c36e2b249b"
   },
   "src/lib/api/designers.ts": {
-    "mtime": 1798314342.8734965,
-    "seen": 1798314813.718366,
-    "ast_hash": "efb2ac6acd454773a528c85418254645",
+    "mtime": 1798420866.6351197,
+    "seen": 1798421095.441835,
+    "ast_hash": "d3586d9f48b852f386c22319ea2fc09e",
     "semantic_hash": ""
   },
   "src/lib/api/favorites.ts": {
@@ -558,9 +558,9 @@
     "semantic_hash": "db8ad7233b6f784004ea64724b84de1b"
   },
   "src/lib/api/perfumes.ts": {
-    "mtime": 1798388655.7613568,
-    "seen": 1798388891.325078,
-    "ast_hash": "1ee20d36148732753a84e7e4b095112c",
+    "mtime": 1798420159.4830525,
+    "seen": 1798421095.4419022,
+    "ast_hash": "30775f1d38f4476d0409811891486457",
     "semantic_hash": ""
   },
   "src/lib/api/posts.ts": {
@@ -618,9 +618,9 @@
     "semantic_hash": "6c4ddf80fac8444c33c489fabf949475"
   },
   "src/modules/accords/actions.ts": {
-    "mtime": 1798314325.4323936,
-    "seen": 1798314813.718795,
-    "ast_hash": "9e02555502aa4771c696086d3393924e",
+    "mtime": 1798420206.4576652,
+    "seen": 1798421095.4423301,
+    "ast_hash": "205df77257f4b67c7a1622a747795fcd",
     "semantic_hash": ""
   },
   "src/modules/accords/components/Accords.tsx": {
@@ -1038,9 +1038,9 @@
     "semantic_hash": ""
   },
   "src/modules/decants/actions.ts": {
-    "mtime": 1798314617.4092324,
-    "seen": 1798314813.722473,
-    "ast_hash": "3866e3a907ff697033ac9a21014322e3",
+    "mtime": 1798420206.4776864,
+    "seen": 1798421095.458475,
+    "ast_hash": "a8d9be1fd7b87678ef747ae30d5f7c2d",
     "semantic_hash": ""
   },
   "src/modules/decants/schema.ts": {
@@ -1050,9 +1050,9 @@
     "semantic_hash": ""
   },
   "src/modules/designers/actions.ts": {
-    "mtime": 1798314228.2633014,
-    "seen": 1798314813.722476,
-    "ast_hash": "82e1445e0ebe83adb4d3a7ac52349b30",
+    "mtime": 1798420206.472584,
+    "seen": 1798421095.45855,
+    "ast_hash": "b5396cb43468cc78d4b3fc4f98c6c227",
     "semantic_hash": ""
   },
   "src/modules/designers/hooks/index.ts": {
@@ -1254,15 +1254,15 @@
     "semantic_hash": "74ef4849da8e7cc5fc2c7f7405a7adc8"
   },
   "src/modules/notes/actions.ts": {
-    "mtime": 1798341893.0997856,
-    "seen": 1798342221.0785139,
-    "ast_hash": "d88caaa2577a77ced6b89703f37c7623",
+    "mtime": 1798491456.6000257,
+    "seen": 1798491655.9039419,
+    "ast_hash": "623eb7e59e1d0ac6b38f1705d0c1e527",
     "semantic_hash": ""
   },
   "src/modules/notes/schema.ts": {
-    "mtime": 1798341709.9877481,
-    "seen": 1798342221.078515,
-    "ast_hash": "b925eae71aacfab97732f53d717bcde0",
+    "mtime": 1798490391.0145829,
+    "seen": 1798490725.650196,
+    "ast_hash": "869cceab73ef14260acb2ab0d0368197",
     "semantic_hash": ""
   },
   "src/modules/orders/actions.ts": {
@@ -1350,9 +1350,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/actions.ts": {
-    "mtime": 1798390364.0276601,
-    "seen": 1798391534.6680121,
-    "ast_hash": "65d413722c69ca14becc0226092ab6cb",
+    "mtime": 1798503740.5140235,
+    "seen": 1798503828.861085,
+    "ast_hash": "97f9e9d3b433cd8639a4ca1e8a895b60",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/about-perfume.tsx": {
@@ -1488,9 +1488,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/similar.tsx": {
-    "mtime": 1797814143.4346607,
-    "seen": 1797814786.501698,
-    "ast_hash": "2e14340a5d5acdf5e9fc9e8f599e3d5e",
+    "mtime": 1798486253.7161424,
+    "seen": 1798486588.560887,
+    "ast_hash": "1a690aa198f5d7e029e971bb85e8f45e",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/size-option.tsx": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": "0011bff9a86bbabfaeb89b24691224aa"
   },
   "src/modules/perfumes/schema.ts": {
-    "mtime": 1798341709.9489684,
-    "seen": 1798342221.080385,
-    "ast_hash": "5ff7b7fe8df298daccb8cac0631b1b5a",
+    "mtime": 1798503730.3604102,
+    "seen": 1798503828.863008,
+    "ast_hash": "9f909f2a5b5a78f836c130b1831b41ef",
     "semantic_hash": ""
   },
   "src/modules/perfumes/types.ts": {
@@ -1602,10 +1602,10 @@
     "semantic_hash": "bfc855fb95b0594e84e37571cd481521"
   },
   "src/modules/reviews/components/rating-summary.tsx": {
-    "mtime": 1787706671.245288,
-    "seen": 1789173426.0825531,
-    "ast_hash": "e4974e80a59dc301103704dafa391323",
-    "semantic_hash": "e4974e80a59dc301103704dafa391323"
+    "mtime": 1798485797.990244,
+    "seen": 1798485941.088469,
+    "ast_hash": "c5c0d4a2851a650b27a775fd6481bbea",
+    "semantic_hash": ""
   },
   "src/modules/reviews/components/review-card-skeleton.tsx": {
     "mtime": 1787706671.245633,
@@ -2238,40 +2238,40 @@
     "semantic_hash": "da9eb75d37d6cf5409143c966090c177"
   },
   "public/images/notes/esclarea.png": {
-    "mtime": 1784853951.3704555,
-    "seen": 1789173426.082638,
-    "ast_hash": "bf0774431e60e0ce40315ddc5df1aa04",
-    "semantic_hash": "bf0774431e60e0ce40315ddc5df1aa04"
+    "mtime": 1798520142.0,
+    "seen": 1798505824.401963,
+    "ast_hash": "44f6ea30a4636ad08a801859eaad98c8",
+    "semantic_hash": ""
   },
   "public/images/notes/jasmine.png": {
-    "mtime": 1784853951.3708155,
-    "seen": 1789173426.0826392,
-    "ast_hash": "0a970285388189ebdfa70fa562a2a3c2",
-    "semantic_hash": "0a970285388189ebdfa70fa562a2a3c2"
+    "mtime": 1798520140.0,
+    "seen": 1798505824.401964,
+    "ast_hash": "b417f0d6ba3b7e470ec7cecb9588b07e",
+    "semantic_hash": ""
   },
   "public/images/notes/mandarina.png": {
-    "mtime": 1784853951.3712795,
-    "seen": 1789173426.0826392,
-    "ast_hash": "4eea758ac5356f7572ee263c7e350022",
-    "semantic_hash": "4eea758ac5356f7572ee263c7e350022"
+    "mtime": 1798520140.0,
+    "seen": 1798505824.401966,
+    "ast_hash": "910c800f798a2fab5ca62ed47abf74f1",
+    "semantic_hash": ""
   },
   "public/images/notes/moscada.png": {
-    "mtime": 1784853951.3716695,
-    "seen": 1789173426.08264,
-    "ast_hash": "d6def6c3e457a44bbe2f97838c1084e5",
-    "semantic_hash": "d6def6c3e457a44bbe2f97838c1084e5"
+    "mtime": 1798520140.0,
+    "seen": 1798505824.401967,
+    "ast_hash": "68b615c2b48d5086d1d30ea2b9bd8dee",
+    "semantic_hash": ""
   },
   "public/images/notes/tabaco.png": {
-    "mtime": 1784853951.3719723,
-    "seen": 1789173426.08264,
-    "ast_hash": "ea236cc0d0625ab6d9a9e1d9734366fd",
-    "semantic_hash": "ea236cc0d0625ab6d9a9e1d9734366fd"
+    "mtime": 1798520140.0,
+    "seen": 1798505824.4019682,
+    "ast_hash": "1b75f04c517c761dd44160c2b79994b0",
+    "semantic_hash": ""
   },
   "public/images/notes/vainilla.png": {
-    "mtime": 1784853951.3723047,
-    "seen": 1789173426.082641,
-    "ast_hash": "bc17a8070de4492717f8ccef230bd236",
-    "semantic_hash": "bc17a8070de4492717f8ccef230bd236"
+    "mtime": 1798520140.0,
+    "seen": 1798505824.401969,
+    "ast_hash": "d43e7ccea7fcb06c19b17ff1c99070fc",
+    "semantic_hash": ""
   },
   "public/images/presentation.png": {
     "mtime": 1784168217.9000561,
@@ -3108,15 +3108,15 @@
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/rating.test.tsx": {
-    "mtime": 1797883508.4918299,
-    "seen": 1797883883.86411,
-    "ast_hash": "b1a830915b81be8b4fcb0334bc9ca592",
+    "mtime": 1798505583.810223,
+    "seen": 1798505824.3979142,
+    "ast_hash": "3ecd66cf5296650399835df873cf001f",
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/rating.tsx": {
-    "mtime": 1787706671.2561958,
-    "seen": 1797883883.864115,
-    "ast_hash": "fc0a137725dc037a0a0fe22d3c64ce6f",
+    "mtime": 1798505583.8048527,
+    "seen": 1798505824.397915,
+    "ast_hash": "ade23a9c6ac0588fdde14c2aba644703",
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/search-input.test.tsx": {
@@ -3162,21 +3162,21 @@
     "semantic_hash": ""
   },
   "src/constants/admin.ts": {
-    "mtime": 1798341893.0909104,
-    "seen": 1798342221.072108,
-    "ast_hash": "a23908186dbcc395b92ad43eed5a47dc",
+    "mtime": 1798468900.879231,
+    "seen": 1798469016.510047,
+    "ast_hash": "0c0ed868d9744f38e181ce9ba94f1b12",
     "semantic_hash": ""
   },
   "src/constants/perfumes.ts": {
-    "mtime": 1798390331.7724674,
-    "seen": 1798391534.6588202,
-    "ast_hash": "fe29895fda76a5eae444619f19b384f7",
+    "mtime": 1798504722.4937356,
+    "seen": 1798504809.901011,
+    "ast_hash": "4f0c5cde712ba2fd05723d522b02bc6a",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfumes-table.tsx": {
-    "mtime": 1798341922.1859105,
-    "seen": 1798342221.074272,
-    "ast_hash": "0088b959acf6d438f55f56cbb758911f",
+    "mtime": 1798420999.7187634,
+    "seen": 1798421095.446927,
+    "ast_hash": "e1ba266bb1b3f33e36ee6fd739f42f39",
     "semantic_hash": ""
   },
   "src/modules/admin/utils/map-perfumes.ts": {
@@ -3264,9 +3264,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfumes-table.test.tsx": {
-    "mtime": 1798341986.5879116,
-    "seen": 1798342221.07427,
-    "ast_hash": "c4cff3e0087b39a795e4370516e93e8a",
+    "mtime": 1798420867.8169558,
+    "seen": 1798421095.4469252,
+    "ast_hash": "cc3ef5f5a58db27a8271a07b5edd9e6f",
     "semantic_hash": ""
   },
   "src/modules/perfumes/utils/slug.ts": {
@@ -3300,21 +3300,21 @@
     "semantic_hash": ""
   },
   "src/lib/api/crud.ts": {
-    "mtime": 1798388367.916118,
-    "seen": 1798388891.3249202,
-    "ast_hash": "16243822f1bfb2f801564c79ae451b89",
+    "mtime": 1798420866.596377,
+    "seen": 1798421095.441833,
+    "ast_hash": "1d471a5826da494b5ef27e8d47b37333",
     "semantic_hash": ""
   },
   "src/lib/api/decants.ts": {
-    "mtime": 1798314617.445279,
-    "seen": 1798314813.718365,
-    "ast_hash": "1bc10fa77cb3c97f9c580741d7cd6e35",
+    "mtime": 1798420866.6441226,
+    "seen": 1798421095.441834,
+    "ast_hash": "cad192ef766a40edeadb3c7b839d6ffe",
     "semantic_hash": ""
   },
   "src/lib/api/notes.ts": {
-    "mtime": 1798314617.4370337,
-    "seen": 1798314813.7183979,
-    "ast_hash": "52491233b53426d46932f1d4cf9796b7",
+    "mtime": 1798420866.6248844,
+    "seen": 1798421095.441868,
+    "ast_hash": "6fc112449dffa044cdbb76315478faed",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-accord-form-modal.tsx": {
@@ -3324,15 +3324,15 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-accords-manager.tsx": {
-    "mtime": 1798321566.0804098,
-    "seen": 1798321653.2024121,
-    "ast_hash": "66acbd081b55781a0cfaa47219e0f226",
+    "mtime": 1798420293.5614493,
+    "seen": 1798421095.4428859,
+    "ast_hash": "110785cfa4f7fdc9915678f4562aa9f0",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-catalog-managers.test.tsx": {
-    "mtime": 1798342010.0015378,
-    "seen": 1798342221.073586,
-    "ast_hash": "183ee431e2663b92791cafb65b6a2a14",
+    "mtime": 1798420901.0401313,
+    "seen": 1798421095.442956,
+    "ast_hash": "65a10d5b7055a53587190994c30a723d",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-decant-form-modal.tsx": {
@@ -3342,9 +3342,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-decants-manager.tsx": {
-    "mtime": 1798314617.587021,
-    "seen": 1798314813.7193248,
-    "ast_hash": "c9d13bf6cb963bfb3783eb1e1c567b38",
+    "mtime": 1798420293.5742362,
+    "seen": 1798421095.443132,
+    "ast_hash": "bca2512543ffc84403943661ca283c28",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-designer-form-modal.tsx": {
@@ -3354,9 +3354,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-designers-manager.tsx": {
-    "mtime": 1798314343.3140323,
-    "seen": 1798314813.7193952,
-    "ast_hash": "245dca2313bd00bf47301d606ceeba9d",
+    "mtime": 1798420293.5698464,
+    "seen": 1798421095.443236,
+    "ast_hash": "0038f14491922031821df695735856b6",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-form-modal.tsx": {
@@ -3372,15 +3372,15 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-note-form-modal.tsx": {
-    "mtime": 1798341826.1040027,
-    "seen": 1798342221.074195,
-    "ast_hash": "8045a6a47abfd03d77df82fff8713e79",
+    "mtime": 1798491439.766702,
+    "seen": 1798491655.898262,
+    "ast_hash": "c3ab056baee3fcb7af039c19e03d524f",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-notes-manager.tsx": {
-    "mtime": 1798341831.8705177,
-    "seen": 1798342221.0741959,
-    "ast_hash": "28efd58934636a8a9396484e0e066472",
+    "mtime": 1798420293.564592,
+    "seen": 1798421095.443629,
+    "ast_hash": "5e939295d0fcd4962b467b7c0f691dc2",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-resource-delete-modal.tsx": {
@@ -3390,9 +3390,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-resource-manager.tsx": {
-    "mtime": 1798321580.953531,
-    "seen": 1798321653.203409,
-    "ast_hash": "df34eaa6d66016935392abf7ccd10116",
+    "mtime": 1798468912.9501,
+    "seen": 1798469016.516119,
+    "ast_hash": "54d843d0d24ae3c895208b21d0d0e277",
     "semantic_hash": ""
   },
   "src/modules/admin/utils/form-errors.ts": {
@@ -3426,15 +3426,15 @@
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/image-upload.test.tsx": {
-    "mtime": 1798415452.6936712,
-    "seen": 1798415793.809931,
-    "ast_hash": "6a1d39deb04e664e3fdf35a046c241d9",
+    "mtime": 1798491091.1678426,
+    "seen": 1798491193.77567,
+    "ast_hash": "a3ccc4cb322d3afcd4a685e2073e2011",
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/image-upload.tsx": {
-    "mtime": 1798325059.2642298,
-    "seen": 1798326200.9755719,
-    "ast_hash": "9e30c303cae82af0fff780614b4b5f38",
+    "mtime": 1798491075.2754421,
+    "seen": 1798491193.775672,
+    "ast_hash": "45c012b956f77b6077750b0553f7b695",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-form-select.test.tsx": {
@@ -3468,9 +3468,9 @@
     "semantic_hash": ""
   },
   "src/app/api/coupons/route.ts": {
-    "mtime": 1798346529.547666,
-    "seen": 1798346671.866845,
-    "ast_hash": "a9323aa3b86581e07f1302cf5103724d",
+    "mtime": 1798420261.1968296,
+    "seen": 1798421095.440052,
+    "ast_hash": "71f06a8d523b4c581ce66c5fdfbf459a",
     "semantic_hash": ""
   },
   "src/app/api/coupons/validate/route.ts": {
@@ -3486,9 +3486,9 @@
     "semantic_hash": ""
   },
   "src/lib/api/coupons.ts": {
-    "mtime": 1798346599.971131,
-    "seen": 1798346671.8685598,
-    "ast_hash": "7b4e89eda7c9f3f1489930beeaf49036",
+    "mtime": 1798420866.686374,
+    "seen": 1798421095.4418309,
+    "ast_hash": "b3d8c648f72fd367742ed904abd69a52",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-coupon-form-modal.tsx": {
@@ -3498,15 +3498,15 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-coupons-manager.test.tsx": {
-    "mtime": 1798346420.538679,
-    "seen": 1798346671.869694,
-    "ast_hash": "13aadc1b94455435e7018b5194d38b2a",
+    "mtime": 1798420718.91442,
+    "seen": 1798421095.4429922,
+    "ast_hash": "bb9550fa1b50bbcbfacbf1508162bf03",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-coupons-manager.tsx": {
-    "mtime": 1798346600.0355034,
-    "seen": 1798346671.869695,
-    "ast_hash": "ad58fdd69d8956d62abe4e60d9437b56",
+    "mtime": 1798420293.579087,
+    "seen": 1798421095.442993,
+    "ast_hash": "8d4e0bef298250e9677d72db77049fec",
     "semantic_hash": ""
   },
   "src/modules/admin/utils/form-values.ts": {
@@ -3522,9 +3522,9 @@
     "semantic_hash": ""
   },
   "src/modules/coupons/actions.ts": {
-    "mtime": 1798346600.2727442,
-    "seen": 1798346671.873077,
-    "ast_hash": "a76f7e319af8408092a3eecb36e94ec8",
+    "mtime": 1798420206.4888551,
+    "seen": 1798421095.45815,
+    "ast_hash": "783e7360ea7c2ced71baf88bb374182f",
     "semantic_hash": ""
   },
   "src/modules/coupons/hooks/index.ts": {
@@ -3582,9 +3582,9 @@
     "semantic_hash": ""
   },
   "src/app/api/perfumes/route.test.ts": {
-    "mtime": 1798388575.1906435,
-    "seen": 1798388891.323814,
-    "ast_hash": "a0b9c05d233eb06f1dd782a7458eca88",
+    "mtime": 1798420867.8985958,
+    "seen": 1798421095.4405818,
+    "ast_hash": "5801ede45817e41b97a09ec0bcbbe048",
     "semantic_hash": ""
   },
   "src/lib/api/auth-headers.test.ts": {
@@ -3708,9 +3708,9 @@
     "semantic_hash": ""
   },
   "src/modules/notes/components/note-perfumes.test.tsx": {
-    "mtime": 1798393380.391547,
-    "seen": 1798393503.0284421,
-    "ast_hash": "cf1a6e50cf5d0afe631d4873161a86fb",
+    "mtime": 1798490491.466543,
+    "seen": 1798490725.650111,
+    "ast_hash": "568e3f7168455771695b4daa433227f7",
     "semantic_hash": ""
   },
   "src/modules/notes/components/note-perfumes.tsx": {
@@ -3750,9 +3750,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-resource-components.test.tsx": {
-    "mtime": 1798405741.5702338,
-    "seen": 1798405890.008976,
-    "ast_hash": "f393dcc36387904f94506400c76278d9",
+    "mtime": 1798468988.755186,
+    "seen": 1798469016.516078,
+    "ast_hash": "8e2fb682968daf0bab714366b681132b",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-sidebar/admin-sidebar-components.test.tsx": {
@@ -3948,15 +3948,15 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-box/perfume-box.test.tsx": {
-    "mtime": 1798406915.953827,
-    "seen": 1798407025.962776,
-    "ast_hash": "94d7c0e69c1e080d4035ff7a9e68f48b",
+    "mtime": 1798505599.5469413,
+    "seen": 1798505824.3934872,
+    "ast_hash": "c472ab1d25f303e4b1a46d57381b134a",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-catalog-sections.test.tsx": {
-    "mtime": 1798405742.4188776,
-    "seen": 1798405890.016165,
-    "ast_hash": "ac84caa9b7762786590d662b99465844",
+    "mtime": 1798486281.7110813,
+    "seen": 1798486588.560547,
+    "ast_hash": "ffdf7a3fa347222b8c6f5eb5c727b378",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-detail-sections.test.tsx": {
@@ -3990,9 +3990,9 @@
     "semantic_hash": ""
   },
   "src/modules/reviews/components/rating-summary.test.tsx": {
-    "mtime": 1798405742.5881448,
-    "seen": 1798405890.0180962,
-    "ast_hash": "61d21ea9347a29eed6d046a7757bc460",
+    "mtime": 1798485841.931593,
+    "seen": 1798485941.088467,
+    "ast_hash": "f545c079cf49ab04a06d34824d88f8e4",
     "semantic_hash": ""
   },
   "src/modules/reviews/components/review-components.test.tsx": {
@@ -4035,6 +4035,114 @@
     "mtime": 1798418827.2443,
     "seen": 1798418943.492372,
     "ast_hash": "7ea736326522e7f3eb1bda2c17974c54",
+    "semantic_hash": ""
+  },
+  "src/lib/admin-bulk-delete.ts": {
+    "mtime": 1798420866.5640032,
+    "seen": 1798421095.441668,
+    "ast_hash": "c67ae31b0308db7e9e027c81ec3e4a4f",
+    "semantic_hash": ""
+  },
+  "src/lib/api/crud.test.ts": {
+    "mtime": 1798420848.0448818,
+    "seen": 1798421095.4418318,
+    "ast_hash": "f89cebc6a1f4e1f58a962bfacac77067",
+    "semantic_hash": ""
+  },
+  "src/modules/admin/schema.ts": {
+    "mtime": 1798420126.1712296,
+    "seen": 1798421095.4478521,
+    "ast_hash": "f097efb4c0aa4d4bc5f4e49a0a06ba20",
+    "semantic_hash": ""
+  },
+  "src/modules/perfumes/remove-many.test.ts": {
+    "mtime": 1798420834.9797502,
+    "seen": 1798421095.466924,
+    "ast_hash": "b28940a4dd3601cbd18df3e50ea3c7b3",
+    "semantic_hash": ""
+  },
+  "scripts/import-perfumes.ts": {
+    "mtime": 1798504736.5318992,
+    "seen": 1798504809.897541,
+    "ast_hash": "9a10b96649783f2b66f7153380cb8b29",
+    "semantic_hash": ""
+  },
+  "src/modules/perfumes/perfume-import.test.ts": {
+    "mtime": 1798504587.617669,
+    "seen": 1798504809.912517,
+    "ast_hash": "6bb074a1f1abd4f5a929eba5761476ed",
+    "semantic_hash": ""
+  },
+  "src/modules/notes/actions.test.ts": {
+    "mtime": 1798491698.0238397,
+    "seen": 1798491875.699404,
+    "ast_hash": "557c46bf8a9311045294f54b5e24609e",
+    "semantic_hash": ""
+  },
+  "src/modules/notes/utils/normalize-note-name.ts": {
+    "mtime": 1798490390.9897523,
+    "seen": 1798490725.650197,
+    "ast_hash": "ba1d7383b717818c4b9fc2a4955d5455",
+    "semantic_hash": ""
+  },
+  "public/images/notes/bergamota.png": {
+    "mtime": 1798520142.0,
+    "seen": 1798505824.401962,
+    "ast_hash": "e6225515dcbc1154d4c775de1634a2e6",
+    "semantic_hash": ""
+  },
+  "src/modules/notes/utils/get-note-image-path.test.ts": {
+    "mtime": 1798491698.0603352,
+    "seen": 1798491875.699589,
+    "ast_hash": "fb5b7bd9302302d2de7d22996b694796",
+    "semantic_hash": ""
+  },
+  "src/modules/notes/utils/get-note-image-path.ts": {
+    "mtime": 1798491697.9674523,
+    "seen": 1798491875.699591,
+    "ast_hash": "c486f9e54931afdfade1e63dabe634cd",
+    "semantic_hash": ""
+  },
+  "public/images/notes/benju\u00ed.png": {
+    "mtime": 1798520142.0,
+    "seen": 1798505824.40196,
+    "ast_hash": "d9dba5b49fda12478124a7be1cc8a055",
+    "semantic_hash": ""
+  },
+  "public/images/notes/mahonial.png": {
+    "mtime": 1798520140.0,
+    "seen": 1798505824.4019651,
+    "ast_hash": "7c13cb7154e3d9ce10f8167e2f2717be",
+    "semantic_hash": ""
+  },
+  "src/modules/perfumes/actions.test.ts": {
+    "mtime": 1798504587.6136515,
+    "seen": 1798504809.910839,
+    "ast_hash": "e060205245b4a09d3951d5c0bb8ada70",
+    "semantic_hash": ""
+  },
+  "src/modules/perfumes/utils/get-perfume-image-path.test.ts": {
+    "mtime": 1798504578.8442767,
+    "seen": 1798504809.912616,
+    "ast_hash": "4a26114c49b40303e6f493513ef635e8",
+    "semantic_hash": ""
+  },
+  "src/modules/perfumes/utils/get-perfume-image-path.ts": {
+    "mtime": 1798504578.8381774,
+    "seen": 1798504809.912617,
+    "ast_hash": "1947e589bad771df2140bd272b2fdddd",
+    "semantic_hash": ""
+  },
+  "public/images/perfumes/khamrah.webp": {
+    "mtime": 1798505276.4722104,
+    "seen": 1798505824.40197,
+    "ast_hash": "5e52cccc3765fb29afa68db9d5f81ab9",
+    "semantic_hash": ""
+  },
+  "public/images/perfumes/waha.webp": {
+    "mtime": 1798505216.185371,
+    "seen": 1798505824.4019709,
+    "ast_hash": "6a2a2ba86cafc1c6c67774ece7ceed55",
     "semantic_hash": ""
   }
 }

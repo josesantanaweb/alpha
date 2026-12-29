@@ -7,9 +7,11 @@ interface RatingProps {
   rating: number;
 }
 
-export const Rating = ({ rating }: RatingProps): ReactElement => {
+export const Rating = ({ rating }: RatingProps): ReactElement | null => {
   const normalizedRating = Number.isFinite(rating) ? rating : 0;
   const formattedRating = normalizedRating.toFixed(1);
+
+  if (normalizedRating <= 0) return null;
 
   return (
     <div className="text-foreground flex items-center gap-1 text-sm font-medium">

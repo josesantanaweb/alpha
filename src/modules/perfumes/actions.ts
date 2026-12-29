@@ -13,6 +13,7 @@ import {
   type PerfumeWithRelations,
   type SimilarAccordCard,
 } from "./types";
+import { getPerfumeImagePath } from "./utils/get-perfume-image-path";
 import { rankAccordMatches } from "./utils/rank-accord-matches";
 import { buildPerfumeWhere } from "./utils/where";
 
@@ -402,6 +403,7 @@ export async function create(rawData: unknown): Promise<ApiResult<Perfume>> {
     const perfume = await db.perfume.create({
       data: {
         ...perfumeData,
+        image: perfumeData.image || getPerfumeImagePath(perfumeData.name),
         accords: accordIds?.length
           ? {
               create: accordIds.map((id) => ({ accordId: id, percentage: 50 })),
@@ -466,6 +468,9 @@ export async function update(
       where: { id },
       data: {
         ...updateData,
+        ...(updateData.name !== undefined && {
+          image: getPerfumeImagePath(updateData.name),
+        }),
         ...(accordIds && {
           accords: {
             deleteMany: {},

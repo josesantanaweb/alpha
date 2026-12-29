@@ -45,6 +45,18 @@ describe("PerfumeBox components", () => {
     expect(onLikeToggle).toHaveBeenCalledOnce();
   });
 
+  it("hides the rating when it is zero", () => {
+    render(
+      <PerfumeBox
+        perfume={{ ...perfumeCardFixture, rating: 0 }}
+        liked={false}
+        onLikeToggle={vi.fn()}
+      />
+    );
+
+    expect(screen.queryByText("0.0")).not.toBeInTheDocument();
+  });
+
   it("renders the decorative glow and grain texture", () => {
     const { container } = render(
       <PerfumeBox

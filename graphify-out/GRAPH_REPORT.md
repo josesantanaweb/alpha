@@ -1,86 +1,86 @@
-# Graph Report - aura  (2026-12-27)
+# Graph Report - aura  (2026-12-28)
 
 ## Corpus Check
-- 615 files · ~187,617 words
+- 631 files · ~467,334 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2074 nodes · 5748 edges · 126 communities (114 shown, 9 thin omitted)
-- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 88 edges (avg confidence: 0.87)
+- 2135 nodes · 5936 edges · 122 communities (112 shown, 7 thin omitted)
+- Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 94 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a5e0b32a`
+- Built from commit: `0b64357c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- formatDate
-- auth/actions.ts
+- useAuth
+- discount-code-form.tsx
 - cn
-- experience.tsx
-- reviews/types.ts
-- react
-- review-card.tsx
+- framer-motion
+- parsePaginationParams
+- filter-sheet.tsx
+- accords/actions.ts
 - verifyToken
-- payment-components.test.tsx
-- @prisma/client
+- checkout.tsx
+- banners/actions.ts
 - bottom-nav.tsx
-- lucide-react
-- cart-button.tsx
-- seed.ts
+- admin/components/index.ts
+- admin-decant-form-modal.tsx
+- import-perfumes.ts
 - package.json
-- admin-perfumes-table.tsx
-- orders.tsx
+- authenticateAdmin
+- admin-coupon-form-modal.tsx
 - home.tsx
 - dependencies
-- coupons.ts
+- experience.tsx
 - seasons/actions.ts
-- coupons/actions.ts
+- account-components.test.tsx
 - tags/actions.ts
-- use-create-order.ts
-- parsePaginationParams
-- designers/actions.ts
-- isPrismaError
+- admin/types.ts
+- decants/actions.ts
+- admin-bulk-delete.ts
+- zod
 - longevities/actions.ts
-- collapsible-section.tsx
+- shared/components/index.ts
 - sillages/actions.ts
-- blog/actions.ts
+- add-to-cart.tsx
 - similar-accords.tsx
 - compilerOptions
 - devDependencies
-- admin/types.ts
-- blog/[slug]/opengraph-image.tsx
+- admin-dashboard.tsx
+- blog/actions.ts
 - caveman/SKILL.md
 - caveman-commit
-- note-perfumes.tsx
-- api/auth.ts
-- admin-orders-table.tsx
+- coupons/actions.ts
+- formatDate
+- perfumes/schema.ts
 - Aura
 - image-upload.tsx
 - categories-filter.tsx
-- add-to-cart.tsx
-- checkout.tsx
+- dropdown.tsx
+- payment-components.test.tsx
 - Estrategia SEO de Aura
-- accords.ts
+- admin-perfume-form-modal.tsx
 - cart.tsx
-- database.ts
+- notes/[id]/route.ts
 - perfumes/page.tsx
-- format-price.ts
-- favorites/route.ts
+- seed.ts
+- favorites/actions.ts
 - scripts
-- top-bar.tsx
-- review-form.tsx
 - admin.ts
+- rating-summary.tsx
+- auth-guard.tsx
 - Module Pattern (Vertical Slices)
 - Projection Vote Icon: Afable (Soft)
 - PWA App Branding
-- ApiResult
+- orders/actions.ts
 - Decant Size Option
 - Olfactive Notes Vocabulary
-- perfume-box.tsx
+- PerfumeCard
 - perfume.tsx
-- admin-perfume-form-modal.tsx
+- constants/index.ts
 - Cart Module
 - Orders Module
 - Dior Brand Logo
@@ -94,7 +94,7 @@
 - Heavy Sillage Vote Icon
 - Next.js Logo
 - Community Votes (UserVote)
-- admin-resource-manager.tsx
+- auth/components/index.ts
 - opencode.json
 - graphify.js
 - Night Mood Asset
@@ -102,54 +102,50 @@
 - Instagram Icon
 - TikTok Social Icon
 - PWA Maskable App Icon
-- PerfumeCard
-- run.ts
-- perfumes/actions.ts
-- reviews/[id]/route.ts
-- api/perfumes.ts
 - app/layout.tsx
-- use-posts.ts
-- auth-cookie.ts
-- useAuth
-- admin-designer-form-modal.tsx
-- shared/components/index.ts
-- perfumes/[id]/vote/route.ts
-- reviews/route.ts
-- vitest
-- useFavorites
-- authenticateAdmin
-- config.ts
-- admin-note-form-modal.tsx
-- notifications/actions.ts
-- admin/layout.tsx
-- admin-coupons-manager.tsx
-- admin-navbar-components.test.tsx
-- banners/actions.ts
-- table-pagination.tsx
-- @tanstack/react-query
-- calculateCouponDiscount
-- admin/components/index.ts
-- notes/actions.ts
-- breadcrumbs.tsx
-- rating-summary.tsx
-- rating.tsx
-- cart-item.tsx
-- orders/actions.ts
-- constants/index.ts
+- run.ts
+- @prisma/client
+- constants/perfumes.ts
 - admin-perfume-form-modal.test.tsx
-- like-button.tsx
+- admin-perfumes-table.test.tsx
+- admin-perfumes-table.tsx
+- feelings/actions.ts
+- AdminPerfumeDesignerOption
+- empty-state.tsx
+- notes/actions.ts
+- ROUTES
+- useFavorites
+- admin-navbar-components.test.tsx
+- isPrismaError
+- admin-order-status-summary.tsx
+- database.ts
+- perfumes/types.ts
+- find-your-vibe.test.tsx
+- eslint.config.mjs
+- admin-note-form-modal.tsx
+- react
+- use-posts.ts
+- admin-orders-table.tsx
+- perfumes/actions.ts
+- cart-item.tsx
+- vitest
+- auth/actions.ts
+- orders.tsx
+- perfume-box.tsx
+- shared/utils/index.ts
+- notes/schema.ts
 
 ## God Nodes (most connected - your core abstractions)
 1. `react` - 187 edges
-2. `vitest` - 113 edges
+2. `vitest` - 120 edges
 3. `@testing-library/react` - 97 edges
-4. `@prisma/client` - 78 edges
+4. `@prisma/client` - 79 edges
 5. `lucide-react` - 73 edges
 6. `@testing-library/user-event` - 72 edges
-7. `cn()` - 62 edges
-8. `isPrismaError()` - 60 edges
-9. `useAuth` - 54 edges
-10. `authenticateAdmin()` - 53 edges
+7. `isPrismaError()` - 63 edges
+8. `cn()` - 62 edges
+9. `authenticateAdmin()` - 55 edges
+10. `useAuth` - 54 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Dark Mode Premium Design System` --semantically_similar_to--> `Dark Mode Premium Design System`  [INFERRED] [semantically similar]
@@ -187,130 +183,134 @@
 - **Season Vote Scale (autumn, spring, summer, winter)** — public_images_season_autumn_season_vote, public_images_season_spring_season_vote, public_images_season_summer_season_vote, public_images_season_winter_season_vote [INFERRED 0.95]
 - **Framework and Platform Tech Badges** — public_next_svg_next_js_logo, public_vercel_svg_vercel_logo, public_next_svg_framework_concept, public_vercel_svg_deployment_platform [INFERRED 0.95]
 
-## Communities (126 total, 9 thin omitted)
+## Communities (122 total, 7 thin omitted)
 
-### Community 0 - "formatDate"
-Cohesion: 0.18
-Nodes (13): columns, post, { push }, BlogDetail(), BlogDetailProps, BlogList(), BlogListProps, PostCard() (+5 more)
-
-### Community 1 - "auth/actions.ts"
+### Community 0 - "useAuth"
 Cohesion: 0.13
-Nodes (19): GET(), GET(), POST(), { loginMock }, GET(), POST(), setAuthSessionCookie(), getGoogleAuthUrl() (+11 more)
+Nodes (17): authHeaders(), subscribePush(), unsubscribePush(), { refreshMock, createCouponMock, updateCouponMock, deleteCouponMock }, { push, replace, loginMock, completeGoogleLoginMock, query }, AuthState, useAuth, User (+9 more)
+
+### Community 1 - "discount-code-form.tsx"
+Cohesion: 0.20
+Nodes (13): validateCouponCode(), DiscountCodeForm(), DiscountCodeFormProps, useValidateCoupon(), ApplyCouponInput, CouponData, DiscountType, calculateCouponDiscount() (+5 more)
 
 ### Community 2 - "cn"
-Cohesion: 0.07
-Nodes (35): @boxicons/react, class-variance-authority, date-fns, react-day-picker, ADMIN_NOTIFICATIONS, AdminNotificationsButton(), NOTIFICATION_ICONS, EmptyState() (+27 more)
+Cohesion: 0.08
+Nodes (30): @boxicons/react, class-variance-authority, date-fns, react-day-picker, tailwind-merge, ADMIN_NOTIFICATIONS, AdminNotificationsButton(), NOTIFICATION_ICONS (+22 more)
 
-### Community 3 - "experience.tsx"
-Cohesion: 0.06
-Nodes (43): framer-motion, metadata, FavoriteButton(), FavoriteButtonProps, Favorites(), FindYourVibe(), FindYourVibeProps, FindYourVibeItem() (+35 more)
-
-### Community 4 - "reviews/types.ts"
+### Community 3 - "framer-motion"
 Cohesion: 0.26
-Nodes (11): deleteReview(), voteReview(), reviewsKeys, useDeleteReview(), useReviews(), useVoteReview(), VoteVariables, GetReviewsData (+3 more)
+Nodes (10): framer-motion, SliderHomeDots(), SliderHomeDotsProps, SliderHomeSkeleton(), SliderHomeSlide(), SliderHome(), SliderHomeProps, slideVariants (+2 more)
 
-### Community 5 - "react"
-Cohesion: 0.10
-Nodes (22): react, getDesigners(), useDesigners(), FilterButton(), FilterDesigner(), FilterDesignerProps, FilterGender(), FilterGenderProps (+14 more)
+### Community 4 - "parsePaginationParams"
+Cohesion: 0.22
+Nodes (13): GET(), POST(), DELETE(), GET(), POST(), parseNonNegativeInt(), parsePaginationParams(), parsePositiveInt() (+5 more)
 
-### Community 6 - "review-card.tsx"
+### Community 5 - "filter-sheet.tsx"
 Cohesion: 0.14
-Nodes (14): HelpfulButton(), HelpfulButtonProps, RatingAverage(), RatingAverageProps, RatingAverageSkeleton(), RatingBreakdown(), RatingBreakdownProps, RatingBreakdownSkeleton() (+6 more)
+Nodes (18): getDesigners(), useDesigners(), FilterButton(), FilterDesigner(), FilterDesignerProps, FilterGender(), FilterGenderProps, GENDERS (+10 more)
+
+### Community 6 - "accords/actions.ts"
+Cohesion: 0.17
+Nodes (17): DELETE(), GET(), PUT(), RouteParams, DELETE(), GET(), POST(), create() (+9 more)
 
 ### Community 7 - "verifyToken"
-Cohesion: 0.18
-Nodes (19): jose, POST(), DELETE(), RouteParams, authenticate(), GET(), authenticate(), GET() (+11 more)
+Cohesion: 0.12
+Nodes (28): POST(), DELETE(), RouteParams, authenticate(), GET(), authenticate(), GET(), authenticate() (+20 more)
 
-### Community 8 - "payment-components.test.tsx"
-Cohesion: 0.23
-Nodes (14): PaymentMethodSelector(), PaymentMethodSelectorProps, PaymentNotice(), PaymentNoticeProps, PaymentPreferenceSelector(), PaymentPreferenceSelectorProps, UsdPaymentOptions(), UsdPaymentOptionsProps (+6 more)
+### Community 8 - "checkout.tsx"
+Cohesion: 0.12
+Nodes (25): metadata, Checkout(), CheckoutOrderSummary(), CheckoutOrderSummaryProps, item, { push }, ContactForm(), ContactFormProps (+17 more)
 
-### Community 9 - "@prisma/client"
-Cohesion: 0.17
-Nodes (16): @prisma/client, AdminDecantsPage(), DELETE(), GET(), PUT(), RouteParams, GET(), POST() (+8 more)
+### Community 9 - "banners/actions.ts"
+Cohesion: 0.20
+Nodes (13): GET(), DELETE(), GET(), PUT(), RouteParams, getActive(), getOne(), remove() (+5 more)
 
 ### Community 10 - "bottom-nav.tsx"
-Cohesion: 0.14
-Nodes (12): AppLayout(), { layoutState }, BottomNav(), NavButton, NavButtonProps, NavIcon, TabItem, TABS (+4 more)
+Cohesion: 0.22
+Nodes (8): BottomNav(), NavButton, NavButtonProps, NavIcon, TabItem, TABS, MotionDivProps, { pathname }
 
-### Community 11 - "lucide-react"
-Cohesion: 0.15
-Nodes (24): lucide-react, ADMIN_LOW_STOCK_THRESHOLD, ROUTES, AdminDashboard(), AdminDashboardProps, order, perfume, AdminDashboardMetricCard() (+16 more)
-
-### Community 12 - "cart-button.tsx"
-Cohesion: 0.18
-Nodes (12): getCart(), CartWithItems, AnimState, CartButton(), CartButtonProps, transitions, variants, useCart() (+4 more)
-
-### Community 13 - "seed.ts"
+### Community 11 - "admin/components/index.ts"
 Cohesion: 0.11
-Nodes (17): DECANT_CONFIGS, INITIAL_ACCORDS, INITIAL_BANNERS, INITIAL_COUPONS, INITIAL_DESIGNERS, INITIAL_PERFUME_STATS, INITIAL_PERFUMES, INITIAL_POSTS (+9 more)
+Nodes (18): AdminAccordsPage(), AdminDesignersPage(), AdminNotesPage(), deleteAccord(), getAdminList(), AdminAccordsManager(), columns, decant (+10 more)
+
+### Community 12 - "admin-decant-form-modal.tsx"
+Cohesion: 0.19
+Nodes (14): createDecant(), deleteDecants(), updateDecant(), AdminDecantFormModal(), AdminDecantFormModalProps, columns, AdminResourceFormProps, AdminPerfumeOption (+6 more)
+
+### Community 13 - "import-perfumes.ts"
+Cohesion: 0.27
+Nodes (10): findOrCreateAccord(), findOrCreateDesigner(), findOrCreateNote(), importPerfume(), ImportResult, main(), CreatePerfumeSchema, ImportPerfumeSchema (+2 more)
 
 ### Community 14 - "package.json"
-Cohesion: 0.06
-Nodes (28): eslintConfig, name, private, version, dotenv, eslint, eslint-config-next, eslint-config-prettier (+20 more)
+Cohesion: 0.07
+Nodes (26): name, private, version, dotenv, eslint, eslint-config-next, @ianvs/prettier-plugin-sort-imports, jose (+18 more)
 
-### Community 15 - "admin-perfumes-table.tsx"
-Cohesion: 0.13
-Nodes (18): NOTE_STAGE_LABELS, PERFUME_TYPE_LABELS, SIMILAR_ACCORDS_LIMIT, AdminDeletePerfumeModal(), AdminDeletePerfumeModalProps, AdminPerfumesTable(), createColumns(), features (+10 more)
+### Community 15 - "authenticateAdmin"
+Cohesion: 0.25
+Nodes (14): DELETE(), GET(), PUT(), RouteParams, DELETE(), GET(), POST(), authenticateAdmin() (+6 more)
 
-### Community 16 - "orders.tsx"
-Cohesion: 0.12
-Nodes (25): OrderCard(), OrderCardProps, OrderCardSkeleton(), OrderCardSkeletonProps, OrderItem, OrderItemCard(), OrderItemCardProps, OrderStatusBadge() (+17 more)
+### Community 16 - "admin-coupon-form-modal.tsx"
+Cohesion: 0.27
+Nodes (9): createCoupon(), deleteCoupon(), deleteCoupons(), updateCoupon(), AdminCouponFormModal(), DISCOUNT_TYPE_OPTIONS, AdminCouponsManager(), columns (+1 more)
 
 ### Community 17 - "home.tsx"
 Cohesion: 0.24
-Nodes (9): AuraPlus(), ITEMS, Blog(), BlogProps, Designers, Home(), post, NewPerfumes() (+1 more)
+Nodes (9): AuraPlus(), ITEMS, Blog(), BlogProps, CategoryButton(), CategoryButtonProps, Designers, Home() (+1 more)
 
 ### Community 18 - "dependencies"
 Cohesion: 0.08
 Nodes (24): dependencies, bcryptjs, @boxicons/react, class-variance-authority, cloudinary, clsx, date-fns, framer-motion (+16 more)
 
-### Community 19 - "coupons.ts"
-Cohesion: 0.22
-Nodes (9): validateCouponCode(), useValidateCoupon(), ApplyCouponInput, ApplyCouponSchema, couponFields, CreateCouponInput, DiscountTypeEnum, UpdateCouponInput (+1 more)
+### Community 19 - "experience.tsx"
+Cohesion: 0.13
+Nodes (22): ExperienceProps, StatBar(), StatBarProps, { vote, activeVote }, FEELING_OPTIONS, LONGEVITY_OPTIONS, PROJECTION_OPTIONS, SEASON_OPTIONS (+14 more)
 
 ### Community 20 - "seasons/actions.ts"
-Cohesion: 0.24
-Nodes (11): DELETE(), GET(), PUT(), RouteParams, getOne(), remove(), update(), CreateSeasonInput (+3 more)
+Cohesion: 0.19
+Nodes (15): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), create(), getAll() (+7 more)
 
-### Community 21 - "coupons/actions.ts"
-Cohesion: 0.29
-Nodes (11): AdminCouponsPage(), GET(), POST(), POST(), create(), getAdminList(), getAll(), getOne() (+3 more)
+### Community 21 - "account-components.test.tsx"
+Cohesion: 0.18
+Nodes (15): ACCOUNT_HELP_MENU, ACCOUNT_MANAGER_MENU, AccountMenuItem, SOCIAL_LINKS, SocialLink, ASSETS, logout(), user (+7 more)
 
 ### Community 22 - "tags/actions.ts"
-Cohesion: 0.24
-Nodes (11): DELETE(), GET(), PUT(), RouteParams, getOne(), remove(), update(), CreateTagInput (+3 more)
-
-### Community 23 - "use-create-order.ts"
 Cohesion: 0.19
-Nodes (7): createOrder(), getOrders(), useCreateOrder(), OrdersPage(), { ordersState }, useOrders(), CreateOrderInput
+Nodes (15): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), create(), getAll() (+7 more)
 
-### Community 24 - "parsePaginationParams"
-Cohesion: 0.16
-Nodes (19): GET(), POST(), GET(), POST(), GET(), POST(), GET(), POST() (+11 more)
+### Community 23 - "admin/types.ts"
+Cohesion: 0.14
+Nodes (23): clsx, AdminBrand(), AdminBrandProps, AdminSalesChartProps, AdminSidebar(), catalogItem, dashboardItem, { push } (+15 more)
 
-### Community 25 - "designers/actions.ts"
-Cohesion: 0.27
-Nodes (11): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), create(), getAll() (+3 more)
-
-### Community 26 - "isPrismaError"
+### Community 24 - "decants/actions.ts"
 Cohesion: 0.19
-Nodes (16): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), isPrismaError(), create() (+8 more)
+Nodes (13): AdminDecantsPage(), DELETE(), GET(), PUT(), RouteParams, AdminDecantsManager(), AdminNoteRow, toAdminDecantRows() (+5 more)
+
+### Community 25 - "admin-bulk-delete.ts"
+Cohesion: 0.33
+Nodes (7): DELETE(), POST(), handleAdminBulkDelete(), RemoveMany, BulkDeleteSchema, create(), removeMany()
+
+### Community 26 - "zod"
+Cohesion: 0.12
+Nodes (14): zod, AddCartItemInput, AddCartItemSchema, CouponCodeSchema, CreateOrderInput, CreateOrderSchema, DeliveryMethodEnum, orderItemSchema (+6 more)
 
 ### Community 27 - "longevities/actions.ts"
-Cohesion: 0.15
-Nodes (16): DELETE(), GET(), PUT(), RouteParams, GetPostsParams, getOne(), remove(), update() (+8 more)
+Cohesion: 0.19
+Nodes (15): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), create(), getAll() (+7 more)
+
+### Community 28 - "shared/components/index.ts"
+Cohesion: 0.20
+Nodes (13): createAccord(), getAccords(), updateAccord(), createDesigner(), updateDesigner(), useAccords(), AdminAccordFormModal(), success (+5 more)
 
 ### Community 29 - "sillages/actions.ts"
 Cohesion: 0.19
 Nodes (15): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), create(), getAll() (+7 more)
 
-### Community 30 - "blog/actions.ts"
-Cohesion: 0.10
-Nodes (24): zod, DELETE(), GET(), PUT(), RouteParams, GET(), POST(), BlogPage() (+16 more)
+### Community 30 - "add-to-cart.tsx"
+Cohesion: 0.20
+Nodes (12): zustand, createOrder(), GuestCartStore, useCartStore, CartProduct, GuestCartItem, useCreateOrder(), AppliedCoupon (+4 more)
 
 ### Community 31 - "similar-accords.tsx"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (14): generateMetadata(), getPerfume, PageProps, SimilarAccordsPage(), AccordBarProps, Accords(), AccordsProps, PerfumeAccordData (+6 more)
 
 ### Community 32 - "compilerOptions"
@@ -321,13 +321,13 @@ Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModu
 Cohesion: 0.07
 Nodes (28): devDependencies, dotenv, eslint, eslint-config-next, eslint-config-prettier, @ianvs/prettier-plugin-sort-imports, jsdom, msw (+20 more)
 
-### Community 34 - "admin/types.ts"
-Cohesion: 0.20
-Nodes (18): clsx, AdminSidebar(), catalogItem, dashboardItem, { push }, AdminSidebarItem(), AdminSidebarItemProps, AdminSidebarMenu() (+10 more)
+### Community 34 - "admin-dashboard.tsx"
+Cohesion: 0.16
+Nodes (21): AdminDashboard(), AdminDashboardProps, order, perfume, AdminDashboardMetricCard(), AdminDashboardMetricCardProps, AdminInventoryAlerts(), AdminInventoryAlertsProps (+13 more)
 
-### Community 35 - "blog/[slug]/opengraph-image.tsx"
-Cohesion: 0.15
-Nodes (14): GET(), RouteParams, alt, contentType, OpenGraphImage(), size, alt, contentType (+6 more)
+### Community 35 - "blog/actions.ts"
+Cohesion: 0.07
+Nodes (35): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), GET(), RouteParams (+27 more)
 
 ### Community 36 - "caveman/SKILL.md"
 Cohesion: 0.17
@@ -337,17 +337,17 @@ Nodes (10): caveman, Example output, How to invoke, See also, What it does, Auto
 Cohesion: 0.18
 Nodes (9): caveman-commit, Example output, How to invoke, See also, What it does, Auto-Clarity, Boundaries, Examples (+1 more)
 
-### Community 38 - "note-perfumes.tsx"
-Cohesion: 0.21
-Nodes (8): NotePerfumes(), NotePerfumesProps, assignment, note, Notes(), NotesProps, STAGE_TITLE, PerfumeNoteWithNote
+### Community 38 - "coupons/actions.ts"
+Cohesion: 0.13
+Nodes (21): AdminCouponsPage(), DELETE(), GET(), PUT(), RouteParams, GET(), POST(), getAdminList() (+13 more)
 
-### Community 39 - "api/auth.ts"
-Cohesion: 0.06
-Nodes (36): metadata, metadata, ACCOUNT_HELP_MENU, ACCOUNT_MANAGER_MENU, AccountMenuItem, SOCIAL_LINKS, SocialLink, ASSETS (+28 more)
+### Community 39 - "formatDate"
+Cohesion: 0.19
+Nodes (12): post, { push }, BlogDetail(), BlogDetailProps, BlogList(), BlogListProps, PostCard(), PostCardProps (+4 more)
 
-### Community 40 - "admin-orders-table.tsx"
-Cohesion: 0.20
-Nodes (12): @tanstack/react-table, AdminOrderStatusSummary(), AdminOrderStatusSummaryProps, STATUS_STYLES, AdminOrdersTable(), AdminOrdersTableProps, features, getCellPadding() (+4 more)
+### Community 40 - "perfumes/schema.ts"
+Cohesion: 0.15
+Nodes (12): perfume, CreatePerfumeInput, CreatePerfumeSchemaBase, ImportFeelingSchema, ImportLongevitySchema, ImportNameSchema, ImportPerfumeInput, ImportPerfumesSchema (+4 more)
 
 ### Community 41 - "Aura"
 Cohesion: 0.14
@@ -358,60 +358,60 @@ Cohesion: 0.18
 Nodes (11): cloudinary, POST(), ACCEPTED_FILE_TYPES, ImageUploadProps, { endMock, uploadStreamMock }, upload(), UploadResult, validateFiles() (+3 more)
 
 ### Community 43 - "categories-filter.tsx"
-Cohesion: 0.29
-Nodes (6): CategoriesFilter(), CategoriesFilterProps, CategoryFilterItem, CategoriesFilterSkeleton(), CategoryButton(), CategoryButtonProps
+Cohesion: 0.42
+Nodes (4): CategoriesFilter(), CategoriesFilterProps, CategoryFilterItem, CategoriesFilterSkeleton()
 
-### Community 44 - "add-to-cart.tsx"
-Cohesion: 0.26
-Nodes (9): zustand, GuestCartStore, CartProduct, GuestCartItem, AppliedCoupon, AddToCart(), AddToCartProps, { addItem } (+1 more)
+### Community 44 - "dropdown.tsx"
+Cohesion: 0.40
+Nodes (4): Dropdown(), DropdownOption, DropdownProps, OPTIONS
 
-### Community 45 - "checkout.tsx"
-Cohesion: 0.11
-Nodes (29): metadata, CartItemData, Checkout(), CheckoutOrderSummary(), CheckoutOrderSummaryProps, item, { push }, item (+21 more)
+### Community 45 - "payment-components.test.tsx"
+Cohesion: 0.27
+Nodes (12): PaymentMethodSelector(), PaymentMethodSelectorProps, PaymentPreferenceSelector(), PaymentPreferenceSelectorProps, UsdPaymentOptions(), UsdPaymentOptionsProps, VesPaymentOptions(), VesPaymentOptionsProps (+4 more)
 
 ### Community 46 - "Estrategia SEO de Aura"
 Cohesion: 0.13
 Nodes (14): Arquitectura de datos, Configuración, Contenido comercial pendiente, Contenido renderizado en servidor, Datos estructurados, Estrategia SEO de Aura, Metadatos, Objetivo (+6 more)
 
-### Community 47 - "accords.ts"
-Cohesion: 0.14
-Nodes (17): deleteAccord(), getAccords(), createResource(), deleteResource(), requestResource(), updateResource(), deleteDecant(), useAccords() (+9 more)
+### Community 47 - "admin-perfume-form-modal.tsx"
+Cohesion: 0.16
+Nodes (15): createPerfume(), updatePerfume(), AdminFormSelect(), AdminFormSelectProps, options, AdminPerfumeFormModal(), FormErrors, AdminNoteStageSelect() (+7 more)
 
 ### Community 48 - "cart.tsx"
-Cohesion: 0.15
-Nodes (16): CartAuraPlusCard(), Cart(), CartCheckoutPanel(), CartCheckoutPanelProps, CartDrawer(), CartHeader(), CartItemSkeleton(), CartItemSkeletonProps (+8 more)
+Cohesion: 0.06
+Nodes (40): FREE_SHIPPING_THRESHOLD, PAGINATION_PAGE_SIZE, RELATIVE_DATE_THRESHOLD_DAYS, SHIPPING_FEE, SOCIAL_URLS, WHATSAPP_NUMBER, addCartItem(), getCart() (+32 more)
 
-### Community 49 - "database.ts"
-Cohesion: 0.27
-Nodes (10): @playwright/test, @prisma/adapter-pg, createTestPerfume(), disconnectDatabase(), findOrderByEmail(), findUserByEmail(), getCartItemCount(), getDatabase() (+2 more)
+### Community 49 - "notes/[id]/route.ts"
+Cohesion: 0.38
+Nodes (6): DELETE(), GET(), PUT(), RouteParams, getOne(), remove()
 
 ### Community 50 - "perfumes/page.tsx"
+Cohesion: 0.26
+Nodes (10): AdminOrdersPage(), AdminPage(), AdminPerfumesPage(), ADMIN_DESIGNER_OPTIONS_LIMIT, ADMIN_NOTE_OPTIONS_LIMIT, toAdminOrderRows(), toAdminPerfumeRows(), getAllOrders() (+2 more)
+
+### Community 51 - "seed.ts"
+Cohesion: 0.11
+Nodes (18): DECANT_CONFIGS, INITIAL_ACCORDS, INITIAL_BANNERS, INITIAL_COUPONS, INITIAL_DESIGNERS, INITIAL_PERFUME_STATS, INITIAL_PERFUMES, INITIAL_POSTS (+10 more)
+
+### Community 52 - "favorites/actions.ts"
 Cohesion: 0.33
-Nodes (7): AdminOrdersPage(), AdminPage(), AdminPerfumesPage(), toAdminOrderRows(), toAdminPerfumeRows(), getAllOrders(), getAdminList()
-
-### Community 51 - "format-price.ts"
-Cohesion: 0.24
-Nodes (7): DEFAULT_LOCALE, CreateCouponSchema, baseCoupon, getCouponValidationError(), FormatPriceOptions, formatUsd(), PriceValue
-
-### Community 52 - "favorites/route.ts"
-Cohesion: 0.46
-Nodes (7): authenticate(), DELETE(), GET(), POST(), create(), getUserFavorites(), remove()
+Nodes (9): authenticate(), DELETE(), GET(), POST(), POST(), create(), getByIds(), getUserFavorites() (+1 more)
 
 ### Community 53 - "scripts"
-Cohesion: 0.14
-Nodes (14): scripts, build, dev, lint, prisma:db:push, prisma:generate, prisma:migrate, prisma:migrate:deploy (+6 more)
+Cohesion: 0.13
+Nodes (15): scripts, build, dev, import:perfumes, lint, prisma:db:push, prisma:generate, prisma:migrate (+7 more)
 
-### Community 54 - "top-bar.tsx"
-Cohesion: 0.19
-Nodes (8): ShareStatus, { sharePage }, TopBar(), TopBarProps, BackButton(), { back }, sharePage(), SharePageResult
+### Community 54 - "admin.ts"
+Cohesion: 0.22
+Nodes (8): ADMIN_ALL_FILTER_VALUE, ADMIN_DASHBOARD_LOW_STOCK_LIMIT, ADMIN_DASHBOARD_RECENT_ORDERS_LIMIT, ADMIN_DASHBOARD_SALES_MONTHS, ADMIN_DEFAULT_PAGE_SIZE, ADMIN_LOW_STOCK_THRESHOLD, ADMIN_ORDER_STATUSES, ADMIN_PAGE_SIZE_OPTIONS
 
-### Community 55 - "review-form.tsx"
-Cohesion: 0.31
-Nodes (7): createReview(), updateReview(), ReviewForm(), ReviewFormProps, useCreateReview(), useUpdateReview(), ReviewWithUser
+### Community 55 - "rating-summary.tsx"
+Cohesion: 0.06
+Nodes (48): @tanstack/react-query, createReview(), deleteReview(), getReviews(), updateReview(), voteReview(), HelpfulButton(), HelpfulButtonProps (+40 more)
 
-### Community 56 - "admin.ts"
-Cohesion: 0.20
-Nodes (9): ADMIN_ALL_FILTER_VALUE, ADMIN_DASHBOARD_LOW_STOCK_LIMIT, ADMIN_DASHBOARD_RECENT_ORDERS_LIMIT, ADMIN_DASHBOARD_SALES_MONTHS, ADMIN_DEFAULT_PAGE_SIZE, ADMIN_DESIGNER_OPTIONS_LIMIT, ADMIN_NOTE_OPTIONS_LIMIT, ADMIN_ORDER_STATUSES (+1 more)
+### Community 56 - "auth-guard.tsx"
+Cohesion: 0.38
+Nodes (3): metadata, AuthGuard(), { authState, push }
 
 ### Community 57 - "Module Pattern (Vertical Slices)"
 Cohesion: 0.20
@@ -425,9 +425,9 @@ Nodes (10): Projection Vote Icon: Afable (Soft), Projection Vote Icon: Huge, Pro
 Cohesion: 0.31
 Nodes (9): Apple Touch Icon, PWA App Icon 192px, PWA App Icon 512px, Maskable PWA App Icon 512px, PWA App Branding, Promotional Banner 1, Promotional Banner 2, Promotional Banner (+1 more)
 
-### Community 60 - "ApiResult"
-Cohesion: 0.13
-Nodes (16): server-only, POST(), GET(), db, cartInclude, AddCartItemInput, AddCartItemSchema, getByIds() (+8 more)
+### Community 60 - "orders/actions.ts"
+Cohesion: 0.09
+Nodes (27): server-only, web-push, authenticate(), GET(), POST(), authenticate(), DELETE(), GET() (+19 more)
 
 ### Community 61 - "Decant Size Option"
 Cohesion: 0.33
@@ -437,17 +437,17 @@ Nodes (7): Decant Bottle 10ml, Decant Bottle 5ml, Decant Size Option, Empty Sear
 Cohesion: 0.29
 Nodes (7): Esclarea (Clary Sage) Olfactive Note Icon, Jasmine Olfactive Note Icon, Mandarina (Tangerine) Olfactive Note Icon, Moscada (Musk) Olfactive Note Icon, Olfactive Notes Vocabulary, Tabaco (Tobacco) Olfactive Note Icon, Vainilla (Vanilla) Olfactive Note Icon
 
-### Community 63 - "perfume-box.tsx"
-Cohesion: 0.32
-Nodes (7): PerfumeBadge(), PerfumeBadgeProps, PerfumeBox(), PerfumeBoxProps, PerfumeBoxSkeleton(), PerfumePrice(), PerfumePriceProps
+### Community 63 - "PerfumeCard"
+Cohesion: 0.16
+Nodes (15): ExplorerProps, HomeProps, NotePerfumesProps, BestSellers(), BestSellersProps, DesignerMarquee(), DesignerMarqueeProps, GenderCards() (+7 more)
 
 ### Community 64 - "perfume.tsx"
-Cohesion: 0.16
-Nodes (13): BOTTLE_ML, AboutPerfume(), AboutPerfumeProps, Experience(), PerfumeImage(), PerfumeImageProps, SizeOption(), SizeOptionProps (+5 more)
+Cohesion: 0.11
+Nodes (20): BOTTLE_ML, AboutPerfume(), AboutPerfumeProps, Experience(), PerfumeImage(), PerfumeImageProps, PerfumeProps, SizeOption() (+12 more)
 
-### Community 65 - "admin-perfume-form-modal.tsx"
-Cohesion: 0.14
-Nodes (16): AdminFormSelect(), AdminFormSelectProps, options, AdminPerfumeFormModalProps, FormErrors, AdminNoteStageSelect(), AdminNoteStageSelectProps, AdminPerfumeNotesField() (+8 more)
+### Community 65 - "constants/index.ts"
+Cohesion: 0.16
+Nodes (15): lucide-react, ADMIN_SUCCESS_MESSAGE_DURATION_MS, UploadedImage, columns, items, { refresh }, AdminResourceDeleteModal(), AdminResourceDeleteModalProps (+7 more)
 
 ### Community 66 - "Cart Module"
 Cohesion: 0.33
@@ -501,183 +501,163 @@ Nodes (4): Web Framework Concept, Next.js Logo, Deployment Platform Concept, Ver
 Cohesion: 1.00
 Nodes (3): Community Metrics Models, UserVote Model, Community Votes (UserVote)
 
-### Community 79 - "admin-resource-manager.tsx"
-Cohesion: 0.24
-Nodes (9): columns, items, { refresh }, AdminResourceDeleteModal(), AdminResourceDeleteModalProps, AdminResourceManager(), AdminResourceManagerProps, AdminRowActions() (+1 more)
+### Community 79 - "auth/components/index.ts"
+Cohesion: 0.20
+Nodes (7): initialize(), AdminGuard(), { authState, replace }, AuthInitializer(), GuestGuard(), { authState, push }, Login()
 
 ### Community 82 - "Night Mood Asset"
 Cohesion: 0.67
 Nodes (3): Night Mood Asset, Night Time-of-Day Concept, Sexy Mood Asset
 
-### Community 88 - "PerfumeCard"
-Cohesion: 0.15
-Nodes (16): HomePageData, HomeProps, BestSellers(), BestSellersProps, DesignerMarquee(), DesignerMarqueeProps, GenderCards(), GENDERS (+8 more)
+### Community 88 - "app/layout.tsx"
+Cohesion: 0.06
+Nodes (44): nextConfig, next, metadata, lato, metadata, RootLayout(), viewport, BlogPostPage() (+36 more)
 
 ### Community 90 - "run.ts"
 Cohesion: 0.29
 Nodes (9): @testcontainers/postgresql, E2E_PORT, SERVER_POLL_INTERVAL_MS, SERVER_START_TIMEOUT_MS, Environment, main(), runCommand(), stopServer() (+1 more)
 
-### Community 91 - "perfumes/actions.ts"
-Cohesion: 0.12
-Nodes (19): GET(), POST(), { authenticateAdminMock, createMock }, ExplorerPage(), PageProps, HomePage(), revalidate, getHomePageData() (+11 more)
+### Community 91 - "@prisma/client"
+Cohesion: 0.20
+Nodes (7): @prisma/client, getActiveBanners(), getTags(), getActiveVibes(), useBanners(), useTags(), useVibes()
 
-### Community 92 - "reviews/[id]/route.ts"
-Cohesion: 0.35
-Nodes (10): authenticate(), DELETE(), PUT(), RouteParams, create(), remove(), syncPerfumeRating(), syncReviewVoteCounts() (+2 more)
-
-### Community 93 - "api/perfumes.ts"
-Cohesion: 0.12
-Nodes (18): getAuthHeaders(), createPerfume(), deletePerfume(), getPerfumes(), GetPerfumesParams, updatePerfume(), UploadedImage, uploadImage() (+10 more)
-
-### Community 95 - "app/layout.tsx"
-Cohesion: 0.06
-Nodes (41): nextConfig, next, metadata, lato, metadata, RootLayout(), viewport, BlogPostPage() (+33 more)
-
-### Community 96 - "use-posts.ts"
-Cohesion: 0.39
-Nodes (6): getPostBySlug(), getPosts(), GetPostsParams, PostsPageResult, usePost(), usePosts()
-
-### Community 97 - "auth-cookie.ts"
-Cohesion: 0.50
-Nodes (4): POST(), AUTH_SESSION_COOKIE, AUTH_SESSION_MAX_AGE, clearAuthSessionCookie()
-
-### Community 98 - "useAuth"
-Cohesion: 0.16
-Nodes (14): authHeaders(), subscribePush(), unsubscribePush(), AdminGuard(), { authState, replace }, AuthState, useAuth, NotificationManager() (+6 more)
-
-### Community 99 - "admin-designer-form-modal.tsx"
-Cohesion: 0.19
-Nodes (12): createDesigner(), deleteDesigner(), updateDesigner(), AdminDesignerFormModal(), columns, CreateDesignerInput, CreateDesignerSchema, CreateDesignerSchemaBase (+4 more)
-
-### Community 100 - "shared/components/index.ts"
-Cohesion: 0.18
-Nodes (20): createAccord(), updateAccord(), createCoupon(), updateCoupon(), createDecant(), updateDecant(), AdminAccordFormModal(), success (+12 more)
-
-### Community 101 - "perfumes/[id]/vote/route.ts"
-Cohesion: 0.48
-Nodes (6): authenticate(), GET(), POST(), VALID_CATEGORIES, getUserVotes(), vote()
-
-### Community 102 - "reviews/route.ts"
-Cohesion: 0.48
-Nodes (6): authenticate(), GET(), POST(), SORT_VALUES, getByPerfume(), getUserReview()
-
-### Community 103 - "vitest"
-Cohesion: 0.09
-Nodes (19): @testing-library/react, @testing-library/user-event, vitest, { deletePerfumeMock }, perfume, orders, { pathname, push }, submenu (+11 more)
-
-### Community 104 - "useFavorites"
+### Community 92 - "constants/perfumes.ts"
 Cohesion: 0.40
-Nodes (6): addFavorite(), getFavorites(), removeFavorite(), Explorer(), ExplorerProps, useFavorites()
+Nodes (4): NOTE_STAGE_LABELS, PERFUME_IMPORT_TRANSACTION_TIMEOUT_MS, PERFUME_TYPE_LABELS, SIMILAR_ACCORDS_LIMIT
 
-### Community 105 - "authenticateAdmin"
-Cohesion: 0.14
-Nodes (24): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), DELETE(), GET() (+16 more)
-
-### Community 106 - "config.ts"
-Cohesion: 0.29
-Nodes (6): FREE_SHIPPING_THRESHOLD, PAGINATION_PAGE_SIZE, RELATIVE_DATE_THRESHOLD_DAYS, SHIPPING_FEE, SOCIAL_URLS, WHATSAPP_NUMBER
-
-### Community 107 - "admin-note-form-modal.tsx"
-Cohesion: 0.23
-Nodes (11): createNote(), deleteNote(), updateNote(), AdminNoteFormModal(), columns, AdminNoteRow, CreateNoteInput, CreateNoteSchema (+3 more)
-
-### Community 108 - "notifications/actions.ts"
-Cohesion: 0.15
-Nodes (16): web-push, authenticate(), POST(), authenticate(), DELETE(), configureWebPush(), ensureConfigured(), PushSubscriptionDto (+8 more)
-
-### Community 109 - "admin/layout.tsx"
-Cohesion: 0.47
-Nodes (4): AdminLayout(), metadata, { state, verifyTokenMock, getAdminByIdMock, redirectMock }, getAdminById()
-
-### Community 110 - "admin-coupons-manager.tsx"
-Cohesion: 0.21
-Nodes (10): deleteCoupon(), AdminCouponsManager(), columns, { refreshMock, createCouponMock, updateCouponMock, deleteCouponMock }, DiscountCodeForm(), DiscountCodeFormProps, { validateCouponCodeMock }, useCartStore (+2 more)
-
-### Community 111 - "admin-navbar-components.test.tsx"
-Cohesion: 0.29
-Nodes (8): AdminSidebarToggle(), AdminSidebarToggleProps, AdminUserInfo(), AdminUserInfoProps, AdminNavbar(), admin, AdminState, useAdminStore
-
-### Community 112 - "banners/actions.ts"
-Cohesion: 0.16
-Nodes (17): GET(), DELETE(), GET(), PUT(), RouteParams, GET(), POST(), create() (+9 more)
-
-### Community 113 - "table-pagination.tsx"
-Cohesion: 0.24
-Nodes (5): TablePagination(), TablePaginationProps, PROPS, TableSummary(), TableSummaryProps
-
-### Community 114 - "@tanstack/react-query"
-Cohesion: 0.47
-Nodes (3): @tanstack/react-query, QueryProvider(), QueryProviderProps
-
-### Community 115 - "calculateCouponDiscount"
-Cohesion: 0.60
-Nodes (3): calculateCouponDiscount(), roundCurrency(), toAppliedCoupon()
-
-### Community 116 - "admin/components/index.ts"
-Cohesion: 0.14
-Nodes (15): AdminAccordsPage(), AdminDesignersPage(), getAdminList(), AdminAccordsManager(), columns, decant, perfume, {
-  refreshMock,
-  createDesignerMock,
-  updateDesignerMock,
-  deleteDesignerMock,
-  createAccordMock,
-  updateAccordMock,
-  deleteAccordMock,
-  createNoteMock,
-  updateNoteMock,
-  deleteNoteMock,
-  createDecantMock,
-  updateDecantMock,
-  deleteDecantMock,
-} (+7 more)
-
-### Community 117 - "notes/actions.ts"
-Cohesion: 0.18
-Nodes (14): AdminNotesPage(), DELETE(), GET(), PUT(), RouteParams, generateMetadata(), getNote, NotePerfumesPage() (+6 more)
-
-### Community 118 - "breadcrumbs.tsx"
-Cohesion: 0.50
-Nodes (3): BreadcrumbItem, Breadcrumbs(), BreadcrumbsProps
-
-### Community 119 - "rating-summary.tsx"
-Cohesion: 0.19
-Nodes (12): getReviews(), RatingSummary(), RatingSummaryProps, response, { remove, vote, create, update }, ReviewList(), ReviewSortMenu(), ReviewSortMenuProps (+4 more)
-
-### Community 121 - "cart-item.tsx"
-Cohesion: 0.21
-Nodes (8): CartItem(), CartItemProps, item, QuantityStepper(), QuantityStepperProps, CartData, SizeBadge(), SizeBadgeProps
-
-### Community 123 - "orders/actions.ts"
-Cohesion: 0.15
-Nodes (16): authenticate(), GET(), POST(), CouponCodeSchema, createOrder(), CURRENCY_MAP, DELIVERY_METHOD_MAP, getOrders() (+8 more)
-
-### Community 124 - "constants/index.ts"
-Cohesion: 0.14
-Nodes (9): API_ROUTES, getActiveBanners(), getTags(), getActiveVibes(), AdminBrand(), AdminBrandProps, useBanners(), useTags() (+1 more)
-
-### Community 127 - "admin-perfume-form-modal.test.tsx"
+### Community 93 - "admin-perfume-form-modal.test.tsx"
 Cohesion: 0.40
 Nodes (4): { createPerfumeMock, updatePerfumeMock }, designers, notes, perfume
 
+### Community 95 - "admin-perfumes-table.test.tsx"
+Cohesion: 0.40
+Nodes (3): { deletePerfumesMock, refreshMock }, designers, perfume
+
+### Community 96 - "admin-perfumes-table.tsx"
+Cohesion: 0.15
+Nodes (17): API_ROUTES, deletePerfume(), deletePerfumes(), getPerfumes(), GetPerfumesParams, AdminDeletePerfumeModal(), AdminDeletePerfumeModalProps, AdminPerfumesTable() (+9 more)
+
+### Community 97 - "feelings/actions.ts"
+Cohesion: 0.19
+Nodes (15): DELETE(), GET(), PUT(), RouteParams, GET(), POST(), create(), getAll() (+7 more)
+
+### Community 98 - "AdminPerfumeDesignerOption"
+Cohesion: 0.67
+Nodes (3): AdminPerfumeFormModalProps, AdminPerfumesTableProps, AdminPerfumeDesignerOption
+
+### Community 100 - "empty-state.tsx"
+Cohesion: 0.29
+Nodes (4): CollapsibleSection(), CollapsibleSectionProps, EmptyState(), EmptyStateProps
+
+### Community 101 - "notes/actions.ts"
+Cohesion: 0.29
+Nodes (10): DELETE(), GET(), POST(), create(), getAll(), removeMany(), {
+  createMock,
+  findUniqueMock,
+  isPrismaErrorMock,
+  revalidatePathMock,
+  updateMock,
+}, update() (+2 more)
+
+### Community 103 - "ROUTES"
+Cohesion: 0.15
+Nodes (16): ROUTES, completeGoogleLogin(), login(), loginWithGoogle(), register(), syncGuestCartToServer(), LoginContent(), Register() (+8 more)
+
+### Community 104 - "useFavorites"
+Cohesion: 0.15
+Nodes (12): PageProps, metadata, addFavorite(), getFavorites(), removeFavorite(), Explorer(), { push, toggleLike }, FavoriteButton() (+4 more)
+
+### Community 106 - "admin-navbar-components.test.tsx"
+Cohesion: 0.29
+Nodes (8): AdminSidebarToggle(), AdminSidebarToggleProps, AdminUserInfo(), AdminUserInfoProps, AdminNavbar(), admin, AdminState, useAdminStore
+
+### Community 107 - "isPrismaError"
+Cohesion: 0.16
+Nodes (23): authenticate(), DELETE(), PUT(), RouteParams, authenticate(), GET(), POST(), SORT_VALUES (+15 more)
+
+### Community 108 - "admin-order-status-summary.tsx"
+Cohesion: 0.47
+Nodes (5): AdminOrderStatusSummary(), AdminOrderStatusSummaryProps, STATUS_STYLES, AdminOrderStatusSummary, orderStatusLabel()
+
+### Community 109 - "database.ts"
+Cohesion: 0.27
+Nodes (10): @playwright/test, @prisma/adapter-pg, createTestPerfume(), disconnectDatabase(), findOrderByEmail(), findUserByEmail(), getCartItemCount(), getDatabase() (+2 more)
+
+### Community 111 - "perfumes/types.ts"
+Cohesion: 0.21
+Nodes (9): NotePerfumes(), assignment, note, Notes(), NotesProps, STAGE_TITLE, PerfumeNoteWithNote, PerfumeWithAccords (+1 more)
+
+### Community 114 - "find-your-vibe.test.tsx"
+Cohesion: 0.36
+Nodes (6): FindYourVibe(), FindYourVibeProps, FindYourVibeItem(), FindYourVibeItemProps, FindYourVibeSkeleton(), vibe
+
+### Community 116 - "admin-note-form-modal.tsx"
+Cohesion: 0.15
+Nodes (20): deleteAccords(), getAuthHeaders(), createResource(), deleteResource(), deleteResources(), requestDelete(), requestResource(), fetchMock (+12 more)
+
+### Community 118 - "react"
+Cohesion: 0.08
+Nodes (19): react, CartAuraPlusCard(), CartCheckoutPanel(), CartCheckoutPanelProps, SliderHomeSlideProps, OrderSummary(), OrderSummaryProps, Button (+11 more)
+
+### Community 119 - "use-posts.ts"
+Cohesion: 0.39
+Nodes (6): getPostBySlug(), getPosts(), GetPostsParams, PostsPageResult, usePost(), usePosts()
+
+### Community 120 - "admin-orders-table.tsx"
+Cohesion: 0.14
+Nodes (12): @tanstack/react-table, AdminOrdersTable(), columns, features, getCellPadding(), getHeaderPadding(), helper, TablePagination() (+4 more)
+
+### Community 121 - "perfumes/actions.ts"
+Cohesion: 0.09
+Nodes (31): DELETE(), GET(), PUT(), RouteParams, DELETE(), GET(), POST(), { authenticateAdminMock, createMock, removeManyMock } (+23 more)
+
+### Community 124 - "cart-item.tsx"
+Cohesion: 0.31
+Nodes (7): CartItem(), CartItemProps, item, QuantityStepper(), QuantityStepperProps, CartData, CartItemData
+
+### Community 125 - "vitest"
+Cohesion: 0.09
+Nodes (18): @testing-library/react, @testing-library/user-event, vitest, { deletePerfumeMock }, perfume, orders, { pathname, push }, submenu (+10 more)
+
+### Community 129 - "auth/actions.ts"
+Cohesion: 0.11
+Nodes (23): AdminLayout(), metadata, { state, verifyTokenMock, getAdminByIdMock, redirectMock }, GET(), GET(), POST(), { loginMock }, POST() (+15 more)
+
+### Community 130 - "orders.tsx"
+Cohesion: 0.08
+Nodes (29): metadata, getOrders(), OrderCard(), OrderCardProps, OrderCardSkeleton(), OrderCardSkeletonProps, OrderItem, OrderItemCard() (+21 more)
+
+### Community 133 - "perfume-box.tsx"
+Cohesion: 0.26
+Nodes (8): NewPerfumes(), NewPerfumesProps, PerfumeBadge(), PerfumeBadgeProps, PerfumeBox(), PerfumeBoxSkeleton(), PerfumePrice(), PerfumePriceProps
+
+### Community 135 - "shared/utils/index.ts"
+Cohesion: 0.20
+Nodes (8): CreateDesignerInput, CreateDesignerSchema, CreateDesignerSchemaBase, UpdateDesignerInput, UpdateDesignerPayload, UpdateDesignerSchema, GENDER_LABELS, createSlug()
+
+### Community 142 - "notes/schema.ts"
+Cohesion: 0.33
+Nodes (5): CreateNoteInput, CreateNoteSchema, UpdateNoteInput, UpdateNotePayload, UpdateNoteSchema
+
 ## Knowledge Gaps
-- **523 isolated node(s):** `$schema`, `plugin`, `eslintConfig`, `nextConfig`, `name` (+518 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 582 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **536 isolated node(s):** `$schema`, `plugin`, `eslintConfig`, `nextConfig`, `name` (+531 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 594 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `formatDate`, `like-button.tsx`, `cn`, `experience.tsx`, `review-card.tsx`, `payment-components.test.tsx`, `bottom-nav.tsx`, `lucide-react`, `cart-button.tsx`, `package.json`, `admin-perfumes-table.tsx`, `orders.tsx`, `home.tsx`, `collapsible-section.tsx`, `blog/actions.ts`, `similar-accords.tsx`, `admin/types.ts`, `blog/[slug]/opengraph-image.tsx`, `note-perfumes.tsx`, `api/auth.ts`, `admin-orders-table.tsx`, `image-upload.tsx`, `categories-filter.tsx`, `add-to-cart.tsx`, `checkout.tsx`, `cart.tsx`, `top-bar.tsx`, `review-form.tsx`, `perfume-box.tsx`, `perfume.tsx`, `admin-perfume-form-modal.tsx`, `admin-resource-manager.tsx`, `PerfumeCard`, `perfumes/actions.ts`, `app/layout.tsx`, `useAuth`, `admin-designer-form-modal.tsx`, `shared/components/index.ts`, `vitest`, `useFavorites`, `admin-note-form-modal.tsx`, `admin/layout.tsx`, `admin-coupons-manager.tsx`, `admin-navbar-components.test.tsx`, `table-pagination.tsx`, `@tanstack/react-query`, `admin/components/index.ts`, `notes/actions.ts`, `breadcrumbs.tsx`, `rating-summary.tsx`, `rating.tsx`, `cart-item.tsx`, `constants/index.ts`?**
-  _High betweenness centrality (0.208) - this node is a cross-community bridge._
-- **Why does `@prisma/client` connect `@prisma/client` to `formatDate`, `auth/actions.ts`, `experience.tsx`, `reviews/types.ts`, `seed.ts`, `package.json`, `admin-perfumes-table.tsx`, `orders.tsx`, `home.tsx`, `seasons/actions.ts`, `tags/actions.ts`, `designers/actions.ts`, `isPrismaError`, `longevities/actions.ts`, `sillages/actions.ts`, `similar-accords.tsx`, `admin/types.ts`, `note-perfumes.tsx`, `admin-orders-table.tsx`, `categories-filter.tsx`, `accords.ts`, `database.ts`, `admin.ts`, `ApiResult`, `admin-perfume-form-modal.tsx`, `PerfumeCard`, `perfumes/actions.ts`, `api/perfumes.ts`, `app/layout.tsx`, `use-posts.ts`, `admin-designer-form-modal.tsx`, `shared/components/index.ts`, `authenticateAdmin`, `admin-note-form-modal.tsx`, `notifications/actions.ts`, `admin-coupons-manager.tsx`, `banners/actions.ts`, `calculateCouponDiscount`, `admin/components/index.ts`, `notes/actions.ts`, `orders/actions.ts`, `constants/index.ts`?**
-  _High betweenness centrality (0.173) - this node is a cross-community bridge._
-- **Why does `vitest` connect `vitest` to `formatDate`, `auth/actions.ts`, `cn`, `experience.tsx`, `like-button.tsx`, `react`, `review-card.tsx`, `payment-components.test.tsx`, `bottom-nav.tsx`, `lucide-react`, `package.json`, `admin-perfumes-table.tsx`, `orders.tsx`, `home.tsx`, `use-create-order.ts`, `parsePaginationParams`, `collapsible-section.tsx`, `similar-accords.tsx`, `admin/types.ts`, `blog/[slug]/opengraph-image.tsx`, `note-perfumes.tsx`, `api/auth.ts`, `image-upload.tsx`, `categories-filter.tsx`, `add-to-cart.tsx`, `checkout.tsx`, `cart.tsx`, `format-price.ts`, `top-bar.tsx`, `perfume-box.tsx`, `perfume.tsx`, `admin-perfume-form-modal.tsx`, `admin-resource-manager.tsx`, `PerfumeCard`, `perfumes/actions.ts`, `api/perfumes.ts`, `app/layout.tsx`, `auth-cookie.ts`, `useAuth`, `shared/components/index.ts`, `admin/layout.tsx`, `admin-coupons-manager.tsx`, `admin-navbar-components.test.tsx`, `table-pagination.tsx`, `@tanstack/react-query`, `admin/components/index.ts`, `breadcrumbs.tsx`, `rating-summary.tsx`, `rating.tsx`, `cart-item.tsx`, `admin-perfume-form-modal.test.tsx`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+- **Why does `react` connect `react` to `useAuth`, `auth/actions.ts`, `cn`, `discount-code-form.tsx`, `framer-motion`, `perfume-box.tsx`, `orders.tsx`, `filter-sheet.tsx`, `checkout.tsx`, `bottom-nav.tsx`, `admin/components/index.ts`, `admin-decant-form-modal.tsx`, `package.json`, `admin-coupon-form-modal.tsx`, `home.tsx`, `experience.tsx`, `account-components.test.tsx`, `admin/types.ts`, `shared/components/index.ts`, `add-to-cart.tsx`, `similar-accords.tsx`, `admin-dashboard.tsx`, `blog/actions.ts`, `formatDate`, `image-upload.tsx`, `categories-filter.tsx`, `dropdown.tsx`, `payment-components.test.tsx`, `admin-perfume-form-modal.tsx`, `cart.tsx`, `rating-summary.tsx`, `auth-guard.tsx`, `PerfumeCard`, `perfume.tsx`, `constants/index.ts`, `auth/components/index.ts`, `app/layout.tsx`, `admin-perfumes-table.tsx`, `empty-state.tsx`, `ROUTES`, `useFavorites`, `admin-navbar-components.test.tsx`, `admin-order-status-summary.tsx`, `perfumes/types.ts`, `find-your-vibe.test.tsx`, `admin-note-form-modal.tsx`, `admin-orders-table.tsx`, `perfumes/actions.ts`, `cart-item.tsx`, `vitest`?**
+  _High betweenness centrality (0.247) - this node is a cross-community bridge._
+- **Why does `@prisma/client` connect `@prisma/client` to `auth/actions.ts`, `discount-code-form.tsx`, `framer-motion`, `orders.tsx`, `accords/actions.ts`, `verifyToken`, `banners/actions.ts`, `admin/components/index.ts`, `admin-decant-form-modal.tsx`, `import-perfumes.ts`, `package.json`, `authenticateAdmin`, `home.tsx`, `experience.tsx`, `seasons/actions.ts`, `tags/actions.ts`, `admin/types.ts`, `decants/actions.ts`, `longevities/actions.ts`, `shared/components/index.ts`, `sillages/actions.ts`, `similar-accords.tsx`, `blog/actions.ts`, `formatDate`, `perfumes/schema.ts`, `categories-filter.tsx`, `admin-perfume-form-modal.tsx`, `seed.ts`, `admin.ts`, `rating-summary.tsx`, `orders/actions.ts`, `PerfumeCard`, `app/layout.tsx`, `constants/perfumes.ts`, `admin-perfumes-table.tsx`, `feelings/actions.ts`, `notes/actions.ts`, `isPrismaError`, `admin-order-status-summary.tsx`, `database.ts`, `perfumes/types.ts`, `find-your-vibe.test.tsx`, `admin-note-form-modal.tsx`, `react`, `use-posts.ts`, `admin-orders-table.tsx`, `perfumes/actions.ts`, `vitest`?**
+  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+- **Why does `vitest` connect `vitest` to `useAuth`, `auth/actions.ts`, `discount-code-form.tsx`, `framer-motion`, `parsePaginationParams`, `filter-sheet.tsx`, `perfume-box.tsx`, `cn`, `checkout.tsx`, `bottom-nav.tsx`, `admin/components/index.ts`, `import-perfumes.ts`, `package.json`, `home.tsx`, `experience.tsx`, `account-components.test.tsx`, `admin/types.ts`, `shared/components/index.ts`, `add-to-cart.tsx`, `similar-accords.tsx`, `admin-dashboard.tsx`, `blog/actions.ts`, `formatDate`, `perfumes/schema.ts`, `image-upload.tsx`, `categories-filter.tsx`, `dropdown.tsx`, `payment-components.test.tsx`, `admin-perfume-form-modal.tsx`, `cart.tsx`, `rating-summary.tsx`, `auth-guard.tsx`, `PerfumeCard`, `perfume.tsx`, `constants/index.ts`, `auth/components/index.ts`, `app/layout.tsx`, `admin-perfume-form-modal.test.tsx`, `admin-perfumes-table.test.tsx`, `notes/actions.ts`, `ROUTES`, `useFavorites`, `admin-navbar-components.test.tsx`, `perfumes/types.ts`, `find-your-vibe.test.tsx`, `admin-note-form-modal.tsx`, `react`, `admin-orders-table.tsx`, `perfumes/actions.ts`, `cart-item.tsx`?**
+  _High betweenness centrality (0.070) - this node is a cross-community bridge._
 - **What connects `$schema`, `plugin`, `eslintConfig` to the rest of the system?**
-  _523 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `auth/actions.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.13227513227513227 - nodes in this community are weakly interconnected._
+  _536 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `useAuth` be split into smaller, more focused modules?**
+  _Cohesion score 0.12643678160919541 - nodes in this community are weakly interconnected._
 - **Should `cn` be split into smaller, more focused modules?**
-  _Cohesion score 0.07372549019607844 - nodes in this community are weakly interconnected._
-- **Should `experience.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05555555555555555 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0753045404208195 - nodes in this community are weakly interconnected._
+- **Should `filter-sheet.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.1425287356321839 - nodes in this community are weakly interconnected._

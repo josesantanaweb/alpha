@@ -3,12 +3,14 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { Prisma, PrismaClient } from "@prisma/client";
+import { PERFUME_IMPORT_TRANSACTION_TIMEOUT_MS } from "../src/constants/perfumes";
 import { getNoteImagePath } from "../src/modules/notes/utils/get-note-image-path";
 import { normalizeNoteName } from "../src/modules/notes/utils/normalize-note-name";
 import {
   ImportPerfumesSchema,
   type ImportPerfumeInput,
 } from "../src/modules/perfumes/schema";
+import { getPerfumeImagePath } from "../src/modules/perfumes/utils/get-perfume-image-path";
 import { createPerfumeSlug } from "../src/modules/perfumes/utils/slug";
 
 const USAGE = `Uso:
@@ -65,7 +67,11 @@ async function importPerfume(
   const perfume = await tx.perfume.upsert({
     where: { slug: item.slug },
     update: { ...perfumeData, designerId: designer.id },
-    create: { ...perfumeData, designerId: designer.id },
+    create: {
+      ...perfumeData,
+      image: perfumeData.image || getPerfumeImagePath(perfumeData.name),
+      designerId: designer.id,
+    },
   });
 
   if (notes) {
@@ -189,27 +195,32 @@ async function main() {
   });
 
   try {
-    const summary = await prisma.$transaction(async (tx) => {
-      const summary = { created: 0, updated: 0 };
+    const summary = await prisma.$transaction(
+      async (tx) => {
+        const summary = { created: 0, updated: 0 };
 
-      for (const perfume of perfumes) {
-        try {
-          const action = await importPerfume(tx, perfume);
-          summary[action] += 1;
-          console.log(
-            `${action === "created" ? "Creado" : "Actualizado"}: ${perfume.name}`
-          );
-        } catch (error) {
-          throw new Error(
-            `Error al importar ${perfume.name}: ${
-              error instanceof Error ? error.message : "error desconocido"
-            }`
-          );
+        for (const perfume of perfumes) {
+          try {
+            const action = await importPerfume(tx, perfume);
+            summary[action] += 1;
+            console.log(
+              `${action === "created" ? "Creado" : "Actualizado"}: ${perfume.name}`
+            );
+          } catch (error) {
+            throw new Error(
+              `Error al importar ${perfume.name}: ${
+                error instanceof Error ? error.message : "error desconocido"
+              }`
+            );
+          }
         }
-      }
 
-      return summary;
-    });
+        return summary;
+      },
+      {
+        timeout: PERFUME_IMPORT_TRANSACTION_TIMEOUT_MS,
+      }
+    );
 
     console.log(
       `Importación completada: ${summary.created} creado(s), ${summary.updated} actualizado(s).`

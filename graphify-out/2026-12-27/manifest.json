@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "src/app/api/auth/google/callback/route.ts": {
-    "mtime": 1798418641.693152,
-    "seen": 1798418666.147157,
-    "ast_hash": "e857ef9ee53ce92fc28d70978287ff70",
+    "mtime": 1798418827.2504427,
+    "seen": 1798418943.4864671,
+    "ast_hash": "941c670cbc167bf09e8ef0de2463fcfe",
     "semantic_hash": ""
   },
   "src/app/api/auth/google/route.ts": {
@@ -702,9 +702,9 @@
     "semantic_hash": ""
   },
   "src/modules/auth/actions.ts": {
-    "mtime": 1798346512.4704585,
-    "seen": 1798346671.871201,
-    "ast_hash": "eba81ced44ec7187934a3eb91ad07ee2",
+    "mtime": 1798418793.0653703,
+    "seen": 1798418943.492374,
+    "ast_hash": "ed19e1e20e5fb5ccee1ef7ea153a2b88",
     "semantic_hash": ""
   },
   "src/modules/auth/components/auth-initializer.tsx": {
@@ -4029,6 +4029,12 @@
     "mtime": 1798415700.8150353,
     "seen": 1798415793.8116128,
     "ast_hash": "419417d1b942e67218c8bf823b69ec28",
+    "semantic_hash": ""
+  },
+  "src/modules/auth/actions.test.ts": {
+    "mtime": 1798418827.2443,
+    "seen": 1798418943.492372,
+    "ast_hash": "7ea736326522e7f3eb1bda2c17974c54",
     "semantic_hash": ""
   }
 }

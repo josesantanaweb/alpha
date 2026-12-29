@@ -7,7 +7,7 @@ const perfume = {
   type: "ARABIC",
   gender: "UNISEX",
   releaseYear: 2022,
-  image: "/images/perfumes/khamrah.jpg",
+  image: "/images/perfumes/khamrah.webp",
   price: 109,
   stock: 10,
   notes: {
@@ -29,7 +29,7 @@ describe("ImportPerfumesSchema", () => {
       name: "Khamrah",
       slug: "khamrah",
       releaseYear: 2022,
-      image: "/images/perfumes/khamrah.jpg",
+      image: "/images/perfumes/khamrah.webp",
       discount: 0,
       stock: 10,
       remainingMl: 100,

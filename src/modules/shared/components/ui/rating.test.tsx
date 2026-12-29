@@ -9,9 +9,15 @@ describe("Rating", () => {
     expect(screen.getByText("4.3")).toBeInTheDocument();
   });
 
-  it("normalizes non-finite values", () => {
-    render(<Rating rating={Number.NaN} />);
+  it("hides zero ratings", () => {
+    const { container } = render(<Rating rating={0} />);
 
-    expect(screen.getByText("0.0")).toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it("hides non-finite values", () => {
+    const { container } = render(<Rating rating={Number.NaN} />);
+
+    expect(container).toBeEmptyDOMElement();
   });
 });

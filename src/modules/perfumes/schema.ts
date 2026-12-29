@@ -15,7 +15,14 @@ export const CreatePerfumeSchemaBase = z.object({
   gender: z.nativeEnum(Gender),
   releaseYear: z.number().int().min(1000).max(9999).optional().nullable(),
   description: z.string().optional().nullable(),
-  image: z.string().url("URL inválida").optional().nullable(),
+  image: z
+    .string()
+    .refine(
+      (value) => value.startsWith("/") || URL.canParse(value),
+      "URL o ruta local inválida"
+    )
+    .optional()
+    .nullable(),
   price: z.number().min(0, "El precio debe ser mayor o igual a 0"),
   discount: z
     .number()
