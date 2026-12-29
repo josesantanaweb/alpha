@@ -57,7 +57,7 @@ export const Perfume = ({
           { label: perfume.name },
         ]}
       />
-      <div className="relative mb-6 flex w-full items-center justify-center overflow-hidden rounded-2xl">
+      <div className="relative flex w-full h-50 items-center justify-center overflow-hidden rounded-2xl">
         <div
           aria-hidden="true"
           className="perfume-card-texture pointer-events-none absolute inset-0 opacity-40"
@@ -66,7 +66,7 @@ export const Perfume = ({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
         >
-          <div className="perfume-card-glow absolute top-1/2 left-1/2 h-45 w-45 rounded-full bg-[#D9D9D9]/40 blur-[30px]" />
+          <div className="perfume-card-glow absolute top-1/2 left-1/2 h-36 w-36 rounded-full bg-[#D9D9D9]/30 blur-[24px]" />
         </div>
         <PerfumeImage src={perfume.image} alt={perfume.name} />
       </div>
