@@ -93,7 +93,7 @@ describe("Perfume", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "Sin stock en esta presentación"
     );
-    expect(screen.getByRole("img", { name: "Sauvage" })).toHaveClass(
+    expect(screen.getByRole("img", { name: "Sauvage" })).not.toHaveClass(
       "grayscale"
     );
 

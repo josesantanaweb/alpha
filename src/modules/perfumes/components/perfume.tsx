@@ -75,11 +75,7 @@ export const Perfume = ({
           <div className="perfume-card-glow absolute top-1/2 left-1/2 h-36 w-36 rounded-full bg-[#D9D9D9]/30 blur-[30px]" />
         </div>
         <div aria-hidden="true" className="perfume-detail-led" />
-        <PerfumeImage
-          src={displayImage}
-          alt={perfume.name}
-          outOfStock={isOutOfStock}
-        />
+        <PerfumeImage src={displayImage} alt={perfume.name} />
       </div>
       <div className="flex flex-col gap-1">
         <h1 className="text-xl font-bold text-white">{perfume.name}</h1>

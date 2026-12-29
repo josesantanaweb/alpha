@@ -1476,15 +1476,15 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-image.tsx": {
-    "mtime": 1798513947.4236467,
-    "seen": 1798514009.8107572,
-    "ast_hash": "a0b2fc181746617d0e8ddefbbacc246a",
+    "mtime": 1798516651.9780993,
+    "seen": 1798516797.3023071,
+    "ast_hash": "86cc7b3fc1af6a213249bbbc8da72d81",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume.tsx": {
-    "mtime": 1798515414.9026086,
-    "seen": 1798515540.1616058,
-    "ast_hash": "9b1534730989b23b76e0e75fbd73e022",
+    "mtime": 1798516663.1525831,
+    "seen": 1798516797.302309,
+    "ast_hash": "da5a08023d9cb3ad75baf76805b82b87",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/similar.tsx": {
@@ -3960,15 +3960,15 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-detail-sections.test.tsx": {
-    "mtime": 1798513940.9625947,
-    "seen": 1798514009.810721,
-    "ast_hash": "3bac826222f603b427baa757ba71c4bf",
+    "mtime": 1798516687.3096807,
+    "seen": 1798516797.30227,
+    "ast_hash": "a66da604dfbd9937fd3816b867a435f8",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume.test.tsx": {
-    "mtime": 1798515427.3602831,
-    "seen": 1798515540.1616042,
-    "ast_hash": "af412002e5c3dade6da65d54c7131b2a",
+    "mtime": 1798516700.9253914,
+    "seen": 1798516797.302308,
+    "ast_hash": "6696e7f0f103b6235a22d7f58292303b",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/size-selector.test.tsx": {
