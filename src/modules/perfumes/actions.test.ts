@@ -1,13 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { create, update } from "./actions";
 
-const { createMock, isPrismaErrorMock, revalidatePathMock, updateMock } =
-  vi.hoisted(() => ({
-    createMock: vi.fn(),
-    isPrismaErrorMock: vi.fn(),
-    revalidatePathMock: vi.fn(),
-    updateMock: vi.fn(),
-  }));
+const {
+  createMock,
+  findUniqueMock,
+  isPrismaErrorMock,
+  revalidatePathMock,
+  updateMock,
+} = vi.hoisted(() => ({
+  createMock: vi.fn(),
+  findUniqueMock: vi.fn(),
+  isPrismaErrorMock: vi.fn(),
+  revalidatePathMock: vi.fn(),
+  updateMock: vi.fn(),
+}));
 
 vi.mock("server-only", () => ({}));
 vi.mock("next/cache", () => ({ revalidatePath: revalidatePathMock }));
@@ -15,6 +21,7 @@ vi.mock("@/lib/db", () => ({
   db: {
     perfume: {
       create: createMock,
+      findUnique: findUniqueMock,
       update: updateMock,
     },
   },
@@ -36,12 +43,17 @@ describe("Perfume image actions", () => {
   beforeEach(() => {
     for (const mock of [
       createMock,
+      findUniqueMock,
       isPrismaErrorMock,
       revalidatePathMock,
       updateMock,
     ]) {
       mock.mockReset();
     }
+    findUniqueMock.mockResolvedValue({
+      name: "Hawas",
+      image: "/images/perfumes/hawas.webp",
+    });
   });
 
   it("assigns the local WebP path when no image is provided", async () => {
@@ -88,5 +100,43 @@ describe("Perfume image actions", () => {
       },
     });
     expect(result).toMatchObject({ success: true, status: 200 });
+  });
+
+  it("keeps the current local image when only the stock changes", async () => {
+    const image = "/images/perfumes/waha.webp";
+    findUniqueMock.mockResolvedValue({ name: "Khamrah Waha", image });
+    updateMock.mockImplementation(({ data }) => ({
+      id: "123e4567-e89b-42d3-a456-426614174001",
+      ...data,
+    }));
+
+    await update("123e4567-e89b-42d3-a456-426614174001", {
+      name: "Khamrah Waha",
+      image,
+      stock: 12,
+    });
+
+    expect(updateMock).toHaveBeenCalledWith({
+      where: { id: "123e4567-e89b-42d3-a456-426614174001" },
+      data: { name: "Khamrah Waha", image, stock: 12 },
+    });
+  });
+
+  it("keeps a newly selected image when the name also changes", async () => {
+    const image = "/images/perfumes/hawas-ice-custom.webp";
+    updateMock.mockImplementation(({ data }) => ({
+      id: "123e4567-e89b-42d3-a456-426614174001",
+      ...data,
+    }));
+
+    await update("123e4567-e89b-42d3-a456-426614174001", {
+      name: "Hawas Ice",
+      image,
+    });
+
+    expect(updateMock).toHaveBeenCalledWith({
+      where: { id: "123e4567-e89b-42d3-a456-426614174001" },
+      data: { name: "Hawas Ice", image },
+    });
   });
 });

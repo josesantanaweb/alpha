@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactElement } from "react";
+import { useEffect, useMemo, useState, type ReactElement } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Gender, PerfumeType } from "@prisma/client";
@@ -21,6 +21,7 @@ import {
   ADMIN_ALL_FILTER_VALUE,
   ADMIN_DEFAULT_PAGE_SIZE,
   ADMIN_PAGE_SIZE_OPTIONS,
+  ADMIN_SUCCESS_MESSAGE_DURATION_MS,
   PERFUME_TYPE_LABELS,
 } from "@/constants";
 import { deletePerfumes } from "@/lib/api/perfumes";
@@ -220,6 +221,18 @@ export const AdminPerfumesTable = ({
   const [rowSelection, setRowSelection] = useState<Record<string, true>>({});
   const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+
+  useEffect(() => {
+    if (!successMessage) return;
+
+    const timeoutId = window.setTimeout(
+      () => setSuccessMessage(""),
+      ADMIN_SUCCESS_MESSAGE_DURATION_MS
+    );
+
+    return () => window.clearTimeout(timeoutId);
+  }, [successMessage]);
+
   const columns = useMemo(
     () =>
       createColumns(

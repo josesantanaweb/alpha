@@ -67,7 +67,7 @@ export const AdminRecentOrders = ({
                   {formatDate(order.createdAt)}
                 </td>
                 <td className="px-3 py-4 text-xs font-semibold whitespace-nowrap text-white">
-                  {formatPrice(order.total, { currency: order.currency })}
+                  {formatPrice(order.total)}
                 </td>
                 <td className="px-5 py-4 sm:px-6">
                   <OrderStatusBadge status={order.status} />

@@ -84,10 +84,13 @@ describe("Admin dashboard components", () => {
     });
   });
 
-  it("renders recent orders and their empty state", () => {
-    const { rerender } = render(<AdminRecentOrders orders={[order]} />);
+  it("renders recent orders in dollars and their empty state", () => {
+    const { rerender } = render(
+      <AdminRecentOrders orders={[{ ...order, currency: "VES" }]} />
+    );
     expect(screen.getByText("Ana")).toBeInTheDocument();
     expect(screen.getByText("#12345678")).toBeInTheDocument();
+    expect(screen.getByText("100,00 US$")).toBeInTheDocument();
 
     rerender(<AdminRecentOrders orders={[]} />);
     expect(

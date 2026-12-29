@@ -48,6 +48,7 @@ describe("Perfume", () => {
       screen.getByRole("heading", { name: "Sauvage" })
     ).toBeInTheDocument();
     expect(screen.getByText("Carrito: 100 / botella")).toBeInTheDocument();
+    expect(screen.getByText("100,00 US$")).toBeInTheDocument();
     expect(container.querySelector(".perfume-card-glow")).toBeInTheDocument();
     expect(container.querySelector(".perfume-card-texture")).toHaveAttribute(
       "aria-hidden",
@@ -59,6 +60,7 @@ describe("Perfume", () => {
     await user.click(screen.getByRole("button", { name: "10ml" }));
 
     expect(screen.getByText("Carrito: 50 / 10")).toBeInTheDocument();
+    expect(screen.getByText("50,00 US$")).toBeInTheDocument();
     unmount();
     expect(useApp.getState().hideHeader).toBe(false);
     expect(useApp.getState().hideBottomNav).toBe(false);

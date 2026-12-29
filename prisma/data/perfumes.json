@@ -84,6 +84,38 @@
       "TOP": ["Bergamota", "Yuzu", "Enebro", "Jengibre"],
       "HEART": ["Pepino", "Sal de mar", "Salvia", "Iris"],
       "BASE": ["Vainilla", "Haba tonka", "Almizcle", "Ambrofix", "Akigalawood"]
+    },
+    "community": {
+      "season": {
+        "winter": 207,
+        "spring": 957,
+        "summer": 1200,
+        "autumn": 444
+      },
+      "timeOfDay": {
+        "day": 973,
+        "night": 413
+      },
+      "longevity": {
+        "veryWeak": 22,
+        "weak": 26,
+        "moderate": 237,
+        "long": 429,
+        "veryLong": 41
+      },
+      "sillage": {
+        "soft": 39,
+        "moderate": 269,
+        "heavy": 417,
+        "huge": 28
+      },
+      "feeling": {
+        "love": 754,
+        "like": 511,
+        "ok": 289,
+        "dislike": 181,
+        "hate": 129
+      }
     }
   }
 ]

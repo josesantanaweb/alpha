@@ -1,6 +1,7 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ADMIN_SUCCESS_MESSAGE_DURATION_MS } from "@/constants";
 import type { AdminPerfumeRow } from "../types";
 import { AdminPerfumesTable } from "./admin-perfumes-table";
 
@@ -52,6 +53,7 @@ describe("AdminPerfumesTable", () => {
     deletePerfumesMock.mockReset();
     refreshMock.mockReset();
   });
+  afterEach(() => vi.useRealTimers());
 
   it("opens the edit form for the selected row", async () => {
     const user = userEvent.setup();
@@ -99,5 +101,33 @@ describe("AdminPerfumesTable", () => {
       "Se eliminó 1 perfume correctamente."
     );
     expect(refreshMock).toHaveBeenCalledOnce();
+  });
+
+  it("hides the success message after the configured duration", async () => {
+    vi.useFakeTimers();
+    deletePerfumesMock.mockResolvedValue({
+      success: true,
+      status: 200,
+      data: null,
+    });
+    renderTable();
+
+    fireEvent.click(
+      screen.getByRole("checkbox", { name: "Seleccionar Naxos" })
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: "Eliminar selección (1)" })
+    );
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Eliminar" }));
+    });
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Se eliminó 1 perfume correctamente."
+    );
+
+    act(() => vi.advanceTimersByTime(ADMIN_SUCCESS_MESSAGE_DURATION_MS));
+
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });

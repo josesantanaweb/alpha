@@ -24,7 +24,7 @@ SITE_URL="https://www.ejemplo.com"
 
 `SITE_URL` se utiliza para canonicals, Open Graph, JSON-LD, `robots.txt` y `sitemap.xml`. En desarrollo se utiliza `http://localhost:3000` como valor alternativo.
 
-La moneda predeterminada es VES con locale `es-VE`, en línea con la moneda predeterminada de los pedidos y `Offer.priceCurrency`.
+La moneda predeterminada para mostrar precios y `Offer.priceCurrency` es USD con locale `es-ES`.
 
 ## SEO técnico implementado
 

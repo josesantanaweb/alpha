@@ -26,7 +26,7 @@ describe("getProductJsonLd", () => {
       offers: {
         "@type": "Offer",
         price: "75.00",
-        priceCurrency: "VES",
+        priceCurrency: "USD",
         availability: "https://schema.org/InStock",
       },
       aggregateRating: {

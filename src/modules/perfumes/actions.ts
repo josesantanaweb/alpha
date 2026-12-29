@@ -464,11 +464,21 @@ export async function update(
     const { id, accordIds, notes, ...updateData } = result.data;
     void id;
 
+    const existingPerfume = await db.perfume.findUnique({
+      where: { id },
+      select: { name: true, image: true },
+    });
+    const shouldUpdateImage =
+      updateData.name !== undefined &&
+      updateData.name !== existingPerfume?.name &&
+      (updateData.image === undefined ||
+        updateData.image === existingPerfume?.image);
+
     const updatedPerfume = await db.perfume.update({
       where: { id },
       data: {
         ...updateData,
-        ...(updateData.name !== undefined && {
+        ...(shouldUpdateImage && updateData.name !== undefined && {
           image: getPerfumeImagePath(updateData.name),
         }),
         ...(accordIds && {

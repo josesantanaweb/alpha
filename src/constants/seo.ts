@@ -5,6 +5,6 @@ export const SITE_DESCRIPTION =
 export const SITE_URL = (
   process.env.SITE_URL ?? "http://localhost:3000"
 ).replace(/\/+$/, "");
-export const DEFAULT_LOCALE = "es-VE";
-export const DEFAULT_CURRENCY = "VES";
+export const DEFAULT_LOCALE = "es-ES";
+export const DEFAULT_CURRENCY = "USD";
 export const META_DESCRIPTION_MAX_LENGTH = 160;

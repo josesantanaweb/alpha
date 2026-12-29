@@ -18,11 +18,11 @@ describe("PerfumeBox components", () => {
 
   it("renders regular and discounted prices", () => {
     const { rerender } = render(<PerfumePrice price={100} discount={20} />);
-    expect(screen.getByText("$80")).toBeInTheDocument();
-    expect(screen.getByText("$100")).toHaveClass("line-through");
+    expect(screen.getByText("80,00 US$")).toBeInTheDocument();
+    expect(screen.getByText("100,00 US$")).toHaveClass("line-through");
 
     rerender(<PerfumePrice price={100} discount={null} />);
-    expect(screen.getByText("$100")).not.toHaveClass("line-through");
+    expect(screen.getByText("100,00 US$")).not.toHaveClass("line-through");
   });
 
   it("links the perfume and forwards its favorite action", async () => {
