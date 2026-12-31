@@ -1,9 +1,14 @@
-import { SupplyMovementType } from "@prisma/client";
+import { SupplyCategory, SupplyMovementType, SupplyUnit } from "@prisma/client";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getMetrics, registerMovement } from "./actions";
+import {
+  create as createSupply,
+  getMetrics,
+  registerMovement,
+} from "./actions";
 
 const {
   createMovementMock,
+  createSupplyMock,
   findManySupplyMock,
   findUniqueSupplyMock,
   groupByMock,
@@ -12,6 +17,7 @@ const {
   updateSupplyMock,
 } = vi.hoisted(() => ({
   createMovementMock: vi.fn(),
+  createSupplyMock: vi.fn(),
   findManySupplyMock: vi.fn(),
   findUniqueSupplyMock: vi.fn(),
   groupByMock: vi.fn(),
@@ -26,6 +32,7 @@ vi.mock("@/lib/db", () => ({
   db: {
     $transaction: transactionMock,
     supply: {
+      create: createSupplyMock,
       findMany: findManySupplyMock,
       update: updateSupplyMock,
     },
@@ -126,6 +133,27 @@ describe("Supply movements", () => {
       include: expect.any(Object),
     });
   });
+
+  it("derives unit cost from the exact package total", async () => {
+    await registerMovement(supply.id, {
+      type: SupplyMovementType.PURCHASE,
+      quantity: 6,
+      totalCost: 7,
+    });
+
+    expect(updateSupplyMock).toHaveBeenCalledWith({
+      where: { id: supply.id },
+      data: { stock: 16, unitCost: 27 / 16 },
+    });
+    expect(createMovementMock).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        quantity: 6,
+        unitCost: 7 / 6,
+        totalCost: 7,
+      }),
+      include: expect.any(Object),
+    });
+  });
 });
 
 describe("Supply metrics", () => {
@@ -151,6 +179,48 @@ describe("Supply metrics", () => {
     expect(result).toMatchObject({
       success: true,
       data: { purchases: 100, consumed: 25, inventoryValue: 6, lowStock: 1 },
+    });
+  });
+});
+
+describe("Supply images", () => {
+  beforeEach(() => {
+    createSupplyMock.mockImplementation(({ data }) => data);
+  });
+
+  it("derives the default image path from the supply name", async () => {
+    const result = await createSupply({
+      name: "Envase de 10ml",
+      category: SupplyCategory.DECANT_BOTTLE,
+      unit: SupplyUnit.UNIT,
+      minStock: 2,
+      unitCost: 1.5,
+      isActive: true,
+    });
+
+    expect(result.success).toBe(true);
+    expect(createSupplyMock).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        image: "/images/supplies/envase-de-10ml.png",
+      }),
+    });
+  });
+
+  it("preserves a custom uploaded image", async () => {
+    const image = "https://res.cloudinary.com/aura/supplies/envase.png";
+
+    await createSupply({
+      name: "Envase personalizado",
+      image,
+      category: SupplyCategory.DECANT_BOTTLE,
+      unit: SupplyUnit.UNIT,
+      minStock: 0,
+      unitCost: 1,
+      isActive: true,
+    });
+
+    expect(createSupplyMock).toHaveBeenCalledWith({
+      data: expect.objectContaining({ image }),
     });
   });
 });

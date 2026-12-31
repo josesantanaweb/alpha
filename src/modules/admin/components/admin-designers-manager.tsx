@@ -25,7 +25,7 @@ const columns: AdminResourceColumn<Designer>[] = [
               alt={designer.name}
               width={44}
               height={44}
-              className="h-full w-full object-contain p-1"
+              className="h-full w-full object-contain"
             />
           ) : (
             <Boxes size={18} className="text-body" aria-hidden="true" />

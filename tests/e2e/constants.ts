@@ -1,3 +1,13 @@
 export const E2E_PORT = 3100;
 export const SERVER_POLL_INTERVAL_MS = 250;
 export const SERVER_START_TIMEOUT_MS = 60_000;
+export const E2E_ADMIN_EMAIL = "admin.pricing@aura.test";
+export const E2E_ADMIN_PASSWORD = "pricing-e2e-password";
+export const E2E_BOTTLE_PRICE = 85;
+export const E2E_DECANT_PRICE = 14;
+export const E2E_DECANT_ML = 5;
+export const E2E_SUPPLY_NAME = "Envase de 10ml";
+export const E2E_SUPPLY_IMAGE = "/images/supplies/envase-de-10ml.png";
+export const E2E_PURCHASE_QUANTITY = 6;
+export const E2E_PURCHASE_TOTAL = 7;
+export const E2E_PURCHASE_UNIT_COST = 1.17;

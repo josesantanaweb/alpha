@@ -2256,7 +2256,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Envase 5 ml\",\n  \"category\": \"DECANT_BOTTLE\",\n  \"unit\": \"UNIT\",\n  \"minStock\": 10,\n  \"unitCost\": 1.5,\n  \"isActive\": true\n}",
+              "raw": "{\n  \"name\": \"Envase 5 ml\",\n  \"category\": \"DECANT_BOTTLE\",\n  \"unit\": \"UNIT\",\n  \"minStock\": 10,\n  \"unitCost\": 1.5,\n  \"isActive\": true,\n  \"image\": null\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2366,7 +2366,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"type\": \"PURCHASE\",\n  \"quantity\": 20,\n  \"unitCost\": 1.75,\n  \"reason\": \"Reposición\",\n  \"orderId\": null\n}",
+              "raw": "{\n  \"type\": \"PURCHASE\",\n  \"quantity\": 20,\n  \"reason\": \"Reposición\",\n  \"orderId\": null,\n  \"totalCost\": 35\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2446,6 +2446,43 @@
               "raw": "{{URL_BACKEND}}/push/unsubscribe",
               "host": ["{{URL_BACKEND}}"],
               "path": ["push", "unsubscribe"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pricing Calculator",
+      "item": [
+        {
+          "name": "Apply Calculated Prices",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"perfumeId\": \"{{PERFUME_ID}}\",\n  \"bottlePrice\": 80,\n  \"decants\": [\n    {\n      \"id\": \"{{DECANT_ID}}\",\n      \"price\": 12.5\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/pricing-calculator/apply",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["pricing-calculator", "apply"]
             }
           },
           "response": []

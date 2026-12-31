@@ -13,6 +13,7 @@ import type {
 import {
   Boxes,
   Building2,
+  Calculator,
   CreditCard,
   FlaskConical,
   Flower2,
@@ -127,6 +128,7 @@ export interface AdminDecantRow {
 export interface AdminSupplyRow {
   id: string;
   name: string;
+  image: string | null;
   category: SupplyCategory;
   unit: SupplyUnit;
   stock: number;
@@ -175,6 +177,7 @@ const MENU_ICONS = {
   notes: Flower2,
   decants: FlaskConical,
   supplies: Package,
+  pricing: Calculator,
   orders: ShoppingBag,
   customers: Users,
   payments: CreditCard,
@@ -199,6 +202,11 @@ export const MENU: Item[] = [
     label: "Insumos",
     icon: MENU_ICONS.supplies,
     path: `${ROUTES.ADMIN}/supplies`,
+  },
+  {
+    label: "Calculadora de precios",
+    icon: MENU_ICONS.pricing,
+    path: `${ROUTES.ADMIN}/pricing-calculator`,
   },
   {
     label: "Órdenes",

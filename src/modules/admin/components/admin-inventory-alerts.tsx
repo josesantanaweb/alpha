@@ -41,7 +41,7 @@ export const AdminInventoryAlerts = ({
                   alt={perfume.name}
                   width={44}
                   height={44}
-                  className="h-full w-full object-contain p-1"
+                  className="h-full w-full object-contain"
                 />
               ) : (
                 <Boxes size={17} className="text-white/30" aria-hidden="true" />

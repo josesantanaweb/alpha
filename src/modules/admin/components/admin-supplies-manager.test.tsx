@@ -12,6 +12,7 @@ vi.mock("next/navigation", () => ({
 const supply: AdminSupplyRow = {
   id: "supply-1",
   name: "Envase de 10 ml",
+  image: "/images/supplies/envase-de-10-ml.png",
   category: SupplyCategory.DECANT_BOTTLE,
   unit: SupplyUnit.UNIT,
   stock: 10,
@@ -24,11 +25,7 @@ describe("AdminSuppliesManager", () => {
   it("shows inventory metrics and opens movement and history dialogs", async () => {
     const user = userEvent.setup();
     render(
-      <AdminSuppliesManager
-        supplies={[supply]}
-        movements={[]}
-        orders={[]}
-      />
+      <AdminSuppliesManager supplies={[supply]} movements={[]} orders={[]} />
     );
 
     expect(screen.getAllByText("20,00 US$")).toHaveLength(2);

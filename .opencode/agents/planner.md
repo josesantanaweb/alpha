@@ -69,8 +69,8 @@ Lista de tareas con:
 
 ## Módulos del proyecto
 
-28 módulos en `src/modules/`:
-`accords`, `account`, `admin`, `auth`, `banners`, `blog`, `cart`, `checkout`, `coupons`, `decants`, `designers`, `explorer`, `favorites`, `feelings`, `home`, `longevities`, `notes`, `notifications`, `orders`, `perfumes`, `reviews`, `seasons`, `shared`, `sillages`, `supplies`, `tags`, `uploads`, `vibes`
+29 módulos en `src/modules/`:
+`accords`, `account`, `admin`, `auth`, `banners`, `blog`, `cart`, `checkout`, `coupons`, `decants`, `designers`, `explorer`, `favorites`, `feelings`, `home`, `longevities`, `notes`, `notifications`, `orders`, `perfumes`, `pricing-calculator`, `reviews`, `seasons`, `shared`, `sillages`, `supplies`, `tags`, `uploads`, `vibes`
 
 ---
 

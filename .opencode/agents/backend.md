@@ -83,18 +83,19 @@ Siempre que se cree, edite o elimine una Review, recalcula `perfume.rating` y `p
 
 ## Módulos y acciones existentes relevantes
 
-| Módulo          | Acciones clave                                                                                 |
-| --------------- | ---------------------------------------------------------------------------------------------- |
-| `auth`          | `login()`, `register()`, `getMe()`, `googleCallback()`; JWT en `src/lib/auth.ts`               |
-| `perfumes`      | `getAll()`, `getBySlug()`, `create()`, `update()`, `remove()`                                  |
-| `favorites`     | `create()`, `remove()`, `getUserFavorites()`, `getByIds()`                                     |
-| `cart`          | `getCart()`, `addItem()`, `removeItem()`                                                       |
-| `orders`        | `createOrder()`, `getOrders()`, `getAllOrders()`, `getOrderById()`; no existe `updateStatus()` |
-| `reviews`       | `create()`, `update()`, `remove()`, `voteReview()` — sincroniza agregados                      |
-| `coupons`       | CRUD administrativo y `validateCoupon()`                                                       |
-| `supplies`      | CRUD, métricas y `registerMovement()` transaccional                                            |
-| `notifications` | Suscripciones push y `notifyAdminsOnNewOrder()`                                                |
-| `uploads`       | `upload()` con Cloudinary                                                                      |
+| Módulo               | Acciones clave                                                                                 |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| `auth`               | `login()`, `register()`, `getMe()`, `googleCallback()`; JWT en `src/lib/auth.ts`               |
+| `perfumes`           | `getAll()`, `getBySlug()`, `create()`, `update()`, `remove()`                                  |
+| `favorites`          | `create()`, `remove()`, `getUserFavorites()`, `getByIds()`                                     |
+| `cart`               | `getCart()`, `addItem()`, `removeItem()`                                                       |
+| `orders`             | `createOrder()`, `getOrders()`, `getAllOrders()`, `getOrderById()`; no existe `updateStatus()` |
+| `reviews`            | `create()`, `update()`, `remove()`, `voteReview()` — sincroniza agregados                      |
+| `coupons`            | CRUD administrativo y `validateCoupon()`                                                       |
+| `supplies`           | CRUD, métricas y `registerMovement()` transaccional                                            |
+| `notifications`      | Suscripciones push y `notifyAdminsOnNewOrder()`                                                |
+| `pricing-calculator` | Cálculo puro y `applyCatalogPricing()` transaccional                                           |
+| `uploads`            | `upload()` con Cloudinary                                                                      |
 
 ---
 

@@ -49,36 +49,37 @@ src/modules/<name>/
 
 ### Existing modules
 
-| Module          | Description                                                      |
-| --------------- | ---------------------------------------------------------------- |
-| `auth`          | JWT login / register / Google OAuth                              |
-| `perfumes`      | Perfume catalog CRUD, detail page, filtering                     |
-| `designers`     | Brand / maison management                                        |
-| `accords`       | Accord taxonomy and similarity results                           |
-| `notes`         | Olfactive notes and note-based perfume discovery                 |
-| `tags`          | Tag taxonomy                                                     |
-| `decants`       | Decant sizes and pricing per perfume                             |
-| `supplies`      | Supply inventory, purchases, consumption, adjustments, and costs |
-| `banners`       | Home promotional banners                                         |
-| `vibes`         | Mood/vibe categories                                             |
-| `home`          | Home page data assembly                                          |
-| `explorer`      | Search, filter, sort catalog                                     |
-| `favorites`     | User ↔ Perfume many-to-many favorites                            |
-| `cart`          | Guest + authenticated cart (Zustand + backend sync)              |
-| `checkout`      | Order creation flow                                              |
-| `coupons`       | Percentage/fixed coupons, admin CRUD, checkout redemption        |
-| `orders`        | Order history, detail, and admin listing                         |
-| `reviews`       | Star ratings and review comments                                 |
-| `feelings`      | Community vote: love / like / dislike / hate                     |
-| `longevities`   | Community vote: longevity (weak → veryLong)                      |
-| `sillages`      | Community vote: sillage projection (soft → huge)                 |
-| `seasons`       | Community vote: season (winter / spring / summer / autumn)       |
-| `blog`          | Blog / editorial posts exposed under `/api/posts`                |
-| `admin`         | Dashboard and admin catalog/order/inventory UI                   |
-| `notifications` | Web Push subscriptions and admin notification activation         |
-| `uploads`       | Image upload utility                                             |
-| `account`       | User profile and settings                                        |
-| `shared`        | Generic infrastructure (see below)                               |
+| Module               | Description                                                      |
+| -------------------- | ---------------------------------------------------------------- |
+| `auth`               | JWT login / register / Google OAuth                              |
+| `perfumes`           | Perfume catalog CRUD, detail page, filtering                     |
+| `designers`          | Brand / maison management                                        |
+| `accords`            | Accord taxonomy and similarity results                           |
+| `notes`              | Olfactive notes and note-based perfume discovery                 |
+| `tags`               | Tag taxonomy                                                     |
+| `decants`            | Decant sizes and pricing per perfume                             |
+| `supplies`           | Supply inventory, purchases, consumption, adjustments, and costs |
+| `pricing-calculator` | Bottle/decant pricing simulator and protected catalog updates    |
+| `banners`            | Home promotional banners                                         |
+| `vibes`              | Mood/vibe categories                                             |
+| `home`               | Home page data assembly                                          |
+| `explorer`           | Search, filter, sort catalog                                     |
+| `favorites`          | User ↔ Perfume many-to-many favorites                            |
+| `cart`               | Guest + authenticated cart (Zustand + backend sync)              |
+| `checkout`           | Order creation flow                                              |
+| `coupons`            | Percentage/fixed coupons, admin CRUD, checkout redemption        |
+| `orders`             | Order history, detail, and admin listing                         |
+| `reviews`            | Star ratings and review comments                                 |
+| `feelings`           | Community vote: love / like / dislike / hate                     |
+| `longevities`        | Community vote: longevity (weak → veryLong)                      |
+| `sillages`           | Community vote: sillage projection (soft → huge)                 |
+| `seasons`            | Community vote: season (winter / spring / summer / autumn)       |
+| `blog`               | Blog / editorial posts exposed under `/api/posts`                |
+| `admin`              | Dashboard and admin catalog/order/inventory UI                   |
+| `notifications`      | Web Push subscriptions and admin notification activation         |
+| `uploads`            | Image upload utility                                             |
+| `account`            | User profile and settings                                        |
+| `shared`             | Generic infrastructure (see below)                               |
 
 ### Shared infrastructure (`src/modules/shared/`)
 
@@ -313,8 +314,19 @@ Order creation validates current prices and stock, then uses a Prisma transactio
 
 - Admin UI lives at `/admin/supplies`; all supply API routes require `ADMIN`.
 - Movements support `PURCHASE`, `CONSUMPTION`, `ADJUSTMENT`, and `RETURN` with transactional stock updates.
-- Purchases use weighted-average cost; consumption validates available stock.
+- Purchases accept package quantity + exact `totalCost`; derive `unitCost = totalCost / quantity` before weighted-average costing. Legacy `unitCost` input remains supported. Consumption validates available stock.
+- Supply create/edit forms do not edit unit cost manually: new supplies start at 0, edits preserve the current average, and purchases update it. Default `minStock` is 1.
 - Supplies with movement history are deactivated instead of deleted.
+- Supplies have an optional custom Cloudinary image; otherwise use `getSupplyImagePath(name)` → `/images/supplies/<slug>.png` and show the shared fallback when the file is missing.
+
+---
+
+## Pricing calculator
+
+- Pure calculations live in `src/modules/pricing-calculator/utils/calculate-pricing.ts`; margin means `(price - cost) / price`.
+- Decant allocations must total 100% of usable ml after wastage; each decant has an independent suggested or overridden price.
+- `POST /api/pricing-calculator/apply` requires `ADMIN`, Zod validation, and decants owned by the selected perfume.
+- Catalog updates are explicit and transactional. Calculation history has a typed contract but no Prisma table yet.
 
 ---
 

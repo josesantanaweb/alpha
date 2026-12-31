@@ -15,10 +15,8 @@ import {
 import toast from "react-hot-toast";
 import { Button, SearchInput } from "@/modules/shared/components";
 import { cn, formatPrice } from "@/modules/shared/utils";
-import {
-  SupplyCategoryLabel,
-  SupplyUnitLabel,
-} from "@/modules/supplies/types";
+import { SupplyImage } from "@/modules/supplies/components";
+import { SupplyCategoryLabel, SupplyUnitLabel } from "@/modules/supplies/types";
 import type {
   AdminOrderOption,
   AdminSupplyMovementRow,
@@ -132,10 +130,15 @@ export const AdminSuppliesManager = ({
             {filteredSupplies.map((supply) => (
               <tr key={supply.id} className="border-stroke border-b">
                 <td className="px-4 py-3">
-                  <p className="font-semibold">{supply.name}</p>
-                  <p className="text-body text-xs">
-                    {SupplyCategoryLabel[supply.category]}
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <SupplyImage name={supply.name} image={supply.image} />
+                    <div>
+                      <p className="font-semibold">{supply.name}</p>
+                      <p className="text-body text-xs">
+                        {SupplyCategoryLabel[supply.category]}
+                      </p>
+                    </div>
+                  </div>
                 </td>
                 <td className="px-4 py-3">
                   <span
@@ -146,9 +149,7 @@ export const AdminSuppliesManager = ({
                   >
                     {supply.stock} {SupplyUnitLabel[supply.unit]}
                   </span>
-                  <p className="text-body text-xs">
-                    Mínimo: {supply.minStock}
-                  </p>
+                  <p className="text-body text-xs">Mínimo: {supply.minStock}</p>
                 </td>
                 <td className="px-4 py-3">{formatPrice(supply.unitCost)}</td>
                 <td className="px-4 py-3">
@@ -206,7 +207,7 @@ export const AdminSuppliesManager = ({
                           type: SupplyMovementType.RETURN,
                         })
                       }
-                      className="text-body hover:bg-white/5 cursor-pointer rounded-md p-2"
+                      className="text-body cursor-pointer rounded-md p-2 hover:bg-white/5"
                     >
                       <Undo2 size={16} />
                     </button>
@@ -220,7 +221,7 @@ export const AdminSuppliesManager = ({
                           type: SupplyMovementType.ADJUSTMENT,
                         })
                       }
-                      className="text-body hover:bg-white/5 cursor-pointer rounded-md p-2"
+                      className="text-body cursor-pointer rounded-md p-2 hover:bg-white/5"
                     >
                       <SlidersHorizontal size={16} />
                     </button>
@@ -229,7 +230,7 @@ export const AdminSuppliesManager = ({
                       title="Ver historial"
                       aria-label={`Historial ${supply.name}`}
                       onClick={() => setHistory(supply)}
-                      className="text-body hover:bg-white/5 cursor-pointer rounded-md p-2"
+                      className="text-body cursor-pointer rounded-md p-2 hover:bg-white/5"
                     >
                       <History size={16} />
                     </button>
@@ -238,7 +239,7 @@ export const AdminSuppliesManager = ({
                       title="Editar insumo"
                       aria-label={`Editar ${supply.name}`}
                       onClick={() => setEditing(supply)}
-                      className="text-body hover:bg-white/5 cursor-pointer rounded-md p-2"
+                      className="text-body cursor-pointer rounded-md p-2 hover:bg-white/5"
                     >
                       <Pencil size={16} />
                     </button>

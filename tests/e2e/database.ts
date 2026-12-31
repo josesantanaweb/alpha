@@ -1,5 +1,6 @@
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@prisma/client";
+import { hash } from "bcryptjs";
 
 let database: PrismaClient | undefined;
 
@@ -19,7 +20,7 @@ function getDatabase() {
 
 export async function resetDatabase(): Promise<void> {
   await getDatabase().$executeRawUnsafe(
-    'TRUNCATE TABLE "User", "Designer" RESTART IDENTITY CASCADE'
+    'TRUNCATE TABLE "User", "Designer", "Supply" RESTART IDENTITY CASCADE'
   );
 }
 
@@ -43,6 +44,86 @@ export async function createTestPerfume() {
       designerId: designer.id,
     },
   });
+}
+
+export async function createAdminUser(email: string, password: string) {
+  return getDatabase().user.create({
+    data: {
+      email,
+      password: await hash(password, 10),
+      name: "Administrador E2E",
+      role: "ADMIN",
+    },
+  });
+}
+
+export async function createTestDecant(perfumeId: string, ml: number) {
+  return getDatabase().decant.create({
+    data: { perfumeId, ml, price: 10, stock: 10 },
+  });
+}
+
+export async function createTestSupply() {
+  return getDatabase().supply.create({
+    data: {
+      name: "Vial E2E",
+      category: "DECANT_BOTTLE",
+      unit: "UNIT",
+      unitCost: 0.5,
+      stock: 100,
+    },
+  });
+}
+
+export async function getCatalogPrices(
+  perfumeId: string,
+  decantId: string
+): Promise<{ bottlePrice: number; decantPrice: number } | null> {
+  const db = getDatabase();
+  const [perfume, decant] = await Promise.all([
+    db.perfume.findUnique({
+      where: { id: perfumeId },
+      select: { price: true },
+    }),
+    db.decant.findUnique({ where: { id: decantId }, select: { price: true } }),
+  ]);
+
+  if (!perfume || !decant) return null;
+  return {
+    bottlePrice: Number(perfume.price),
+    decantPrice: Number(decant.price),
+  };
+}
+
+export async function findSupplyByName(name: string) {
+  return getDatabase().supply.findUnique({
+    where: { name },
+    select: { id: true, name: true, image: true },
+  });
+}
+
+export async function getSupplyPurchase(name: string) {
+  const supply = await getDatabase().supply.findUnique({
+    where: { name },
+    select: {
+      stock: true,
+      unitCost: true,
+      movements: {
+        select: { totalCost: true, unitCost: true },
+        orderBy: { createdAt: "desc" },
+        take: 1,
+      },
+    },
+  });
+  const movement = supply?.movements[0];
+  if (!supply || !movement) return null;
+
+  return {
+    stock: Number(supply.stock),
+    unitCost: Number(supply.unitCost),
+    purchaseTotal: Number(movement.totalCost),
+    purchaseUnitCost: Number(movement.unitCost),
+  };
 }
 
 export async function findUserByEmail(email: string) {

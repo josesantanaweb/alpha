@@ -24,6 +24,14 @@ describe("Input", () => {
     expect(input).toHaveAttribute("aria-describedby", error.id);
   });
 
+  it("makes disabled inputs visually distinct", () => {
+    render(<Input label="Costo unitario" value="0,00 US$" disabled readOnly />);
+
+    const input = screen.getByRole("textbox", { name: "Costo unitario" });
+    expect(input).toBeDisabled();
+    expect(input).toHaveClass("disabled:bg-canvas/50", "disabled:opacity-50");
+  });
+
   it("respects a supplied id and renders the right icon", () => {
     render(
       <Input

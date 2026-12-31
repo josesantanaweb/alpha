@@ -47,7 +47,7 @@ Para E2E, instala Chromium una vez con `pnpm exec playwright install chromium` y
 - Carrito de invitado persistido en Zustand; consulta del carrito autenticado y transferencia de items al iniciar sesión.
 - Checkout autenticado con entrega o retiro, cupones, creación transaccional de pedidos y confirmación por WhatsApp.
 - Historial de pedidos, favoritos, reseñas, votos de utilidad y métricas comunitarias.
-- Panel administrativo con dashboard, catálogo, pedidos, cupones e inventario de insumos.
+- Panel administrativo con dashboard, catálogo, pedidos, cupones, inventario de insumos y calculadora de margen/precios.
 - Blog, banners, vibes, imágenes en Cloudinary y notificaciones push para nuevas órdenes.
 - SEO técnico con metadatos, Open Graph, JSON-LD, `robots.txt` y sitemap.
 

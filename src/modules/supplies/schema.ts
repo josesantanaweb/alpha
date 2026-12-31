@@ -1,5 +1,6 @@
 import { SupplyCategory, SupplyMovementType, SupplyUnit } from "@prisma/client";
 import { z } from "zod";
+import { SUPPLY_DEFAULT_MIN_STOCK } from "@/constants";
 
 export const CreateSupplySchema = z.object({
   name: z
@@ -7,9 +8,19 @@ export const CreateSupplySchema = z.object({
     .trim()
     .min(2, "El nombre debe tener al menos 2 caracteres")
     .max(100),
+  image: z
+    .string()
+    .trim()
+    .max(500, "La ruta de imagen es demasiado larga")
+    .refine(
+      (value) => value.startsWith("/") || URL.canParse(value),
+      "URL o ruta local inválida"
+    )
+    .optional()
+    .nullable(),
   category: z.nativeEnum(SupplyCategory),
   unit: z.nativeEnum(SupplyUnit).default(SupplyUnit.UNIT),
-  minStock: z.number().min(0).default(0),
+  minStock: z.number().min(0).default(SUPPLY_DEFAULT_MIN_STOCK),
   unitCost: z.number().min(0).default(0),
   isActive: z.boolean().default(true),
 });
@@ -23,6 +34,7 @@ export const SupplyMovementSchema = z
     type: z.nativeEnum(SupplyMovementType),
     quantity: z.number().min(0, "La cantidad no puede ser negativa"),
     unitCost: z.number().min(0).optional().nullable(),
+    totalCost: z.number().min(0).optional().nullable(),
     reason: z.string().trim().max(200).optional().nullable(),
     orderId: z.string().uuid("ID de orden inválido").optional().nullable(),
   })
@@ -35,11 +47,15 @@ export const SupplyMovementSchema = z
       });
     }
 
-    if (data.type === SupplyMovementType.PURCHASE && data.unitCost == null) {
+    if (
+      data.type === SupplyMovementType.PURCHASE &&
+      data.totalCost == null &&
+      data.unitCost == null
+    ) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
-        message: "El costo unitario es requerido",
-        path: ["unitCost"],
+        message: "El costo total de la compra es requerido",
+        path: ["totalCost"],
       });
     }
   });

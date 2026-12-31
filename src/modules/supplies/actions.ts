@@ -10,6 +10,7 @@ import {
   UpdateSupplySchema,
 } from "./schema";
 import type { SupplyMetrics, SupplyMovementWithRelations } from "./types";
+import { getSupplyImagePath } from "./utils";
 
 const movementInclude = {
   supply: { select: { id: true, name: true, unit: true } },
@@ -127,7 +128,12 @@ export async function create(rawData: unknown): Promise<ApiResult<Supply>> {
   }
 
   try {
-    const supply = await db.supply.create({ data: result.data });
+    const supply = await db.supply.create({
+      data: {
+        ...result.data,
+        image: result.data.image || getSupplyImagePath(result.data.name),
+      },
+    });
     revalidateSupplies();
     return { success: true, status: 201, data: supply };
   } catch (error: unknown) {
@@ -233,8 +239,8 @@ export async function registerMovement(
       let totalCost = 0;
 
       if (input.type === SupplyMovementType.PURCHASE) {
-        unitCost = input.unitCost!;
-        totalCost = input.quantity * unitCost;
+        totalCost = input.totalCost ?? input.quantity * (input.unitCost ?? 0);
+        unitCost = totalCost / input.quantity;
         nextStock = currentStock + input.quantity;
         nextUnitCost =
           nextStock > 0
@@ -300,7 +306,9 @@ export async function registerMovement(
 
 export async function remove(id: string): Promise<ApiResult<null>> {
   try {
-    const movements = await db.supplyMovement.count({ where: { supplyId: id } });
+    const movements = await db.supplyMovement.count({
+      where: { supplyId: id },
+    });
     if (movements > 0) {
       return {
         success: false,

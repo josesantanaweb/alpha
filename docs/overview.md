@@ -45,7 +45,7 @@ src/
 └── test/                     # setup y fixtures de pruebas
 ```
 
-Módulos actuales: `accords`, `account`, `admin`, `auth`, `banners`, `blog`, `cart`, `checkout`, `coupons`, `decants`, `designers`, `explorer`, `favorites`, `feelings`, `home`, `longevities`, `notes`, `notifications`, `orders`, `perfumes`, `reviews`, `seasons`, `shared`, `sillages`, `supplies`, `tags`, `uploads` y `vibes`.
+Módulos actuales: `accords`, `account`, `admin`, `auth`, `banners`, `blog`, `cart`, `checkout`, `coupons`, `decants`, `designers`, `explorer`, `favorites`, `feelings`, `home`, `longevities`, `notes`, `notifications`, `orders`, `perfumes`, `pricing-calculator`, `reviews`, `seasons`, `shared`, `sillages`, `supplies`, `tags`, `uploads` y `vibes`.
 
 ### Patrón de módulo
 
@@ -106,6 +106,13 @@ Cliente
 - La transacción crea la orden y sus items, consume el cupón, decrementa stock y vacía el carrito remoto.
 - La orden comienza en `PENDING`. El modelo contempla `CONFIRMED`, `SHIPPED`, `DELIVERED` y `CANCELLED`; el cambio administrativo de estado sigue pendiente.
 - Tras crear la orden se notifica a administradores por Web Push y el checkout genera el mensaje de WhatsApp con los importes confirmados.
+
+### Calculadora de precios
+
+- `/admin/pricing-calculator` simula frasco, decants e híbrido con costo puesto, merma, insumos, margen sobre venta, ganancia y ROI.
+- La distribución de tamaños suma 100% del volumen usable. Cada precio puede editarse de forma independiente.
+- La aplicación al catálogo es opcional, confirmada y protegida; usa `POST /api/pricing-calculator/apply` y una transacción.
+- Los contratos `PricingCalculationSnapshot` y `PricingHistoryEntry` preparan un historial futuro sin crear una tabla todavía.
 
 ### Cupones
 
@@ -178,6 +185,7 @@ La colección `docs/aura-api.json` usa `{{URL_BACKEND}}`; su valor debe incluir 
 | Cupones            | `POST /coupons/validate` público; `GET/POST /coupons` y `GET/PUT/DELETE /coupons/[id]` con ADMIN                              |
 | Reseñas            | `GET/POST /reviews`, `PUT/DELETE /reviews/[id]`, `POST /reviews/[id]/vote`; las mutaciones requieren Bearer                   |
 | Insumos            | `GET/POST /supplies`, `PUT/DELETE /supplies/[id]`, `GET/POST /supplies/[id]/movements` con ADMIN                              |
+| Calculadora        | `POST /pricing-calculator/apply` con ADMIN para actualizar precios seleccionados                                              |
 | Uploads            | `POST /uploads` con ADMIN, campos `images` y `prefix` opcional                                                                |
 | Push               | `POST /push/subscribe` y `DELETE /push/unsubscribe` con Bearer                                                                |
 | Vibes              | `GET /vibes`                                                                                                                  |
@@ -199,10 +207,11 @@ No existe actualmente `PUT /api/orders/[id]/status`.
 | `/admin`                                                          | Dashboard protegido              |
 | `/admin/perfumes`, `/decants`, `/designers`, `/accords`, `/notes` | Gestión de catálogo              |
 | `/admin/orders`, `/coupons`, `/supplies`                          | Pedidos, descuentos e insumos    |
+| `/admin/pricing-calculator`                                       | Calculadora de margen y precios  |
 
 ## Insumos
 
-`/admin/supplies` registra compras, consumos, ajustes y devoluciones. Las compras recalculan el costo unitario promedio ponderado; los consumos validan stock y usan el costo vigente. Un ajuste fija el stock al valor indicado. Los insumos con movimientos se desactivan para conservar el historial en lugar de eliminarse.
+`/admin/supplies` registra compras, consumos, ajustes y devoluciones. Cada insumo admite imagen propia o una ruta derivada de su nombre mediante `getSupplyImagePath`, con miniaturas también en la calculadora de precios. Las compras recalculan el costo unitario promedio ponderado; los consumos validan stock y usan el costo vigente. Un ajuste fija el stock al valor indicado. Los insumos con movimientos se desactivan para conservar el historial en lugar de eliminarse.
 
 ## Pruebas
 

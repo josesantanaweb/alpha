@@ -6,3 +6,5 @@ export * from "./account";
 export * from "./seo";
 export * from "./admin";
 export * from "./perfumes";
+export * from "./pricing-calculator";
+export * from "./supplies";

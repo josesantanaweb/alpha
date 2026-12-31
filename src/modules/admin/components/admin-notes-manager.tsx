@@ -25,7 +25,7 @@ const columns: AdminResourceColumn<AdminNoteRow>[] = [
               alt={note.name}
               width={40}
               height={40}
-              className="h-full w-full object-contain p-1"
+              className="h-full w-full object-contain"
             />
           ) : (
             <Boxes size={17} className="text-body" aria-hidden="true" />

@@ -142,15 +142,18 @@ Propuesta pendiente de implementación. No existe todavía el módulo, modelo ni
 
 ## 10. Inventario de insumos
 
-- `Supply` define nombre único, categoría, unidad, stock, stock mínimo, costo unitario y activación.
+- `Supply` define nombre único, categoría, unidad, stock, stock mínimo, costo unitario y activación. El stock mínimo predeterminado para nuevos insumos es 1.
 - Categorías: `DECANT_BOTTLE`, `GLOVES`, `SYRINGE`, `BOX`, `BAG`, `OTHER`.
 - Unidades: `UNIT`, `PAIR`, `ML`.
-- `PURCHASE` suma stock, exige costo unitario y recalcula el costo promedio ponderado.
+- `PURCHASE` suma stock y recalcula el costo promedio ponderado. El formulario recibe cantidad del paquete y costo total; el servidor deriva `unitCost = totalCost / quantity` sin redondear antes el total pagado. Se conserva compatibilidad con `unitCost` directo.
+- Crear y editar insumos no permite modificar manualmente el costo unitario: un insumo nuevo inicia en 0, la edición conserva el promedio y las compras lo actualizan.
 - `CONSUMPTION` exige stock suficiente, resta cantidad y valora el consumo al costo vigente; puede asociarse a una orden.
 - `RETURN` repone stock y valora la devolución al costo vigente.
 - `ADJUSTMENT` interpreta `quantity` como el stock final y guarda la diferencia, que puede ser negativa.
 - Las métricas incluyen compras, consumo neto de devoluciones, valor del inventario e insumos en o bajo su mínimo.
 - Un insumo con movimientos no se elimina: se desactiva para conservar trazabilidad.
+- Cada insumo puede tener una imagen personalizada. Al crearlo sin imagen, se guarda `/images/supplies/<slug>.png`; por ejemplo, `Envase de 10ml` usa `envase-de-10ml.png`.
+- Inventario y calculadora muestran la miniatura. Si el archivo no existe, presentan un icono de respaldo con el nombre accesible del insumo.
 
 ## 11. Imágenes y uploads
 
@@ -165,3 +168,17 @@ Propuesta pendiente de implementación. No existe todavía el módulo, modelo ni
 - Cada endpoint de suscripción es único y pertenece a un usuario.
 - Una nueva orden notifica a todos los administradores suscritos.
 - Suscripciones que responden 404 o 410 se eliminan; otros fallos se registran sin impedir la creación de la orden.
+
+## 13. Calculadora de margen y precios
+
+- `/admin/pricing-calculator` calcula referencias en USD sin modificar datos hasta confirmar una aplicación explícita.
+- El costo puesto por frasco suma costo base, envío doméstico/casillero y flete consolidado.
+- El margen objetivo es margen sobre venta: `precio = costo / (1 - margen / 100)`, no un recargo sobre costo.
+- La merma se descuenta de la capacidad antes de calcular el costo por ml y las unidades vendibles.
+- Cada medida recibe una distribución del volumen usable; la suma debe ser 100% para evitar duplicar el frasco entre tamaños.
+- El costo unitario de un decant combina frasco prorrateado, insumos activos seleccionados y costo manual adicional. Los remanentes por redondeo conservan su costo en el escenario.
+- La comparativa incluye una botella completa, una botella en decants y un lote híbrido configurable.
+- Los precios sugeridos pueden reemplazarse manualmente por frasco y por decant; margen, ganancia y ROI se recalculan.
+- `POST /api/pricing-calculator/apply` requiere `ADMIN`, validación Zod y decants pertenecientes al perfume. Actualiza solo los precios marcados dentro de una transacción.
+- Los decants conservan precios independientes y no heredan el descuento porcentual del frasco.
+- `PricingCalculationSnapshot` y `PricingHistoryEntry` definen el contrato para un historial futuro; todavía no existe persistencia de simulaciones.

@@ -10,6 +10,7 @@ export function toAdminSupplyRows(supplies: Supply[]): AdminSupplyRow[] {
   return supplies.map((supply) => ({
     id: supply.id,
     name: supply.name,
+    image: supply.image,
     category: supply.category,
     unit: supply.unit,
     stock: Number(supply.stock),

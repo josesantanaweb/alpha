@@ -168,18 +168,19 @@ Registro cronológico de cambios reales en el proyecto:
 
 ## Lógica de negocio clave ya documentada (estado actual)
 
-| Módulo          | Regla importante                                                                                                                                                                                     |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `reviews`       | 1 review por `(userId, perfumeId)` — `@@unique`. Solo el autor edita/elimina. Crear/editar/eliminar recalcula `perfume.rating` y `perfume.reviewCount`; los votos actualizan contadores de utilidad. |
-| `orders`        | Creación es transacción atómica: orden + items + decrementar stock. Flujo: `PENDING → CONFIRMED → SHIPPED → DELIVERED` (o `CANCELLED`).                                                              |
-| `cart`          | Guest: Zustand local. Auth: DB + sync. Merge al login. Item soporta bottle completo (`perfumeId`) o decant (`perfumeId + decantId`).                                                                 |
-| `favorites`     | M:N `User ↔ Perfume` vía `@relation("FavoritePerfumes")`. No autenticado → redirige a `/login`. Optimistic update.                                                                                   |
-| `auth`          | JWT Bearer con expiración predeterminada de 1 h y cookie `aura_session`. Google OAuth vía `googleId`. Pendiente: refresh tokens, reset password, email verification.                                 |
-| `votes`         | Deduplicados por `(userId, perfumeId, category)` en `UserVote`. Categorías: season, timeOfDay, longevity, sillage, projection, feeling.                                                              |
-| `coupons`       | Descuento sobre productos netos, revalidación y consumo dentro de `createOrder`.                                                                                                                     |
-| `supplies`      | Compras con costo promedio ponderado, consumos con stock validado, ajustes y devoluciones.                                                                                                           |
-| `notifications` | Nueva orden notifica a administradores; suscripciones push expiradas se eliminan.                                                                                                                    |
-| `uploads`       | Cloudinary, acceso ADMIN y campo multipart `images`.                                                                                                                                                 |
+| Módulo               | Regla importante                                                                                                                                                                                     |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reviews`            | 1 review por `(userId, perfumeId)` — `@@unique`. Solo el autor edita/elimina. Crear/editar/eliminar recalcula `perfume.rating` y `perfume.reviewCount`; los votos actualizan contadores de utilidad. |
+| `orders`             | Creación es transacción atómica: orden + items + decrementar stock. Flujo: `PENDING → CONFIRMED → SHIPPED → DELIVERED` (o `CANCELLED`).                                                              |
+| `cart`               | Guest: Zustand local. Auth: DB + sync. Merge al login. Item soporta bottle completo (`perfumeId`) o decant (`perfumeId + decantId`).                                                                 |
+| `favorites`          | M:N `User ↔ Perfume` vía `@relation("FavoritePerfumes")`. No autenticado → redirige a `/login`. Optimistic update.                                                                                   |
+| `auth`               | JWT Bearer con expiración predeterminada de 1 h y cookie `aura_session`. Google OAuth vía `googleId`. Pendiente: refresh tokens, reset password, email verification.                                 |
+| `votes`              | Deduplicados por `(userId, perfumeId, category)` en `UserVote`. Categorías: season, timeOfDay, longevity, sillage, projection, feeling.                                                              |
+| `coupons`            | Descuento sobre productos netos, revalidación y consumo dentro de `createOrder`.                                                                                                                     |
+| `supplies`           | Compras con costo promedio ponderado, consumos con stock validado, ajustes y devoluciones.                                                                                                           |
+| `notifications`      | Nueva orden notifica a administradores; suscripciones push expiradas se eliminan.                                                                                                                    |
+| `pricing-calculator` | Margen sobre venta, merma, distribución de volumen y actualización ADMIN explícita.                                                                                                                  |
+| `uploads`            | Cloudinary, acceso ADMIN y campo multipart `images`.                                                                                                                                                 |
 
 ---
 

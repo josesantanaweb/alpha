@@ -330,10 +330,11 @@ model Order {
 model Supply {
   id        String           @id @default(uuid())
   name      String           @unique @db.VarChar(100)
+  image     String?
   category  SupplyCategory
   unit      SupplyUnit       @default(UNIT)
   stock     Decimal          @default(0) @db.Decimal(12, 2)
-  minStock  Decimal          @default(0) @db.Decimal(12, 2)
+  minStock  Decimal          @default(1) @db.Decimal(12, 2)
   unitCost  Decimal          @default(0) @db.Decimal(10, 2)
   isActive  Boolean          @default(true)
   movements SupplyMovement[]
