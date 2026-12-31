@@ -26,7 +26,7 @@ export async function getHomePageData(): Promise<ApiResult<HomePageData>> {
       getActiveBanners(),
       getBestSellingCards(),
       getNewPerfumes({ limit: 6 }, { createdAt: "desc" }),
-      getDesigners({ limit: 50 }),
+      getDesigners({ limit: 50, showInHome: true }),
       getActiveVibes(),
       getPosts({ limit: 3 }),
     ]);

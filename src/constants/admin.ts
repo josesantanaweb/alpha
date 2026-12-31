@@ -9,6 +9,7 @@ export const ADMIN_DASHBOARD_LOW_STOCK_LIMIT = 4;
 export const ADMIN_LOW_STOCK_THRESHOLD = 5;
 export const ADMIN_DESIGNER_OPTIONS_LIMIT = 100;
 export const ADMIN_NOTE_OPTIONS_LIMIT = 1000;
+export const SUPPLY_HISTORY_LIMIT = 100;
 
 export const ADMIN_NOTIFICATIONS = [
   {

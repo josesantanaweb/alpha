@@ -7,6 +7,7 @@ export { AdminDesignerFormModal } from "./admin-designer-form-modal";
 export { AdminDesignersManager } from "./admin-designers-manager";
 export { AdminDecantFormModal } from "./admin-decant-form-modal";
 export { AdminDecantsManager } from "./admin-decants-manager";
+export { AdminSuppliesManager } from "./admin-supplies-manager";
 export { AdminNoteFormModal } from "./admin-note-form-modal";
 export { AdminNotesManager } from "./admin-notes-manager";
 export { AdminDeletePerfumeModal } from "./admin-delete-perfume-modal";

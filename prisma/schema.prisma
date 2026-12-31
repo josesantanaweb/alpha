@@ -319,11 +319,65 @@ model Order {
   shipping Decimal @default(0) @db.Decimal(10, 2)
   total    Decimal @db.Decimal(10, 2)
 
-  items     OrderItem[]
-  createdAt DateTime    @default(now())
-  updatedAt DateTime    @updatedAt
+  items           OrderItem[]
+  supplyMovements SupplyMovement[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
 
   @@index([couponId])
+}
+
+model Supply {
+  id        String           @id @default(uuid())
+  name      String           @unique @db.VarChar(100)
+  category  SupplyCategory
+  unit      SupplyUnit       @default(UNIT)
+  stock     Decimal          @default(0) @db.Decimal(12, 2)
+  minStock  Decimal          @default(0) @db.Decimal(12, 2)
+  unitCost  Decimal          @default(0) @db.Decimal(10, 2)
+  isActive  Boolean          @default(true)
+  movements SupplyMovement[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model SupplyMovement {
+  id        String             @id @default(uuid())
+  supplyId  String
+  supply    Supply             @relation(fields: [supplyId], references: [id], onDelete: Restrict)
+  type      SupplyMovementType
+  quantity  Decimal            @db.Decimal(12, 2)
+  unitCost  Decimal            @db.Decimal(10, 2)
+  totalCost Decimal            @db.Decimal(10, 2)
+  reason    String?            @db.VarChar(200)
+  orderId   String?
+  order     Order?             @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  createdAt DateTime           @default(now())
+
+  @@index([supplyId, createdAt])
+  @@index([orderId])
+}
+
+enum SupplyCategory {
+  DECANT_BOTTLE
+  GLOVES
+  SYRINGE
+  BOX
+  BAG
+  OTHER
+}
+
+enum SupplyUnit {
+  UNIT
+  PAIR
+  ML
+}
+
+enum SupplyMovementType {
+  PURCHASE
+  CONSUMPTION
+  ADJUSTMENT
+  RETURN
 }
 
 model OrderItem {

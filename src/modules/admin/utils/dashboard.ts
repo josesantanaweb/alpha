@@ -3,6 +3,7 @@ import {
   ADMIN_LOW_STOCK_THRESHOLD,
   ADMIN_ORDER_STATUSES,
 } from "@/constants";
+import type { SupplyMetrics } from "@/modules/supplies/types";
 import type {
   AdminDashboardSummary,
   AdminMonthlySale,
@@ -13,15 +14,22 @@ import type {
 
 export function getAdminDashboardSummary(
   orders: AdminOrderRow[],
-  perfumes: AdminPerfumeRow[]
+  perfumes: AdminPerfumeRow[],
+  supplies: SupplyMetrics = {
+    purchases: 0,
+    consumed: 0,
+    inventoryValue: 0,
+    lowStock: 0,
+  }
 ): AdminDashboardSummary {
   const completedSales = orders.filter((order) => order.status !== "CANCELLED");
+  const totalRevenue = completedSales.reduce(
+    (total, order) => total + order.total,
+    0
+  );
 
   return {
-    totalRevenue: completedSales.reduce(
-      (total, order) => total + order.total,
-      0
-    ),
+    totalRevenue,
     totalOrders: orders.length,
     deliveredOrders: orders.filter((order) => order.status === "DELIVERED")
       .length,
@@ -30,6 +38,11 @@ export function getAdminDashboardSummary(
     lowStockPerfumes: perfumes.filter(
       (perfume) => perfume.stock <= ADMIN_LOW_STOCK_THRESHOLD
     ).length,
+    supplyPurchases: supplies.purchases,
+    supplyConsumed: supplies.consumed,
+    supplyInventoryValue: supplies.inventoryValue,
+    marginAfterSupplies: totalRevenue - supplies.consumed,
+    lowStockSupplies: supplies.lowStock,
   };
 }
 

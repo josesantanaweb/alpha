@@ -2,26 +2,25 @@ import "server-only";
 import { revalidatePath } from "next/cache";
 import { Designer } from "@prisma/client";
 import { db, isPrismaError } from "@/lib/db";
-import {
-  ApiResult,
-  PaginatedResult,
-  PaginationParams,
-} from "@/modules/shared/types";
+import { ApiResult, PaginatedResult } from "@/modules/shared/types";
 import { CreateDesignerSchema, UpdateDesignerSchema } from "./schema";
+import type { GetDesignersParams } from "./types";
 
 export async function getAll(
-  params: PaginationParams = {}
+  params: GetDesignersParams = {}
 ): Promise<ApiResult<PaginatedResult<Designer>>> {
   const limit = params.limit ?? 10;
   const offset = params.offset ?? 0;
+  const where = { showInHome: params.showInHome };
 
   try {
     const [designers, total] = await Promise.all([
       db.designer.findMany({
+        where,
         take: limit,
         skip: offset,
       }),
-      db.designer.count(),
+      db.designer.count({ where }),
     ]);
 
     const nextOffset = offset + limit;

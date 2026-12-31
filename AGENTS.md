@@ -54,6 +54,7 @@ src/modules/<name>/
 | `notes`         | Olfactive notes and note-based perfume discovery           |
 | `tags`          | Tag taxonomy                                               |
 | `decants`       | Decant sizes and pricing per perfume                       |
+| `supplies`      | Supply inventory, purchases, consumption, adjustments, and costs |
 | `banners`       | Home promotional banners                                   |
 | `vibes`         | Mood/vibe categories                                       |
 | `home`          | Home page data assembly                                    |

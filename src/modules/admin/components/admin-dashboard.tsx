@@ -5,7 +5,11 @@ import {
   Boxes,
   Clock3,
   DollarSign,
+  Package,
   ShoppingBag,
+  ShoppingCart,
+  TrendingUp,
+  Wallet,
 } from "lucide-react";
 import {
   ADMIN_DASHBOARD_LOW_STOCK_LIMIT,
@@ -13,6 +17,7 @@ import {
   ROUTES,
 } from "@/constants";
 import { formatPrice } from "@/modules/shared/utils";
+import type { SupplyMetrics } from "@/modules/supplies/types";
 import type { AdminOrderRow, AdminPerfumeRow } from "../types";
 import {
   getAdminDashboardSummary,
@@ -29,13 +34,15 @@ import { AdminSalesChart } from "./admin-sales-chart";
 interface AdminDashboardProps {
   orders: AdminOrderRow[];
   perfumes: AdminPerfumeRow[];
+  supplies?: SupplyMetrics;
 }
 
 export const AdminDashboard = ({
   orders,
   perfumes,
+  supplies,
 }: AdminDashboardProps): ReactElement => {
-  const summary = getAdminDashboardSummary(orders, perfumes);
+  const summary = getAdminDashboardSummary(orders, perfumes, supplies);
   const monthlySales = getAdminMonthlySales(orders);
   const statusSummary = getAdminOrderStatusSummary(orders);
   const recentOrders = orders.slice(0, ADMIN_DASHBOARD_RECENT_ORDERS_LIMIT);
@@ -68,6 +75,30 @@ export const AdminDashboard = ({
       value: summary.totalPerfumes.toLocaleString("es-VE"),
       detail: `${summary.lowStockPerfumes} con stock bajo`,
       icon: Boxes,
+    },
+    {
+      label: "Compras de insumos",
+      value: formatPrice(summary.supplyPurchases),
+      detail: "Salidas de caja por reposición",
+      icon: ShoppingCart,
+    },
+    {
+      label: "Insumos consumidos",
+      value: formatPrice(summary.supplyConsumed),
+      detail: "Costo asociado a las ventas",
+      icon: Package,
+    },
+    {
+      label: "Inventario de insumos",
+      value: formatPrice(summary.supplyInventoryValue),
+      detail: `${summary.lowStockSupplies} con stock bajo`,
+      icon: Wallet,
+    },
+    {
+      label: "Margen tras insumos",
+      value: formatPrice(summary.marginAfterSupplies),
+      detail: "Ventas menos insumos consumidos",
+      icon: TrendingUp,
     },
   ];
 

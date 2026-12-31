@@ -110,7 +110,13 @@ describe("Admin dashboard components", () => {
   });
 
   it("assembles the dashboard and its management links", () => {
-    render(<AdminDashboard orders={[order]} perfumes={[perfume]} />);
+    render(
+      <AdminDashboard
+        orders={[order]}
+        perfumes={[perfume]}
+        supplies={{ purchases: 50, consumed: 20, inventoryValue: 30, lowStock: 1 }}
+      />
+    );
 
     expect(
       screen.getByRole("heading", { name: "Resumen general" })
@@ -122,5 +128,7 @@ describe("Admin dashboard components", () => {
       screen.getByRole("link", { name: "Ver inventario" })
     ).toHaveAttribute("href", "/admin/perfumes");
     expect(screen.getByText("Pedidos totales")).toBeInTheDocument();
+    expect(screen.getByText("Margen tras insumos")).toBeInTheDocument();
+    expect(screen.getByText("80,00 US$")).toBeInTheDocument();
   });
 });

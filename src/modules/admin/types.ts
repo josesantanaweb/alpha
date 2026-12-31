@@ -6,6 +6,9 @@ import type {
   NoteStage,
   OrderStatus,
   PerfumeType,
+  SupplyCategory,
+  SupplyMovementType,
+  SupplyUnit,
 } from "@prisma/client";
 import {
   Boxes,
@@ -18,6 +21,7 @@ import {
   Layers3,
   LayoutDashboard,
   LogOut,
+  Package,
   ShoppingBag,
   Ticket,
   Truck,
@@ -46,6 +50,11 @@ export interface AdminDashboardSummary {
   pendingOrders: number;
   totalPerfumes: number;
   lowStockPerfumes: number;
+  supplyPurchases: number;
+  supplyConsumed: number;
+  supplyInventoryValue: number;
+  marginAfterSupplies: number;
+  lowStockSupplies: number;
 }
 
 export interface AdminMonthlySale {
@@ -115,6 +124,35 @@ export interface AdminDecantRow {
   perfumeName: string;
 }
 
+export interface AdminSupplyRow {
+  id: string;
+  name: string;
+  category: SupplyCategory;
+  unit: SupplyUnit;
+  stock: number;
+  minStock: number;
+  unitCost: number;
+  isActive: boolean;
+}
+
+export interface AdminSupplyMovementRow {
+  id: string;
+  supplyId: string;
+  type: SupplyMovementType;
+  quantity: number;
+  unitCost: number;
+  totalCost: number;
+  reason: string | null;
+  createdAt: string;
+  supply: { id: string; name: string; unit: SupplyUnit };
+  order: { id: string; contactName: string } | null;
+}
+
+export interface AdminOrderOption {
+  id: string;
+  contactName: string;
+}
+
 export interface SubmenuItem {
   label: string;
   icon: LucideIcon;
@@ -136,6 +174,7 @@ const MENU_ICONS = {
   accords: Layers3,
   notes: Flower2,
   decants: FlaskConical,
+  supplies: Package,
   orders: ShoppingBag,
   customers: Users,
   payments: CreditCard,
@@ -155,6 +194,11 @@ export const MENU: Item[] = [
     label: "Perfumes",
     icon: MENU_ICONS.perfumes,
     path: `${ROUTES.ADMIN}/perfumes`,
+  },
+  {
+    label: "Insumos",
+    icon: MENU_ICONS.supplies,
+    path: `${ROUTES.ADMIN}/supplies`,
   },
   {
     label: "Órdenes",
