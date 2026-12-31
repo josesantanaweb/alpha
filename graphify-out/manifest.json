@@ -18,9 +18,9 @@
     "semantic_hash": "3ea725724bc8ebe483c9f13d6aa1124f"
   },
   "docs/aura-api.json": {
-    "mtime": 1798735300.302698,
-    "seen": 1798735675.23746,
-    "ast_hash": "0e0bf9905e014c0828fa08e3bb4e7cec",
+    "mtime": 1798743605.3064334,
+    "seen": 1798745812.498525,
+    "ast_hash": "96a742794d9f80ff58be8480633dc5f1",
     "semantic_hash": ""
   },
   "eslint.config.mjs": {
@@ -2022,9 +2022,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798738795.3761446,
-    "seen": 1798739017.122947,
-    "ast_hash": "009f03d19ad2450bf685597ef70739e0",
+    "mtime": 1798746347.7830257,
+    "seen": 1798746548.151296,
+    "ast_hash": "d6aa3d00cf4f02cc37cd0abbb937ccde",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -2058,15 +2058,15 @@
     "semantic_hash": ""
   },
   "docs/business-rules.md": {
-    "mtime": 1798738795.363234,
-    "seen": 1798739017.123119,
-    "ast_hash": "59554f2be55fee6df68121b6ade50184",
+    "mtime": 1798746347.7857985,
+    "seen": 1798746548.151455,
+    "ast_hash": "c816e491ae7be50a0e7d2f3bf62c153f",
     "semantic_hash": ""
   },
   "docs/overview.md": {
-    "mtime": 1798733471.62655,
-    "seen": 1798733699.932791,
-    "ast_hash": "3ea065f1319db6dd6bf360361755486e",
+    "mtime": 1798743605.2256236,
+    "seen": 1798745812.526263,
+    "ast_hash": "1c5708f54ecf5916c182fd91597ae647",
     "semantic_hash": ""
   },
   "public/icons/apple-touch-icon.png": {
@@ -2538,9 +2538,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/database.ts": {
-    "mtime": 1798735264.6414485,
-    "seen": 1798735675.2657971,
-    "ast_hash": "5fa9c53b051ed84f4a561dde46f9dd8b",
+    "mtime": 1798743546.6866078,
+    "seen": 1798745812.525255,
+    "ast_hash": "0584688edcfa77a4c72511f199530fee",
     "semantic_hash": ""
   },
   "tests/e2e/registration.spec.ts": {
@@ -2604,9 +2604,9 @@
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/checkbox.tsx": {
-    "mtime": 1797879275.5318327,
-    "seen": 1797879424.864096,
-    "ast_hash": "36e0a0c0059491335be6156823c65f53",
+    "mtime": 1798743830.8369977,
+    "seen": 1798745812.522269,
+    "ast_hash": "68ade548060589af561401c7b78f7add",
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/select.tsx": {
@@ -3384,9 +3384,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-resource-delete-modal.tsx": {
-    "mtime": 1798314296.6743784,
-    "seen": 1798314813.719899,
-    "ast_hash": "78a2c800ed0a5d7e403c1676ed9e7451",
+    "mtime": 1798742431.8711462,
+    "seen": 1798742682.7818801,
+    "ast_hash": "309bbbcaf9b8794254e6b56220be10e4",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-resource-manager.tsx": {
@@ -4248,27 +4248,27 @@
     "semantic_hash": ""
   },
   "src/app/api/supplies/route.ts": {
-    "mtime": 1798675838.230318,
-    "seen": 1798676599.8007438,
-    "ast_hash": "2c01c7531d4f7bad228d39f6f39fe9eb",
+    "mtime": 1798743604.9191582,
+    "seen": 1798745812.503145,
+    "ast_hash": "a4a9b23fdca3118535e1b192f3b21a21",
     "semantic_hash": ""
   },
   "src/lib/api/supplies.ts": {
-    "mtime": 1798675869.639195,
-    "seen": 1798676599.802443,
-    "ast_hash": "aeb1192115901468a3f0707eb7f5657c",
+    "mtime": 1798743148.1283755,
+    "seen": 1798745812.504837,
+    "ast_hash": "25df98ff97054abdfb97b00837b73781",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supplies-manager.test.tsx": {
-    "mtime": 1798733488.7053359,
-    "seen": 1798733699.9115598,
-    "ast_hash": "7589600740214e0312205a13d8ea0b44",
+    "mtime": 1798746312.0253317,
+    "seen": 1798746548.131584,
+    "ast_hash": "be337c3be39c3c2a0f9589a48a5face5",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supplies-manager.tsx": {
-    "mtime": 1798733488.6892438,
-    "seen": 1798733699.911561,
-    "ast_hash": "e05062080d61ffa81b362118cff62138",
+    "mtime": 1798746251.214078,
+    "seen": 1798746548.131586,
+    "ast_hash": "f904eaa40deeb9d0e1a988f50c501145",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supply-form-modal.tsx": {
@@ -4296,27 +4296,27 @@
     "semantic_hash": ""
   },
   "src/modules/supplies/actions.test.ts": {
-    "mtime": 1798735236.8362517,
-    "seen": 1798735675.263631,
-    "ast_hash": "8fef44474d0876c284bd03e6baf9b4cb",
+    "mtime": 1798743604.781189,
+    "seen": 1798745812.524296,
+    "ast_hash": "30df46f701f95903d6e1f19f0177a8b3",
     "semantic_hash": ""
   },
   "src/modules/supplies/actions.ts": {
-    "mtime": 1798735299.7351704,
-    "seen": 1798735675.263635,
-    "ast_hash": "9a41811376fb18776097eeba045aa767",
+    "mtime": 1798743604.743004,
+    "seen": 1798745812.524297,
+    "ast_hash": "2eed0f9eecd958d4b9a25f7f2b796b9d",
     "semantic_hash": ""
   },
   "src/modules/supplies/schema.ts": {
-    "mtime": 1798738809.9320583,
-    "seen": 1798739017.121176,
-    "ast_hash": "3bb02505c8149d287b944227178ef358",
+    "mtime": 1798743083.721586,
+    "seen": 1798745812.524416,
+    "ast_hash": "9f431a842ae4ac2636e695fcfd99ca1c",
     "semantic_hash": ""
   },
   "src/modules/supplies/types.ts": {
-    "mtime": 1798675753.027353,
-    "seen": 1798676599.8240461,
-    "ast_hash": "413df9aeaebd4fafb76128cecf848ddf",
+    "mtime": 1798746075.0590496,
+    "seen": 1798746548.1494489,
+    "ast_hash": "86576be3f2c048785b2e3cfbc801d2b0",
     "semantic_hash": ""
   },
   "public/images/notes/akigalawood.png": {
@@ -4518,9 +4518,9 @@
     "semantic_hash": ""
   },
   "src/constants/supplies.ts": {
-    "mtime": 1798738795.3019018,
-    "seen": 1798739017.097894,
-    "ast_hash": "422719140bef8493de54dc839ac4208f",
+    "mtime": 1798743067.516716,
+    "seen": 1798745812.504003,
+    "ast_hash": "fb88c77c4d432eeef6b27b392c18e1cd",
     "semantic_hash": ""
   },
   "src/modules/supplies/components/index.ts": {
@@ -4554,9 +4554,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/supply-images.spec.ts": {
-    "mtime": 1798735300.0039196,
-    "seen": 1798735675.266099,
-    "ast_hash": "6518337fedfe39a9e3fe2e392270c7be",
+    "mtime": 1798746329.4670627,
+    "seen": 1798746548.150502,
+    "ast_hash": "3d825621705a6f74619f5680b4b1d227",
     "semantic_hash": ""
   },
   "src/modules/supplies/utils/calculate-purchase-unit-cost.test.ts": {
@@ -4605,6 +4605,36 @@
     "mtime": 1798738895.3164756,
     "seen": 1798739017.125967,
     "ast_hash": "97b0ea8ce225d86e3ce70c7c58b2019e",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/envases-negros-de-alta-gama-5ml.png": {
+    "mtime": 1798738999.0271769,
+    "seen": 1798741058.323891,
+    "ast_hash": "1756e72d2e7f143b68a5de6d8cea43f5",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/jeringas-de-plastico-12-uds.png": {
+    "mtime": 1798740411.7969208,
+    "seen": 1798741058.3239412,
+    "ast_hash": "52dd21d6047646f51387892f2640e14c",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/pegatinas-de-tinta-blanca-personalizadas-1-8-pulg.png": {
+    "mtime": 1798741321.501205,
+    "seen": 1798741649.219126,
+    "ast_hash": "022e319520a44065c4aadaf4989cd3ae",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/bolsa-de-lamina-holografica.png": {
+    "mtime": 1798741867.3810658,
+    "seen": 1798742682.802433,
+    "ast_hash": "4378370c6bcba85474efdd09733bbc7d",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/envases-negros-de-alta-gama-30ml.png": {
+    "mtime": 1798742729.3482878,
+    "seen": 1798745812.529506,
+    "ast_hash": "8c7760592eebe95c08ba6b9789e5ef84",
     "semantic_hash": ""
   }
 }

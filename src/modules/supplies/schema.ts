@@ -1,6 +1,9 @@
 import { SupplyCategory, SupplyMovementType, SupplyUnit } from "@prisma/client";
 import { z } from "zod";
-import { SUPPLY_DEFAULT_MIN_STOCK } from "@/constants";
+import {
+  SUPPLY_BULK_DELETE_LIMIT,
+  SUPPLY_DEFAULT_MIN_STOCK,
+} from "@/constants";
 
 export const CreateSupplySchema = z.object({
   name: z
@@ -27,6 +30,14 @@ export const CreateSupplySchema = z.object({
 
 export const UpdateSupplySchema = CreateSupplySchema.partial().extend({
   id: z.string().uuid("ID inválido"),
+});
+
+export const DeleteSuppliesSchema = z.object({
+  ids: z
+    .array(z.string().uuid("ID de insumo inválido"))
+    .min(1, "Selecciona al menos un insumo")
+    .max(SUPPLY_BULK_DELETE_LIMIT, "El lote supera el límite permitido")
+    .refine((ids) => new Set(ids).size === ids.length, "Hay IDs duplicados"),
 });
 
 export const SupplyMovementSchema = z

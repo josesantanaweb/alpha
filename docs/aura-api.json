@@ -2380,6 +2380,38 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Delete Supplies",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [\n    \"{{SUPPLY_ID}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/supplies",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["supplies"]
+            }
+          },
+          "response": []
         }
       ]
     },

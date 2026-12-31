@@ -143,7 +143,7 @@ Propuesta pendiente de implementación. No existe todavía el módulo, modelo ni
 ## 10. Inventario de insumos
 
 - `Supply` define nombre único, categoría, unidad, stock, stock mínimo, costo unitario y activación. El stock mínimo predeterminado para nuevos insumos es 1.
-- Categorías: `DECANT_BOTTLE`, `GLOVES`, `SYRINGE`, `BOX`, `BAG`, `OTHER`.
+- Categorías: `DECANT_BOTTLE`, `GLOVES`, `SYRINGE`, `BOX`, `BAG`, `STICKERS` (Pegatinas), `OTHER`.
 - Unidades: `UNIT`, `PAIR`, `ML`.
 - `PURCHASE` suma stock y recalcula el costo promedio ponderado. El formulario recibe cantidad del paquete y costo total; el servidor deriva `unitCost = totalCost / quantity` sin redondear antes el total pagado. Se conserva compatibilidad con `unitCost` directo.
 - Crear y editar insumos no permite modificar manualmente el costo unitario: un insumo nuevo inicia en 0, la edición conserva el promedio y las compras lo actualizan.
@@ -151,7 +151,7 @@ Propuesta pendiente de implementación. No existe todavía el módulo, modelo ni
 - `RETURN` repone stock y valora la devolución al costo vigente.
 - `ADJUSTMENT` interpreta `quantity` como el stock final y guarda la diferencia, que puede ser negativa.
 - Las métricas incluyen compras, consumo neto de devoluciones, valor del inventario e insumos en o bajo su mínimo.
-- Un insumo con movimientos no se elimina: se desactiva para conservar trazabilidad.
+- La tabla muestra IDs con la tipografía administrativa común, filtros por categoría, estado y stock (agotado, bajo o disponible), selección individual/global y eliminación simple o por lote mediante confirmación. Si un insumo activo tiene movimientos, primero debe desactivarse. Los inactivos se pueden borrar definitivamente: la transacción elimina sus movimientos y después los insumos; el diálogo advierte esta pérdida de historial. Un lote con un activo histórico se rechaza completo.
 - Cada insumo puede tener una imagen personalizada. Al crearlo sin imagen, se guarda `/images/supplies/<slug>.png`; por ejemplo, `Envase de 10ml` usa `envase-de-10ml.png`.
 - Inventario y calculadora muestran la miniatura. Si el archivo no existe, presentan un icono de respaldo con el nombre accesible del insumo.
 

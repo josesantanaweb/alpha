@@ -14,6 +14,7 @@ import type { ApiResult } from "@/modules/shared/types";
 interface AdminResourceDeleteModalProps {
   name: string;
   resourceLabel: string;
+  warning?: string;
   onClose: () => void;
   onDeleted: () => void;
   deleteItem: () => Promise<ApiResult<null>>;
@@ -22,6 +23,7 @@ interface AdminResourceDeleteModalProps {
 export const AdminResourceDeleteModal = ({
   name,
   resourceLabel,
+  warning,
   onClose,
   onDeleted,
   deleteItem,
@@ -100,6 +102,11 @@ export const AdminResourceDeleteModal = ({
           <p className="text-foreground text-sm">
             ¿Deseas eliminar <strong>{name}</strong>?
           </p>
+          {warning && (
+            <p className="bg-error/10 text-error mt-4 rounded-lg px-4 py-3 text-xs">
+              {warning}
+            </p>
+          )}
           {error && (
             <p
               role="alert"

@@ -6,6 +6,7 @@ import { db, isPrismaError } from "@/lib/db";
 import type { ApiResult } from "@/modules/shared/types";
 import {
   CreateSupplySchema,
+  DeleteSuppliesSchema,
   SupplyMovementSchema,
   UpdateSupplySchema,
 } from "./schema";
@@ -306,18 +307,33 @@ export async function registerMovement(
 
 export async function remove(id: string): Promise<ApiResult<null>> {
   try {
+    const supply = await db.supply.findUnique({
+      where: { id },
+      select: { isActive: true },
+    });
+    if (!supply) {
+      return { success: false, status: 404, message: "Insumo no encontrado." };
+    }
+
     const movements = await db.supplyMovement.count({
       where: { supplyId: id },
     });
-    if (movements > 0) {
+    if (supply.isActive && movements > 0) {
       return {
         success: false,
         status: 409,
-        message: "Desactiva el insumo para conservar su historial.",
+        message:
+          "Desactiva el insumo antes de eliminarlo junto con su historial.",
       };
     }
 
-    await db.supply.delete({ where: { id } });
+    await db.$transaction(async (tx) => {
+      if (movements > 0) {
+        await tx.supplyMovement.deleteMany({ where: { supplyId: id } });
+      }
+      await tx.supply.delete({ where: { id } });
+    });
+
     revalidateSupplies();
     return { success: true, status: 200, data: null };
   } catch (error: unknown) {
@@ -330,6 +346,72 @@ export async function remove(id: string): Promise<ApiResult<null>> {
       status: 500,
       message:
         error instanceof Error ? error.message : "Error interno del servidor.",
+    };
+  }
+}
+
+export async function removeMany(ids: string[]): Promise<ApiResult<null>> {
+  const parsed = DeleteSuppliesSchema.safeParse({ ids });
+  if (!parsed.success) {
+    return {
+      success: false,
+      status: 400,
+      message: "Revisa los insumos seleccionados.",
+      errors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  try {
+    const supplies = await db.supply.findMany({
+      where: { id: { in: ids } },
+      select: {
+        id: true,
+        name: true,
+        isActive: true,
+        _count: { select: { movements: true } },
+      },
+    });
+
+    if (supplies.length !== ids.length) {
+      return {
+        success: false,
+        status: 404,
+        message: "Uno o más insumos no existen.",
+      };
+    }
+
+    const blocked = supplies.filter(
+      (supply) => supply.isActive && supply._count.movements > 0
+    );
+    if (blocked.length > 0) {
+      return {
+        success: false,
+        status: 409,
+        message: `Desactiva los insumos con historial antes de eliminarlos: ${blocked
+          .map((supply) => supply.name)
+          .join(", ")}.`,
+      };
+    }
+
+    await db.$transaction(async (tx) => {
+      await tx.supplyMovement.deleteMany({
+        where: { supplyId: { in: ids } },
+      });
+      await tx.supply.deleteMany({ where: { id: { in: ids } } });
+    });
+
+    revalidateSupplies();
+    return {
+      success: true,
+      status: 200,
+      data: null,
+      message: "Insumos eliminados correctamente.",
+    };
+  } catch {
+    return {
+      success: false,
+      status: 500,
+      message: "No pudimos eliminar los insumos seleccionados.",
     };
   }
 }

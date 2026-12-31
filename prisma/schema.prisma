@@ -365,6 +365,7 @@ enum SupplyCategory {
   SYRINGE
   BOX
   BAG
+  STICKERS
   OTHER
 }
 

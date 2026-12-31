@@ -7,7 +7,12 @@ import type {
 } from "@/modules/supplies/schema";
 import type { SupplyMovementWithRelations } from "@/modules/supplies/types";
 import { getAuthHeaders } from "./auth-headers";
-import { createResource, deleteResource, updateResource } from "./crud";
+import {
+  createResource,
+  deleteResource,
+  deleteResources,
+  updateResource,
+} from "./crud";
 
 export function createSupply(data: unknown, token?: string) {
   return createResource<Supply>(
@@ -37,6 +42,15 @@ export function deleteSupply(id: string, token?: string) {
     API_ROUTES.SUPPLIES,
     id,
     "No pudimos eliminar el insumo.",
+    token
+  );
+}
+
+export function deleteSupplies(ids: string[], token?: string) {
+  return deleteResources(
+    API_ROUTES.SUPPLIES,
+    ids,
+    "No pudimos eliminar los insumos seleccionados.",
     token
   );
 }

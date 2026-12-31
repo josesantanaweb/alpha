@@ -4,11 +4,17 @@ import {
   create as createSupply,
   getMetrics,
   registerMovement,
+  remove,
+  removeMany,
 } from "./actions";
 
 const {
+  countMovementsMock,
   createMovementMock,
   createSupplyMock,
+  deleteManyMovementsMock,
+  deleteManySuppliesMock,
+  deleteSupplyMock,
   findManySupplyMock,
   findUniqueSupplyMock,
   groupByMock,
@@ -16,8 +22,12 @@ const {
   transactionMock,
   updateSupplyMock,
 } = vi.hoisted(() => ({
+  countMovementsMock: vi.fn(),
   createMovementMock: vi.fn(),
   createSupplyMock: vi.fn(),
+  deleteManyMovementsMock: vi.fn(),
+  deleteManySuppliesMock: vi.fn(),
+  deleteSupplyMock: vi.fn(),
   findManySupplyMock: vi.fn(),
   findUniqueSupplyMock: vi.fn(),
   groupByMock: vi.fn(),
@@ -33,10 +43,15 @@ vi.mock("@/lib/db", () => ({
     $transaction: transactionMock,
     supply: {
       create: createSupplyMock,
+      delete: deleteSupplyMock,
+      deleteMany: deleteManySuppliesMock,
       findMany: findManySupplyMock,
+      findUnique: findUniqueSupplyMock,
       update: updateSupplyMock,
     },
     supplyMovement: {
+      count: countMovementsMock,
+      deleteMany: deleteManyMovementsMock,
       groupBy: groupByMock,
     },
   },
@@ -221,6 +236,123 @@ describe("Supply images", () => {
 
     expect(createSupplyMock).toHaveBeenCalledWith({
       data: expect.objectContaining({ image }),
+    });
+  });
+});
+
+describe("Supply deletion", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    findUniqueSupplyMock.mockResolvedValue({ isActive: true });
+    countMovementsMock.mockResolvedValue(0);
+    transactionMock.mockImplementation((callback) =>
+      callback({
+        supply: { delete: deleteSupplyMock },
+        supplyMovement: { deleteMany: deleteManyMovementsMock },
+      })
+    );
+  });
+
+  it("deletes a supply without movements", async () => {
+    const result = await remove(supply.id);
+
+    expect(result.success).toBe(true);
+    expect(deleteManyMovementsMock).not.toHaveBeenCalled();
+    expect(deleteSupplyMock).toHaveBeenCalledWith({ where: { id: supply.id } });
+  });
+
+  it("requires deactivation before deleting an active supply with history", async () => {
+    countMovementsMock.mockResolvedValue(1);
+
+    const result = await remove(supply.id);
+
+    expect(result).toMatchObject({ success: false, status: 409 });
+    expect(transactionMock).not.toHaveBeenCalled();
+  });
+
+  it("deletes an inactive supply and its history in one transaction", async () => {
+    findUniqueSupplyMock.mockResolvedValue({ isActive: false });
+    countMovementsMock.mockResolvedValue(1);
+
+    const result = await remove(supply.id);
+
+    expect(result.success).toBe(true);
+    expect(deleteManyMovementsMock).toHaveBeenCalledWith({
+      where: { supplyId: supply.id },
+    });
+    expect(deleteSupplyMock).toHaveBeenCalledWith({ where: { id: supply.id } });
+  });
+});
+
+describe("Supply bulk deletion", () => {
+  const ids = [
+    "11111111-1111-4111-8111-111111111111",
+    "22222222-2222-4222-8222-222222222222",
+  ];
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    transactionMock.mockImplementation((callback) =>
+      callback({
+        supply: { deleteMany: deleteManySuppliesMock },
+        supplyMovement: { deleteMany: deleteManyMovementsMock },
+      })
+    );
+  });
+
+  it("rejects an empty selection", async () => {
+    const result = await removeMany([]);
+
+    expect(result.status).toBe(400);
+    expect(findManySupplyMock).not.toHaveBeenCalled();
+  });
+
+  it("blocks the batch when an active supply has history", async () => {
+    findManySupplyMock.mockResolvedValue([
+      {
+        id: ids[0],
+        name: "Envase activo",
+        isActive: true,
+        _count: { movements: 1 },
+      },
+      {
+        id: ids[1],
+        name: "Envase inactivo",
+        isActive: false,
+        _count: { movements: 0 },
+      },
+    ]);
+
+    const result = await removeMany(ids);
+
+    expect(result).toMatchObject({ success: false, status: 409 });
+    expect(transactionMock).not.toHaveBeenCalled();
+  });
+
+  it("deletes the selected supplies and their history atomically", async () => {
+    findManySupplyMock.mockResolvedValue([
+      {
+        id: ids[0],
+        name: "Envase A",
+        isActive: false,
+        _count: { movements: 1 },
+      },
+      {
+        id: ids[1],
+        name: "Envase B",
+        isActive: true,
+        _count: { movements: 0 },
+      },
+    ]);
+
+    const result = await removeMany(ids);
+
+    expect(result.success).toBe(true);
+    expect(deleteManyMovementsMock).toHaveBeenCalledWith({
+      where: { supplyId: { in: ids } },
+    });
+    expect(deleteManySuppliesMock).toHaveBeenCalledWith({
+      where: { id: { in: ids } },
     });
   });
 });

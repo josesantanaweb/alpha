@@ -95,10 +95,71 @@ export async function getCatalogPrices(
   };
 }
 
+export async function createInactiveSupplyWithHistory() {
+  const supply = await createTestSupply();
+  return getDatabase().supply.update({
+    where: { id: supply.id },
+    data: {
+      isActive: false,
+      stock: 6,
+      unitCost: 1.17,
+      movements: {
+        create: {
+          type: "PURCHASE",
+          quantity: 6,
+          unitCost: 1.17,
+          totalCost: 7,
+        },
+      },
+    },
+  });
+}
+
+export async function createBulkTestSupplies() {
+  const db = getDatabase();
+  return Promise.all([
+    db.supply.create({
+      data: {
+        name: "Vial lote A",
+        category: "DECANT_BOTTLE",
+        unit: "UNIT",
+        unitCost: 0.5,
+        stock: 10,
+      },
+    }),
+    db.supply.create({
+      data: {
+        name: "Vial lote B",
+        category: "DECANT_BOTTLE",
+        unit: "UNIT",
+        unitCost: 1.17,
+        stock: 6,
+        isActive: false,
+        movements: {
+          create: {
+            type: "PURCHASE",
+            quantity: 6,
+            unitCost: 1.17,
+            totalCost: 7,
+          },
+        },
+      },
+    }),
+  ]);
+}
+
+export async function getSupplyCount() {
+  return getDatabase().supply.count();
+}
+
+export async function getSupplyMovementCount(supplyId: string) {
+  return getDatabase().supplyMovement.count({ where: { supplyId } });
+}
+
 export async function findSupplyByName(name: string) {
   return getDatabase().supply.findUnique({
     where: { name },
-    select: { id: true, name: true, image: true },
+    select: { id: true, name: true, image: true, category: true },
   });
 }
 

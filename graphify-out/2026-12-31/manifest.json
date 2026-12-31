@@ -18,9 +18,9 @@
     "semantic_hash": "3ea725724bc8ebe483c9f13d6aa1124f"
   },
   "docs/aura-api.json": {
-    "mtime": 1798735300.302698,
-    "seen": 1798735675.23746,
-    "ast_hash": "0e0bf9905e014c0828fa08e3bb4e7cec",
+    "mtime": 1798743605.3064334,
+    "seen": 1798745812.498525,
+    "ast_hash": "96a742794d9f80ff58be8480633dc5f1",
     "semantic_hash": ""
   },
   "eslint.config.mjs": {
@@ -2022,9 +2022,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798736634.6335537,
-    "seen": 1798736938.701459,
-    "ast_hash": "06d4b6a173303c8e50353edff9d9f81d",
+    "mtime": 1798743588.0253427,
+    "seen": 1798745812.52612,
+    "ast_hash": "89833a067bb6e1712aea380f7690133d",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -2058,15 +2058,15 @@
     "semantic_hash": ""
   },
   "docs/business-rules.md": {
-    "mtime": 1798736634.6448328,
-    "seen": 1798736938.701605,
-    "ast_hash": "179c11e8c4a08ec63a38fbebebfb83df",
+    "mtime": 1798743588.0300162,
+    "seen": 1798745812.526262,
+    "ast_hash": "67a885885be666992681df7086096772",
     "semantic_hash": ""
   },
   "docs/overview.md": {
-    "mtime": 1798733471.62655,
-    "seen": 1798733699.932791,
-    "ast_hash": "3ea065f1319db6dd6bf360361755486e",
+    "mtime": 1798743605.2256236,
+    "seen": 1798745812.526263,
+    "ast_hash": "1c5708f54ecf5916c182fd91597ae647",
     "semantic_hash": ""
   },
   "public/icons/apple-touch-icon.png": {
@@ -2538,9 +2538,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/database.ts": {
-    "mtime": 1798735264.6414485,
-    "seen": 1798735675.2657971,
-    "ast_hash": "5fa9c53b051ed84f4a561dde46f9dd8b",
+    "mtime": 1798743546.6866078,
+    "seen": 1798745812.525255,
+    "ast_hash": "0584688edcfa77a4c72511f199530fee",
     "semantic_hash": ""
   },
   "tests/e2e/registration.spec.ts": {
@@ -2604,9 +2604,9 @@
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/checkbox.tsx": {
-    "mtime": 1797879275.5318327,
-    "seen": 1797879424.864096,
-    "ast_hash": "36e0a0c0059491335be6156823c65f53",
+    "mtime": 1798743830.8369977,
+    "seen": 1798745812.522269,
+    "ast_hash": "68ade548060589af561401c7b78f7add",
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/select.tsx": {
@@ -3384,9 +3384,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-resource-delete-modal.tsx": {
-    "mtime": 1798314296.6743784,
-    "seen": 1798314813.719899,
-    "ast_hash": "78a2c800ed0a5d7e403c1676ed9e7451",
+    "mtime": 1798742431.8711462,
+    "seen": 1798742682.7818801,
+    "ast_hash": "309bbbcaf9b8794254e6b56220be10e4",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-resource-manager.tsx": {
@@ -4248,33 +4248,33 @@
     "semantic_hash": ""
   },
   "src/app/api/supplies/route.ts": {
-    "mtime": 1798675838.230318,
-    "seen": 1798676599.8007438,
-    "ast_hash": "2c01c7531d4f7bad228d39f6f39fe9eb",
+    "mtime": 1798743604.9191582,
+    "seen": 1798745812.503145,
+    "ast_hash": "a4a9b23fdca3118535e1b192f3b21a21",
     "semantic_hash": ""
   },
   "src/lib/api/supplies.ts": {
-    "mtime": 1798675869.639195,
-    "seen": 1798676599.802443,
-    "ast_hash": "aeb1192115901468a3f0707eb7f5657c",
+    "mtime": 1798743148.1283755,
+    "seen": 1798745812.504837,
+    "ast_hash": "25df98ff97054abdfb97b00837b73781",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supplies-manager.test.tsx": {
-    "mtime": 1798733488.7053359,
-    "seen": 1798733699.9115598,
-    "ast_hash": "7589600740214e0312205a13d8ea0b44",
+    "mtime": 1798743604.8767347,
+    "seen": 1798745812.5083818,
+    "ast_hash": "8ad82c6734eaa1adb7ebdb9e821c5ffc",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supplies-manager.tsx": {
-    "mtime": 1798733488.6892438,
-    "seen": 1798733699.911561,
-    "ast_hash": "e05062080d61ffa81b362118cff62138",
+    "mtime": 1798743604.8557968,
+    "seen": 1798745812.508383,
+    "ast_hash": "ceed47b5924d1aa9a1f365b94cd1fdee",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supply-form-modal.tsx": {
-    "mtime": 1798738457.0170956,
-    "seen": 1798738681.48903,
-    "ast_hash": "1f06ee7d88825a3ca1c313408ce798d2",
+    "mtime": 1798738861.4781556,
+    "seen": 1798739017.102926,
+    "ast_hash": "2878884c8acbb3250c6fd36b6432ad11",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supply-history-modal.tsx": {
@@ -4296,27 +4296,27 @@
     "semantic_hash": ""
   },
   "src/modules/supplies/actions.test.ts": {
-    "mtime": 1798735236.8362517,
-    "seen": 1798735675.263631,
-    "ast_hash": "8fef44474d0876c284bd03e6baf9b4cb",
+    "mtime": 1798743604.781189,
+    "seen": 1798745812.524296,
+    "ast_hash": "30df46f701f95903d6e1f19f0177a8b3",
     "semantic_hash": ""
   },
   "src/modules/supplies/actions.ts": {
-    "mtime": 1798735299.7351704,
-    "seen": 1798735675.263635,
-    "ast_hash": "9a41811376fb18776097eeba045aa767",
+    "mtime": 1798743604.743004,
+    "seen": 1798745812.524297,
+    "ast_hash": "2eed0f9eecd958d4b9a25f7f2b796b9d",
     "semantic_hash": ""
   },
   "src/modules/supplies/schema.ts": {
-    "mtime": 1798735163.6710122,
-    "seen": 1798735675.263754,
-    "ast_hash": "01007d142ba6d1449ea0d7a7ce0c9088",
+    "mtime": 1798743083.721586,
+    "seen": 1798745812.524416,
+    "ast_hash": "9f431a842ae4ac2636e695fcfd99ca1c",
     "semantic_hash": ""
   },
   "src/modules/supplies/types.ts": {
-    "mtime": 1798675753.027353,
-    "seen": 1798676599.8240461,
-    "ast_hash": "413df9aeaebd4fafb76128cecf848ddf",
+    "mtime": 1798741429.9056523,
+    "seen": 1798741649.2140238,
+    "ast_hash": "a7ccbe2379af7c68fb44e5c87fdca813",
     "semantic_hash": ""
   },
   "public/images/notes/akigalawood.png": {
@@ -4518,9 +4518,9 @@
     "semantic_hash": ""
   },
   "src/constants/supplies.ts": {
-    "mtime": 1798733216.9005742,
-    "seen": 1798733699.906996,
-    "ast_hash": "44791332b6200691f21ef5a74561d271",
+    "mtime": 1798743067.516716,
+    "seen": 1798745812.504003,
+    "ast_hash": "fb88c77c4d432eeef6b27b392c18e1cd",
     "semantic_hash": ""
   },
   "src/modules/supplies/components/index.ts": {
@@ -4554,9 +4554,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/supply-images.spec.ts": {
-    "mtime": 1798735300.0039196,
-    "seen": 1798735675.266099,
-    "ast_hash": "6518337fedfe39a9e3fe2e392270c7be",
+    "mtime": 1798743914.9920027,
+    "seen": 1798745812.525357,
+    "ast_hash": "d025aa08ae8ee93d9e2a5e20df5d1902",
     "semantic_hash": ""
   },
   "src/modules/supplies/utils/calculate-purchase-unit-cost.test.ts": {
@@ -4578,9 +4578,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supply-form-modal.test.tsx": {
-    "mtime": 1798738536.976712,
-    "seen": 1798738681.489028,
-    "ast_hash": "6877cd879b7efe2bd387723c595f5e9d",
+    "mtime": 1798738823.7952878,
+    "seen": 1798739017.102925,
+    "ast_hash": "42d0fe7393a7ac3bd24409781a8b5c31",
     "semantic_hash": ""
   },
   "public/images/supplies/bolsas-de-terciopelo-con-cordon.png": {
@@ -4599,6 +4599,42 @@
     "mtime": 1798738565.011775,
     "seen": 1798738681.511372,
     "ast_hash": "83659ca669915ac73445ac149c01a88d",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/envases-negros-de-alta-gama-10ml.png": {
+    "mtime": 1798738895.3164756,
+    "seen": 1798739017.125967,
+    "ast_hash": "97b0ea8ce225d86e3ce70c7c58b2019e",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/envases-negros-de-alta-gama-5ml.png": {
+    "mtime": 1798738999.0271769,
+    "seen": 1798741058.323891,
+    "ast_hash": "1756e72d2e7f143b68a5de6d8cea43f5",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/jeringas-de-plastico-12-uds.png": {
+    "mtime": 1798740411.7969208,
+    "seen": 1798741058.3239412,
+    "ast_hash": "52dd21d6047646f51387892f2640e14c",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/pegatinas-de-tinta-blanca-personalizadas-1-8-pulg.png": {
+    "mtime": 1798741321.501205,
+    "seen": 1798741649.219126,
+    "ast_hash": "022e319520a44065c4aadaf4989cd3ae",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/bolsa-de-lamina-holografica.png": {
+    "mtime": 1798741867.3810658,
+    "seen": 1798742682.802433,
+    "ast_hash": "4378370c6bcba85474efdd09733bbc7d",
+    "semantic_hash": ""
+  },
+  "public/images/supplies/envases-negros-de-alta-gama-30ml.png": {
+    "mtime": 1798742729.3482878,
+    "seen": 1798745812.529506,
+    "ast_hash": "8c7760592eebe95c08ba6b9789e5ef84",
     "semantic_hash": ""
   }
 }

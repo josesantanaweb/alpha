@@ -156,7 +156,7 @@ Cliente
 - `PaymentMethod`: `MOBILE_PAYMENT`, `BINANCE`, `ZINLI`, `CASH`.
 - `Role`: `USER`, `ADMIN`.
 - `DiscountType`: `PERCENTAGE`, `FIXED`.
-- `SupplyCategory`: `DECANT_BOTTLE`, `GLOVES`, `SYRINGE`, `BOX`, `BAG`, `OTHER`.
+- `SupplyCategory`: `DECANT_BOTTLE`, `GLOVES`, `SYRINGE`, `BOX`, `BAG`, `STICKERS`, `OTHER`.
 - `SupplyUnit`: `UNIT`, `PAIR`, `ML`.
 - `SupplyMovementType`: `PURCHASE`, `CONSUMPTION`, `ADJUSTMENT`, `RETURN`.
 
@@ -184,7 +184,7 @@ La colección `docs/aura-api.json` usa `{{URL_BACKEND}}`; su valor debe incluir 
 | Órdenes            | `GET/POST /orders` y `GET /orders/[id]` con Bearer; cada usuario solo consulta sus órdenes                                    |
 | Cupones            | `POST /coupons/validate` público; `GET/POST /coupons` y `GET/PUT/DELETE /coupons/[id]` con ADMIN                              |
 | Reseñas            | `GET/POST /reviews`, `PUT/DELETE /reviews/[id]`, `POST /reviews/[id]/vote`; las mutaciones requieren Bearer                   |
-| Insumos            | `GET/POST /supplies`, `PUT/DELETE /supplies/[id]`, `GET/POST /supplies/[id]/movements` con ADMIN                              |
+| Insumos            | `GET/POST/DELETE /supplies`, `PUT/DELETE /supplies/[id]`, `GET/POST /supplies/[id]/movements` con ADMIN                       |
 | Calculadora        | `POST /pricing-calculator/apply` con ADMIN para actualizar precios seleccionados                                              |
 | Uploads            | `POST /uploads` con ADMIN, campos `images` y `prefix` opcional                                                                |
 | Push               | `POST /push/subscribe` y `DELETE /push/unsubscribe` con Bearer                                                                |

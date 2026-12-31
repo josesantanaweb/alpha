@@ -35,7 +35,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
       <span
         aria-hidden="true"
         className={cn(
-          "flex h-5 w-5 items-center justify-center rounded-sm border transition-colors",
+          "pointer-events-none flex h-5 w-5 items-center justify-center rounded-sm border transition-colors",
           checked || indeterminate
             ? "text-stroke bg-white"
             : "bg-surface border-stroke",

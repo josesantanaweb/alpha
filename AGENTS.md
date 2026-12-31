@@ -316,7 +316,8 @@ Order creation validates current prices and stock, then uses a Prisma transactio
 - Movements support `PURCHASE`, `CONSUMPTION`, `ADJUSTMENT`, and `RETURN` with transactional stock updates.
 - Purchases accept package quantity + exact `totalCost`; derive `unitCost = totalCost / quantity` before weighted-average costing. Legacy `unitCost` input remains supported. Consumption validates available stock.
 - Supply create/edit forms do not edit unit cost manually: new supplies start at 0, edits preserve the current average, and purchases update it. Default `minStock` is 1.
-- Supplies with movement history are deactivated instead of deleted.
+- Supply categories include `STICKERS` (Pegatinas) alongside bottles, gloves, syringes, boxes, bags, and other supplies.
+- The supply table exposes IDs with shared admin typography, category/status/stock filters, filtered multi-select, and confirmed single/bulk deletion. Active supplies with history must be deactivated first; deleting inactive supplies permanently removes their movements in the same transaction.
 - Supplies have an optional custom Cloudinary image; otherwise use `getSupplyImagePath(name)` → `/images/supplies/<slug>.png` and show the shared fallback when the file is missing.
 
 ---
