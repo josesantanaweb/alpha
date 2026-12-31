@@ -7,15 +7,19 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Commands
 
-| Command                    | Purpose                                               |
-| -------------------------- | ----------------------------------------------------- |
-| `pnpm dev`                 | Dev server on :3000                                   |
-| `pnpm build`               | Production build (TypeScript + lint check)            |
-| `pnpm lint`                | ESLint — next/core-web-vitals + typescript + prettier |
-| `pnpm prisma db push`      | Sync Prisma schema → local PostgreSQL (no migrations) |
-| `npx tsx ./prisma/seed.ts` | Seed the DB (requires `DATABASE_URL` in `.env`)       |
+| Command                      | Purpose                                                  |
+| ---------------------------- | -------------------------------------------------------- |
+| `pnpm dev`                   | Dev server on :3000                                      |
+| `pnpm build`                 | Prisma generate + production build + TypeScript          |
+| `pnpm lint`                  | ESLint — next/core-web-vitals + typescript + prettier    |
+| `pnpm test:run`              | Vitest unit and component tests                          |
+| `pnpm test:e2e`              | Playwright E2E with Docker + Testcontainers              |
+| `pnpm prisma:db:push`        | Sync Prisma schema → local PostgreSQL during development |
+| `pnpm prisma:migrate`        | Create a development migration                           |
+| `pnpm prisma:migrate:deploy` | Apply existing migrations                                |
+| `pnpm prisma:seed`           | Seed the DB (requires `DATABASE_URL` in `.env`)          |
 
-> No test scripts, no CI/CD.
+> E2E requires Docker and Chromium (`pnpm exec playwright install chromium`). No CI/CD workflows.
 
 ---
 
@@ -45,35 +49,36 @@ src/modules/<name>/
 
 ### Existing modules
 
-| Module          | Description                                                |
-| --------------- | ---------------------------------------------------------- |
-| `auth`          | JWT login / register / Google OAuth                        |
-| `perfumes`      | Perfume catalog CRUD, detail page, filtering               |
-| `designers`     | Brand / maison management                                  |
-| `accords`       | Accord taxonomy and similarity results                     |
-| `notes`         | Olfactive notes and note-based perfume discovery           |
-| `tags`          | Tag taxonomy                                               |
-| `decants`       | Decant sizes and pricing per perfume                       |
+| Module          | Description                                                      |
+| --------------- | ---------------------------------------------------------------- |
+| `auth`          | JWT login / register / Google OAuth                              |
+| `perfumes`      | Perfume catalog CRUD, detail page, filtering                     |
+| `designers`     | Brand / maison management                                        |
+| `accords`       | Accord taxonomy and similarity results                           |
+| `notes`         | Olfactive notes and note-based perfume discovery                 |
+| `tags`          | Tag taxonomy                                                     |
+| `decants`       | Decant sizes and pricing per perfume                             |
 | `supplies`      | Supply inventory, purchases, consumption, adjustments, and costs |
-| `banners`       | Home promotional banners                                   |
-| `vibes`         | Mood/vibe categories                                       |
-| `home`          | Home page data assembly                                    |
-| `explorer`      | Search, filter, sort catalog                               |
-| `favorites`     | User ↔ Perfume many-to-many favorites                      |
-| `cart`          | Guest + authenticated cart (Zustand + backend sync)        |
-| `checkout`      | Order creation flow                                        |
-| `coupons`       | Percentage/fixed coupons, admin CRUD, checkout redemption  |
-| `orders`        | Order history and status                                   |
-| `reviews`       | Star ratings and review comments                           |
-| `feelings`      | Community vote: love / like / dislike / hate               |
-| `longevities`   | Community vote: longevity (weak → veryLong)                |
-| `sillages`      | Community vote: sillage projection (soft → huge)           |
-| `seasons`       | Community vote: season (winter / spring / summer / autumn) |
-| `posts`         | Blog / editorial posts                                     |
-| `notifications` | Web Push subscriptions and admin notification activation   |
-| `uploads`       | Image upload utility                                       |
-| `account`       | User profile and settings                                  |
-| `shared`        | Generic infrastructure (see below)                         |
+| `banners`       | Home promotional banners                                         |
+| `vibes`         | Mood/vibe categories                                             |
+| `home`          | Home page data assembly                                          |
+| `explorer`      | Search, filter, sort catalog                                     |
+| `favorites`     | User ↔ Perfume many-to-many favorites                            |
+| `cart`          | Guest + authenticated cart (Zustand + backend sync)              |
+| `checkout`      | Order creation flow                                              |
+| `coupons`       | Percentage/fixed coupons, admin CRUD, checkout redemption        |
+| `orders`        | Order history, detail, and admin listing                         |
+| `reviews`       | Star ratings and review comments                                 |
+| `feelings`      | Community vote: love / like / dislike / hate                     |
+| `longevities`   | Community vote: longevity (weak → veryLong)                      |
+| `sillages`      | Community vote: sillage projection (soft → huge)                 |
+| `seasons`       | Community vote: season (winter / spring / summer / autumn)       |
+| `blog`          | Blog / editorial posts exposed under `/api/posts`                |
+| `admin`         | Dashboard and admin catalog/order/inventory UI                   |
+| `notifications` | Web Push subscriptions and admin notification activation         |
+| `uploads`       | Image upload utility                                             |
+| `account`       | User profile and settings                                        |
+| `shared`        | Generic infrastructure (see below)                               |
 
 ### Shared infrastructure (`src/modules/shared/`)
 
@@ -268,9 +273,10 @@ Votes are deduplicated per `(userId, perfumeId, category)`. Categories:
 
 ## Cart
 
-- Guest cart: Zustand local state only.
-- Authenticated cart: synced to backend (`GET /api/cart`, `POST /api/cart/add`, `DELETE /api/cart/remove/:itemId`).
-- On login: merge guest cart → server cart.
+- Guest cart: Zustand persisted under `aura_guest_cart`.
+- Login, register, and Google OAuth merge guest items through `POST /api/cart/add`.
+- Authenticated cart reads `GET /api/cart`; if the server cart is empty, the UI retains local items.
+- Quantity and removal mutations after login still update the local store; continuous backend sync is pending.
 - `CartItem` supports both full-bottle (`perfumeId` only) and decant (`perfumeId + decantId`).
 
 ---
@@ -279,7 +285,7 @@ Votes are deduplicated per `(userId, perfumeId, category)`. Categories:
 
 Enum chain: `PENDING → CONFIRMED → SHIPPED → DELIVERED` (or `CANCELLED`).  
 Fields: `deliveryMethod`, `currency`, `paymentMethod`, `contactName/Email/Phone`, `city`, `address`, `subtotal`, `discount`, `shipping`, `total`.  
-Order creation must be a Prisma transaction: create order + items + validate/decrement stock atomically.
+Order creation validates current prices and stock, then uses a Prisma transaction to consume the coupon, create order + items, decrement stock, and clear the server cart. Admin status updates are pending; there is no `PUT /api/orders/[id]/status` route.
 
 ---
 
@@ -298,13 +304,30 @@ Order creation must be a Prisma transaction: create order + items + validate/dec
 - One review per `(userId, perfumeId)` — enforced by `@@unique`.
 - Creating/editing/deleting a review must recalculate `perfume.rating` and `perfume.reviewCount`.
 - Review has: `title?`, `comment` (Text), `rating` (Int 1–5).
-- Lazy-validation pattern: eligibility is checked only when the user clicks the button, not on page load.
+- `POST /api/reviews/[id]/vote` toggles helpful/not-helpful votes and synchronizes review counters.
+- Only the author can update or delete a review; creating one requires authentication.
+
+---
+
+## Supplies
+
+- Admin UI lives at `/admin/supplies`; all supply API routes require `ADMIN`.
+- Movements support `PURCHASE`, `CONSUMPTION`, `ADJUSTMENT`, and `RETURN` with transactional stock updates.
+- Purchases use weighted-average cost; consumption validates available stock.
+- Supplies with movement history are deactivated instead of deleted.
+
+---
+
+## Uploads and notifications
+
+- `POST /api/uploads` requires `ADMIN`, accepts multipart `images` plus optional `prefix`, and stores images in Cloudinary.
+- Push subscribe/unsubscribe routes require Bearer auth; new orders notify subscribed admins.
 
 ---
 
 ## Auth
 
-- JWT-based (access token in Authorization header).
+- JWT-based (access token in Authorization header), signed with `AUTH_SECRET`; default expiration is 1 hour via `AUTH_TOKEN_EXPIRATION`.
 - Google OAuth via `googleId` field on User.
 - Password field is null for Google users.
 - `AdminGuard` protects `/admin`: guests go to `/login?redirect=admin`, `USER` goes home, and `ADMIN` renders the dashboard.

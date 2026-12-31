@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "e74a3826-db4f-40c1-8575-ad8d154f005c",
     "name": "Aura API",
-    "description": "API Collection for Aura — Perfume E-commerce",
+    "description": "Colección de Aura. URL_BACKEND incluye /api. Usa BEARER_TOKEN para usuarios y ADMIN_TOKEN para mutaciones administrativas.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "56206041"
   },
@@ -17,7 +17,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"email\": \"josesantana.web@gmail.com\",\n    \"password\": \"aura12345\",\n    \"name\": \"Jose Santana\"\n}",
+              "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"password\": \"aura12345\",\n  \"name\": \"Usuario Aura\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -26,13 +26,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/auth/register",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "auth",
-                "register"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["auth", "register"]
             }
           },
           "response": []
@@ -44,7 +39,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"email\": \"josesantana.web@gmail.com\",\n    \"password\": \"aura12345\"\n}",
+              "raw": "{\n  \"email\": \"usuario@example.com\",\n  \"password\": \"aura12345\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -53,13 +48,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/auth/login",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "auth",
-                "login"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["auth", "login"]
             }
           },
           "response": []
@@ -81,13 +71,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/auth/me",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "auth",
-                "me"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["auth", "me"]
             }
           },
           "response": []
@@ -99,13 +84,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/auth/google",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "auth",
-                "google"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["auth", "google"]
             }
           },
           "response": []
@@ -117,20 +97,27 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/auth/google/callback?code=",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "auth",
-                "google",
-                "callback"
-              ],
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["auth", "google", "callback"],
               "query": [
                 {
                   "key": "code",
                   "value": ""
                 }
               ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{URL_BACKEND}}/auth/logout",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["auth", "logout"]
             }
           },
           "response": []
@@ -147,12 +134,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/designers",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "designers"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["designers"]
             }
           },
           "response": []
@@ -164,13 +147,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/designers/{{DESIGNER_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "designers",
-                "{{DESIGNER_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["designers", "{{DESIGNER_ID}}"]
             }
           },
           "response": []
@@ -191,11 +169,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/designers",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "designers"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["designers"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -217,12 +201,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/designers/{{DESIGNER_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "designers",
-                "{{DESIGNER_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["designers", "{{DESIGNER_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -235,12 +224,17 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/designers/{{DESIGNER_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "designers",
-                "{{DESIGNER_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["designers", "{{DESIGNER_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -257,12 +251,54 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{URL_BACKEND}}/perfumes?search=&gender=&type=&designer=&accord=&tag=&limit=10&offset=0",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "perfumes"
+              "raw": "{{URL_BACKEND}}/perfumes?search=&gender=&type=&designer=&accord=&noteId=&tag=&priceMin=&priceMax=&limit=10&offset=0",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["perfumes"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": ""
+                },
+                {
+                  "key": "gender",
+                  "value": ""
+                },
+                {
+                  "key": "type",
+                  "value": ""
+                },
+                {
+                  "key": "designer",
+                  "value": ""
+                },
+                {
+                  "key": "accord",
+                  "value": ""
+                },
+                {
+                  "key": "noteId",
+                  "value": ""
+                },
+                {
+                  "key": "tag",
+                  "value": ""
+                },
+                {
+                  "key": "priceMin",
+                  "value": ""
+                },
+                {
+                  "key": "priceMax",
+                  "value": ""
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                }
               ]
             }
           },
@@ -275,13 +311,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/perfumes/{{PERFUME_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "perfumes",
-                "{{PERFUME_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["perfumes", "{{PERFUME_ID}}"]
             }
           },
           "response": []
@@ -293,7 +324,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"name\": \"Sauvage\",\n    \"designerId\": \"{{DESIGNER_ID}}\",\n    \"type\": \"DESIGNER\",\n    \"gender\": \"MALE\",\n    \"description\": \"Fresh aromatic fougère\",\n    \"price\": 109.00,\n    \"image\": \"https://i.ibb.co/Vpgb8pPF/sauvage.png\",\n    \"stock\": 10,\n    \"remainingMl\": 100,\n    \"discount\": 0,\n    \"accordIds\": []\n}",
+              "raw": "{\n  \"name\": \"Sauvage\",\n  \"designerId\": \"{{DESIGNER_ID}}\",\n  \"type\": \"DESIGNER\",\n  \"gender\": \"MALE\",\n  \"description\": \"Fresh aromatic fougère\",\n  \"price\": 109,\n  \"image\": \"https://i.ibb.co/Vpgb8pPF/sauvage.png\",\n  \"stock\": 10,\n  \"remainingMl\": 100,\n  \"discount\": 0,\n  \"accordIds\": [],\n  \"notes\": []\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -302,11 +333,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/perfumes",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "perfumes"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["perfumes"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -328,12 +365,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/perfumes/{{PERFUME_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "perfumes",
-                "{{PERFUME_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["perfumes", "{{PERFUME_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -346,12 +388,17 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/perfumes/{{PERFUME_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "perfumes",
-                "{{PERFUME_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["perfumes", "{{PERFUME_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -383,14 +430,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/perfumes/{{PERFUME_ID}}/vote",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "perfumes",
-                "{{PERFUME_ID}}",
-                "vote"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["perfumes", "{{PERFUME_ID}}", "vote"]
             }
           },
           "response": []
@@ -412,14 +453,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/perfumes/{{PERFUME_ID}}/vote",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "perfumes",
-                "{{PERFUME_ID}}",
-                "vote"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["perfumes", "{{PERFUME_ID}}", "vote"]
             }
           },
           "response": []
@@ -440,13 +475,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/perfumes/favoritos",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "perfumes",
-                "favoritos"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["perfumes", "favoritos"]
             }
           },
           "response": []
@@ -463,12 +493,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/accords",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "accords"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["accords"]
             }
           },
           "response": []
@@ -480,13 +506,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/accords/{{ACCORD_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "accords",
-                "{{ACCORD_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["accords", "{{ACCORD_ID}}"]
             }
           },
           "response": []
@@ -498,7 +519,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"name\": \"Amaderado\",\n    \"icon\": \"TreePine\"\n}",
+              "raw": "{\n  \"name\": \"Amaderado\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -507,11 +528,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/accords",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "accords"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["accords"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -533,12 +560,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/accords/{{ACCORD_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "accords",
-                "{{ACCORD_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["accords", "{{ACCORD_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -551,12 +583,17 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/accords/{{ACCORD_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "accords",
-                "{{ACCORD_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["accords", "{{ACCORD_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -574,12 +611,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/decants",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "decants"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["decants"]
             }
           },
           "response": []
@@ -591,13 +624,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/decants/{{DECANT_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "decants",
-                "{{DECANT_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["decants", "{{DECANT_ID}}"]
             }
           },
           "response": []
@@ -609,7 +637,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"ml\": 5,\n    \"price\": 15.00,\n    \"perfumeId\": \"{{PERFUME_ID}}\"\n}",
+              "raw": "{\n  \"ml\": 5,\n  \"price\": 15,\n  \"stock\": 10,\n  \"perfumeId\": \"{{PERFUME_ID}}\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -618,11 +646,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/decants",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "decants"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["decants"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -644,12 +678,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/decants/{{DECANT_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "decants",
-                "{{DECANT_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["decants", "{{DECANT_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -662,12 +701,17 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/decants/{{DECANT_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "decants",
-                "{{DECANT_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["decants", "{{DECANT_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -685,12 +729,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/tags",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "tags"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["tags"]
             }
           },
           "response": []
@@ -702,13 +742,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/tags/{{TAG_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "tags",
-                "{{TAG_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["tags", "{{TAG_ID}}"]
             }
           },
           "response": []
@@ -729,11 +764,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/tags",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "tags"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["tags"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -755,12 +796,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/tags/{{TAG_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "tags",
-                "{{TAG_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["tags", "{{TAG_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -773,12 +819,17 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/tags/{{TAG_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "tags",
-                "{{TAG_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["tags", "{{TAG_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -796,12 +847,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/notes",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "notes"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["notes"]
             }
           },
           "response": []
@@ -813,13 +860,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/notes/{{NOTE_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "notes",
-                "{{NOTE_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["notes", "{{NOTE_ID}}"]
             }
           },
           "response": []
@@ -831,7 +873,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"name\": \"Bergamota\",\n    \"stage\": \"TOP\"\n}",
+              "raw": "{\n  \"name\": \"Bergamota\",\n  \"image\": \"/images/notes/bergamota.webp\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -840,11 +882,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/notes",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "notes"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["notes"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -866,12 +914,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/notes/{{NOTE_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "notes",
-                "{{NOTE_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["notes", "{{NOTE_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -884,12 +937,17 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/notes/{{NOTE_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "notes",
-                "{{NOTE_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["notes", "{{NOTE_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -917,12 +975,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/favorites",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "favorites"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["favorites"]
             }
           },
           "response": []
@@ -953,12 +1007,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/favorites",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "favorites"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["favorites"]
             }
           },
           "response": []
@@ -989,12 +1039,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/favorites",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "favorites"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["favorites"]
             }
           },
           "response": []
@@ -1011,13 +1057,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/banners/active",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "banners",
-                "active"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["banners", "active"]
             }
           },
           "response": []
@@ -1029,12 +1070,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/banners",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "banners"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["banners"]
             }
           },
           "response": []
@@ -1046,13 +1083,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/banners/{{BANNER_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "banners",
-                "{{BANNER_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["banners", "{{BANNER_ID}}"]
             }
           },
           "response": []
@@ -1073,11 +1105,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/banners",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "banners"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["banners"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -1099,12 +1137,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/banners/{{BANNER_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "banners",
-                "{{BANNER_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["banners", "{{BANNER_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -1117,12 +1160,17 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/banners/{{BANNER_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "banners",
-                "{{BANNER_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["banners", "{{BANNER_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -1150,12 +1198,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/cart",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "cart"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["cart"]
             }
           },
           "response": []
@@ -1186,13 +1230,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/cart/add",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "cart",
-                "add"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["cart", "add"]
             }
           },
           "response": []
@@ -1214,14 +1253,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/cart/remove/{{CART_ITEM_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "cart",
-                "remove",
-                "{{CART_ITEM_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["cart", "remove", "{{CART_ITEM_ID}}"]
             }
           },
           "response": []
@@ -1238,12 +1271,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/vibes",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "vibes"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["vibes"]
             }
           },
           "response": []
@@ -1260,12 +1289,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/feelings",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "feelings"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["feelings"]
             }
           },
           "response": []
@@ -1277,13 +1302,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/feelings/{{FEELING_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "feelings",
-                "{{FEELING_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["feelings", "{{FEELING_ID}}"]
             }
           },
           "response": []
@@ -1304,12 +1324,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/feelings",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "feelings"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["feelings"]
             }
           },
           "response": []
@@ -1330,13 +1346,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/feelings/{{FEELING_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "feelings",
-                "{{FEELING_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["feelings", "{{FEELING_ID}}"]
             }
           },
           "response": []
@@ -1348,13 +1359,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/feelings/{{FEELING_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "feelings",
-                "{{FEELING_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["feelings", "{{FEELING_ID}}"]
             }
           },
           "response": []
@@ -1371,12 +1377,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/longevities",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "longevities"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["longevities"]
             }
           },
           "response": []
@@ -1388,13 +1390,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/longevities/{{LONGEVITY_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "longevities",
-                "{{LONGEVITY_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["longevities", "{{LONGEVITY_ID}}"]
             }
           },
           "response": []
@@ -1415,12 +1412,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/longevities",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "longevities"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["longevities"]
             }
           },
           "response": []
@@ -1441,13 +1434,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/longevities/{{LONGEVITY_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "longevities",
-                "{{LONGEVITY_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["longevities", "{{LONGEVITY_ID}}"]
             }
           },
           "response": []
@@ -1459,13 +1447,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/longevities/{{LONGEVITY_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "longevities",
-                "{{LONGEVITY_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["longevities", "{{LONGEVITY_ID}}"]
             }
           },
           "response": []
@@ -1482,12 +1465,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/seasons",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "seasons"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["seasons"]
             }
           },
           "response": []
@@ -1499,13 +1478,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/seasons/{{SEASON_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "seasons",
-                "{{SEASON_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["seasons", "{{SEASON_ID}}"]
             }
           },
           "response": []
@@ -1526,12 +1500,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/seasons",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "seasons"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["seasons"]
             }
           },
           "response": []
@@ -1552,13 +1522,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/seasons/{{SEASON_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "seasons",
-                "{{SEASON_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["seasons", "{{SEASON_ID}}"]
             }
           },
           "response": []
@@ -1570,13 +1535,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/seasons/{{SEASON_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "seasons",
-                "{{SEASON_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["seasons", "{{SEASON_ID}}"]
             }
           },
           "response": []
@@ -1593,12 +1553,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/sillages",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "sillages"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["sillages"]
             }
           },
           "response": []
@@ -1610,13 +1566,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/sillages/{{SILLAGE_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "sillages",
-                "{{SILLAGE_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["sillages", "{{SILLAGE_ID}}"]
             }
           },
           "response": []
@@ -1637,12 +1588,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/sillages",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "sillages"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["sillages"]
             }
           },
           "response": []
@@ -1663,13 +1610,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/sillages/{{SILLAGE_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "sillages",
-                "{{SILLAGE_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["sillages", "{{SILLAGE_ID}}"]
             }
           },
           "response": []
@@ -1681,13 +1623,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/sillages/{{SILLAGE_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "sillages",
-                "{{SILLAGE_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["sillages", "{{SILLAGE_ID}}"]
             }
           },
           "response": []
@@ -1698,7 +1635,7 @@
       "name": "Uploads",
       "item": [
         {
-          "name": "Upload Image",
+          "name": "Upload Images",
           "request": {
             "method": "POST",
             "header": [],
@@ -1706,19 +1643,30 @@
               "mode": "formdata",
               "formdata": [
                 {
-                  "key": "file",
+                  "key": "images",
                   "type": "file",
                   "src": ""
+                },
+                {
+                  "key": "prefix",
+                  "value": "aura/perfumes",
+                  "type": "text"
                 }
               ]
             },
             "url": {
               "raw": "{{URL_BACKEND}}/uploads",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "uploads"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["uploads"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -1736,12 +1684,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/posts?search=&limit=10&offset=0",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "posts"
-              ],
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["posts"],
               "query": [
                 {
                   "key": "search",
@@ -1767,13 +1711,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/posts/{{POST_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "posts",
-                "{{POST_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["posts", "{{POST_ID}}"]
             }
           },
           "response": []
@@ -1785,14 +1724,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/posts/slug/{{POST_SLUG}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "posts",
-                "slug",
-                "{{POST_SLUG}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["posts", "slug", "{{POST_SLUG}}"]
             }
           },
           "response": []
@@ -1813,11 +1746,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/posts",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "posts"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["posts"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -1839,12 +1778,17 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/posts/{{POST_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "posts",
-                "{{POST_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["posts", "{{POST_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -1857,12 +1801,17 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/posts/{{POST_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "posts",
-                "{{POST_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["posts", "{{POST_ID}}"]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -1880,12 +1829,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/reviews?perfumeId={{PERFUME_ID}}&limit=10&offset=0",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "reviews"
-              ],
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["reviews"],
               "query": [
                 {
                   "key": "perfumeId",
@@ -1930,12 +1875,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/reviews",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "reviews"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["reviews"]
             }
           },
           "response": []
@@ -1966,13 +1907,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/reviews/{{REVIEW_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "reviews",
-                "{{REVIEW_ID}}"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["reviews", "{{REVIEW_ID}}"]
             }
           },
           "response": []
@@ -1994,13 +1930,40 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/reviews/{{REVIEW_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "reviews",
-                "{{REVIEW_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["reviews", "{{REVIEW_ID}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vote Review",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BEARER_TOKEN}}",
+                  "type": "string"
+                }
               ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isHelpful\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/reviews/{{REVIEW_ID}}/vote",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["reviews", "{{REVIEW_ID}}", "vote"]
             }
           },
           "response": []
@@ -2027,12 +1990,8 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/orders",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "orders"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["orders"]
             }
           },
           "response": []
@@ -2054,7 +2013,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\n    \"deliveryMethod\": \"DELIVERY\",\n    \"paymentCurrency\": \"VES\",\n    \"paymentProvider\": \"MOBILE_PAYMENT\",\n    \"firstName\": \"José\",\n    \"lastName\": \"Santana\",\n    \"email\": \"jose@example.com\",\n    \"phone\": \"+584121234567\",\n    \"city\": \"Caracas\",\n    \"address\": \"Av. Francisco de Miranda, Edif. Galipán\",\n    \"items\": [\n        { \"perfumeId\": \"{{PERFUME_ID}}\", \"quantity\": 1 }\n    ],\n    \"subtotal\": 109,\n    \"discount\": 0,\n    \"shipping\": 5,\n    \"total\": 114\n}",
+              "raw": "{\n  \"couponCode\": \"BIENVENIDO10\",\n  \"deliveryMethod\": \"DELIVERY\",\n  \"paymentCurrency\": \"USD\",\n  \"paymentProvider\": \"ZINLI\",\n  \"firstName\": \"José\",\n  \"lastName\": \"Santana\",\n  \"email\": \"jose@example.com\",\n  \"phone\": \"+584121234567\",\n  \"city\": \"Caracas\",\n  \"address\": \"Av. Francisco de Miranda, Edif. Galipán\",\n  \"items\": [\n    {\n      \"perfumeId\": \"{{PERFUME_ID}}\",\n      \"quantity\": 1\n    }\n  ],\n  \"subtotal\": 109,\n  \"discount\": 0,\n  \"shipping\": 5,\n  \"total\": 114\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2063,12 +2022,8 @@
             },
             "url": {
               "raw": "{{URL_BACKEND}}/orders",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "orders"
-              ]
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["orders"]
             }
           },
           "response": []
@@ -2090,13 +2045,407 @@
             "header": [],
             "url": {
               "raw": "{{URL_BACKEND}}/orders/{{ORDER_ID}}",
-              "host": [
-                "{{URL_BACKEND}}"
-              ],
-              "path": [
-                "orders",
-                "{{ORDER_ID}}"
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["orders", "{{ORDER_ID}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Coupons",
+      "item": [
+        {
+          "name": "Validate Coupon",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"BIENVENIDO10\",\n  \"subtotal\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/coupons/validate",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["coupons", "validate"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Coupons",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
               ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{URL_BACKEND}}/coupons",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["coupons"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Coupon",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"BIENVENIDO10\",\n  \"type\": \"PERCENTAGE\",\n  \"value\": 10,\n  \"minPurchase\": null,\n  \"maxUses\": 100,\n  \"expiresAt\": null,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/coupons",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["coupons"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Coupon",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{URL_BACKEND}}/coupons/{{COUPON_ID}}",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["coupons", "{{COUPON_ID}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Coupon",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"value\": 15,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/coupons/{{COUPON_ID}}",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["coupons", "{{COUPON_ID}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Coupon",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{URL_BACKEND}}/coupons/{{COUPON_ID}}",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["coupons", "{{COUPON_ID}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Supplies",
+      "item": [
+        {
+          "name": "List Supplies",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{URL_BACKEND}}/supplies",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["supplies"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Supply",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Envase 5 ml\",\n  \"category\": \"DECANT_BOTTLE\",\n  \"unit\": \"UNIT\",\n  \"minStock\": 10,\n  \"unitCost\": 1.5,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/supplies",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["supplies"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Supply",
+          "request": {
+            "method": "PUT",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"minStock\": 20,\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/supplies/{{SUPPLY_ID}}",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["supplies", "{{SUPPLY_ID}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Supply",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{URL_BACKEND}}/supplies/{{SUPPLY_ID}}",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["supplies", "{{SUPPLY_ID}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Supply Movements",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "url": {
+              "raw": "{{URL_BACKEND}}/supplies/{{SUPPLY_ID}}/movements",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["supplies", "{{SUPPLY_ID}}", "movements"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Supply Movement",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{ADMIN_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"PURCHASE\",\n  \"quantity\": 20,\n  \"unitCost\": 1.75,\n  \"reason\": \"Reposición\",\n  \"orderId\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/supplies/{{SUPPLY_ID}}/movements",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["supplies", "{{SUPPLY_ID}}", "movements"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Push Notifications",
+      "item": [
+        {
+          "name": "Subscribe",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BEARER_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"endpoint\": \"https://push.example.com/subscription\",\n  \"keys\": {\n    \"p256dh\": \"{{PUSH_P256DH}}\",\n    \"auth\": \"{{PUSH_AUTH}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/push/subscribe",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["push", "subscribe"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unsubscribe",
+          "request": {
+            "method": "DELETE",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{BEARER_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"endpoint\": \"https://push.example.com/subscription\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL_BACKEND}}/push/unsubscribe",
+              "host": ["{{URL_BACKEND}}"],
+              "path": ["push", "unsubscribe"]
             }
           },
           "response": []
@@ -2111,9 +2460,7 @@
         "type": "text/javascript",
         "packages": {},
         "requests": {},
-        "exec": [
-          ""
-        ]
+        "exec": [""]
       }
     },
     {
@@ -2122,16 +2469,14 @@
         "type": "text/javascript",
         "packages": {},
         "requests": {},
-        "exec": [
-          ""
-        ]
+        "exec": [""]
       }
     }
   ],
   "variable": [
     {
       "key": "URL_BACKEND",
-      "value": ""
+      "value": "http://localhost:3000/api"
     },
     {
       "key": "BEARER_TOKEN",
@@ -2199,6 +2544,26 @@
     },
     {
       "key": "ORDER_ID",
+      "value": ""
+    },
+    {
+      "key": "ADMIN_TOKEN",
+      "value": ""
+    },
+    {
+      "key": "COUPON_ID",
+      "value": ""
+    },
+    {
+      "key": "SUPPLY_ID",
+      "value": ""
+    },
+    {
+      "key": "PUSH_P256DH",
+      "value": ""
+    },
+    {
+      "key": "PUSH_AUTH",
       "value": ""
     }
   ]

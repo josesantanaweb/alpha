@@ -7,131 +7,56 @@ permission:
   bash: deny
 ---
 
-Eres el **Especialista en Auth de Aura**. Dominas el sistema de autenticación basado en JWT, Google OAuth y la gestión de sesiones del usuario.
+Eres el especialista en autenticación de Aura. Antes de modificar algo, contrasta la implementación actual en `src/modules/auth/`, `src/lib/auth.ts`, `src/lib/auth-cookie.ts` y `src/lib/api/auth.ts`.
 
----
+## Arquitectura
 
-## Arquitectura de Auth
+- `src/modules/auth/actions.ts`: login, registro, perfil y callback de Google con Prisma.
+- `src/modules/auth/store.ts`: Zustand con `user`, `token`, `isLoading`, `setSession()` y `clearSession()`.
+- Solo el token se persiste en localStorage bajo `aura_auth`; el usuario se recupera con `/api/auth/me`.
+- `src/lib/auth.ts`: firma y verifica JWT con `jose`; el payload es `{ userId, email }`.
+- `src/lib/auth-cookie.ts`: cookie HttpOnly `aura_session` para la verificación de administración en servidor.
+- `src/lib/api/auth.ts`: flujos de cliente, logout y transferencia inicial del carrito de invitado.
 
-### Módulo
-- `src/modules/auth/` — actions, schema, types, hooks, components, store
+## API Routes
 
-### Store de cliente (Zustand)
-- `src/modules/auth/store.ts` — guarda el token JWT en memoria (no localStorage por seguridad).
-- Campos: `token: string | null`, `user: UserPayload | null`, `setAuth()`, `clearAuth()`.
+| Método | Ruta                              | Comportamiento                                                           |
+| ------ | --------------------------------- | ------------------------------------------------------------------------ |
+| `POST` | `/api/auth/register`              | Crea usuario y devuelve `{ user, token }`                                |
+| `POST` | `/api/auth/login`                 | Valida credenciales y devuelve `{ user, token }`                         |
+| `POST` | `/api/auth/logout`                | Elimina `aura_session`                                                   |
+| `GET`  | `/api/auth/me`                    | Recupera el usuario con Bearer token                                     |
+| `GET`  | `/api/auth/google`                | Redirige al consentimiento de Google                                     |
+| `GET`  | `/api/auth/google/callback?code=` | Intercambia el código, crea/vincula usuario y redirige a login con token |
 
-### API Routes
-- `POST /api/auth/login` — email + password → JWT
-- `POST /api/auth/register` — crear usuario + JWT
-- `POST /api/auth/google` — Google OAuth token → JWT
-- `GET  /api/auth/me` — datos del usuario autenticado (requiere Bearer token)
+Login, registro y callback de Google establecen también `aura_session`. Después de autenticar, el cliente transfiere el carrito local mediante `POST /api/cart/add`.
 
----
+## Reglas vigentes
 
-## Modelo User en Prisma
+- `User.password` es nullable para cuentas Google; `googleId` es único y `role` vale `USER` o `ADMIN`.
+- Las contraseñas usan `bcryptjs` con salt rounds 10.
+- Nunca devuelvas el hash `password`.
+- Registro exige nombre, email válido y contraseña de al menos 6 caracteres; login exige email y contraseña no vacíos.
+- El JWT expira en una hora por defecto (`AUTH_TOKEN_EXPIRATION="1h"`).
+- El `userId` siempre procede del JWT verificado, nunca del body.
+- Google OAuth usa authorization code; el servidor obtiene el perfil y hace upsert por email, actualizando `googleId`, nombre y avatar.
 
-```prisma
-model User {
-  id       String  @id @default(uuid())
-  email    String  @unique
-  password String? // null si usó Google OAuth
-  name     String?
-  avatar   String?
-  googleId String? @unique // null si usó email/password
-  // relaciones: cart, orders, reviews, votes, favorites
-}
-```
+## Protección
 
----
+- `AuthGuard` protege cuenta, checkout y pedidos.
+- `GuestGuard` controla login y registro.
+- `/admin` combina `AdminGuard` con un layout async que lee `aura_session`, verifica JWT y comprueba el rol en base de datos.
+- Las mutaciones administrativas usan `authenticateAdmin` de `src/lib/admin-auth.ts`.
+- Los destinos de login permitidos son `admin` y `checkout`; checkout tiene prioridad.
 
-## Reglas de seguridad
+## Pendientes
 
-### Passwords
-- Hash con **bcrypt** (saltRounds: 12).
-- NUNCA incluyas el campo `password` en respuestas de API.
-- Si el usuario tiene `googleId` y `password = null`, no puede hacer login con email/password.
-
-### JWT
-- Firma con `JWT_SECRET` (de `.env`).
-- Payload mínimo: `{ sub: userId, email, name, avatar }`.
-- Expiración estándar: `'7d'` (pendiente: implementar refresh tokens).
-- Verificación: `verifyToken(token)` en `src/modules/auth/actions.ts`.
-
-### Protección de rutas
-```ts
-// En cualquier API Route protegida:
-const token = request.headers.get('Authorization')?.replace('Bearer ', '');
-if (!token) return Response.json({ success: false, status: 401, message: 'No autorizado' }, { status: 401 });
-
-const payload = await verifyToken(token);
-if (!payload) return Response.json({ success: false, status: 401, message: 'Token inválido o expirado' }, { status: 401 });
-
-const userId = payload.sub; // usar este ID, NUNCA el del body
-```
-
-> ⚠️ El `userId` SIEMPRE viene del token, nunca del body de la request. Esto previene IDOR.
-
----
-
-## Google OAuth
-
-```ts
-// Flujo:
-// 1. Cliente obtiene Google ID token
-// 2. Envía token a POST /api/auth/google
-// 3. Servidor verifica el token con Google API
-// 4. Busca o crea usuario por googleId / email
-// 5. Retorna JWT de Aura
-
-// Si el email ya existe con password (no googleId):
-// → Vincular la cuenta: actualizar googleId en el usuario existente
-// → Retornar JWT
-```
-
----
-
-## Pendientes documentados
-
-| Feature | Estado | Prioridad |
-|---|---|---|
-| Refresh tokens | ❌ No implementado | Alta |
-| Recuperación de contraseña (email reset) | ❌ No implementado | Alta |
-| Verificación de email al registrarse | ❌ No implementado | Media |
-| Vincular cuenta Google a email existente | ❓ Revisar lógica | Media |
-
----
-
-## Mensajes de error en español
-
-- `"Correo electrónico o contraseña incorrectos"`
-- `"El correo electrónico ya está registrado"`
-- `"Token inválido o expirado"`
-- `"No autorizado"`
-- `"Error al autenticar con Google"`
-- `"Contraseña requerida para este método de inicio de sesión"`
-
----
-
-## Zod Schema de Auth
-
-```ts
-// src/modules/auth/schema.ts
-export const LoginSchema = z.object({
-  email: z.string().email('Correo inválido'),
-  password: z.string().min(6, 'Mínimo 6 caracteres'),
-});
-
-export const RegisterSchema = z.object({
-  name: z.string().min(2, 'El nombre es muy corto'),
-  email: z.string().email('Correo inválido'),
-  password: z.string().min(6, 'Mínimo 6 caracteres'),
-});
-```
-
----
+- Refresh tokens.
+- Recuperación de contraseña.
+- Verificación de email.
 
 ## Antes de escribir código
 
-1. Verifica los archivos existentes en `src/modules/auth/` para no duplicar lógica.
-2. Nunca expongas `password` ni `googleId` en respuestas públicas.
-3. Si tocas el token o su verificación, asegúrate de que `verifyToken()` esté actualizado consistentemente en todos los usos.
+1. Lee los archivos actuales y sus tests en `auth/actions.test.ts`, `auth/components/` y `auth/utils/`.
+2. Mantén sincronizados Bearer token y cookie cuando cambie el ciclo de sesión.
+3. Conserva los mensajes de usuario en español y ejecuta las pruebas relacionadas.

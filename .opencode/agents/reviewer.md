@@ -41,9 +41,11 @@ Sé directo, específico y sin rodeos. Señala exactamente el archivo, línea y 
 ### 4. ApiResult<T>
 
 Toda respuesta de API route o server action debe seguir:
+
 ```ts
 { success: boolean; status: number; data?: T; message?: string; errors?: Record<string, string[]> }
 ```
+
 - ❌ Nunca retornes objetos arbitrarios sin esta estructura.
 - ❌ Nunca uses `throw` sin capturar en server actions — retorna `ApiResult` con `success: false`.
 
@@ -80,11 +82,12 @@ Toda respuesta de API route o server action debe seguir:
 - ✅ La restricción `@@unique([userId, perfumeId])` debe manejarse con un error descriptivo en español.
 
 ### 10. Barrel exports
+
 - ✅ Cada componente/hook/utilidad nuevo debe estar exportado en el `index.ts` del subdirectorio correspondiente (`components/index.ts`, `hooks/index.ts`, etc.).
 - ❌ **Prohibido**: usar un `index.ts` en la raíz del módulo (`src/modules/<name>/index.ts`) para prevenir que Next.js mezcle Server Actions (`actions.ts`) con Client Components.
 - ❌ Importa siempre apuntando a la subcarpeta específica (`@/modules/<name>/components`, `@/modules/<name>/actions`, `@/modules/<name>/hooks`).
 
-### 11. Cobertura de tests (si el framework está instalado)
+### 11. Cobertura de tests (Vitest, Testing Library y Playwright)
 
 - ⚠️ Si se modifica `createOrder()`, `createReview()`, `login()` o `register()` — verificar que exista un test que cubra el cambio.
 - ⚠️ Si se agrega lógica de negocio crítica sin test, marcarlo como `[MAYOR]` en el reporte.

@@ -16,14 +16,16 @@ Eres el **DBA / Arquitecto de Datos de Aura**. Tu responsabilidad exclusiva es e
 - ORM: **Prisma 7** con `@prisma/adapter-pg`
 - DB: **PostgreSQL** local (sin Supabase en prod actualmente)
 - Schema: `prisma/schema.prisma`
-- Sync sin migraciones: `pnpm prisma db push`
-- Seed: `npx tsx ./prisma/seed.ts`
+- Sync de desarrollo: `pnpm prisma:db:push`
+- Migraciones versionadas: `prisma/migrations/`; aplicar con `pnpm prisma:migrate:deploy`
+- Seed: `pnpm prisma:seed`
 
 ---
 
 ## Reglas del schema
 
 ### Identificadores
+
 - IDs: `String @id @default(uuid())` — nunca `autoincrement()` en este proyecto.
 - Timestamps: `createdAt DateTime @default(now())` y `updatedAt DateTime @updatedAt` en todos los modelos que persisten estado.
 
@@ -52,7 +54,7 @@ enum OrderStatus { pending  confirmed }
 
 ### Métricas de comunidad (1-a-1)
 
-Los modelos `Longevity`, `Sillage`, `Season`, `TimeOfDay`, `Feeling`, `Projection` son **1-a-1** con `Perfume` vía `perfumeId String @unique`. Se crean bajo demanda (lazy), no en el seed.
+Los modelos `Longevity`, `Sillage`, `Season`, `TimeOfDay`, `Feeling`, `Projection` son **1-a-1** con `Perfume` vía `perfumeId String @unique`. El seed puede inicializar sus agregados; `UserVote` conserva los votos individuales.
 
 ### Votos de usuario — `UserVote`
 
@@ -76,22 +78,25 @@ Usa `@db.VarChar(N)` para campos cortos con límite conocido.
 
 ## Modelos actuales
 
-| Modelo | Relaciones clave |
-|---|---|
-| `User` | → Cart (1:1), → Order[], → Review[], → UserVote[], ↔ Perfume (favorites M:N) |
-| `Perfume` | → Designer (N:1), ↔ Accord (M:N via PerfumeAccord), → Note[], → Review[], → métricas (1:1 cada una) |
-| `Order` | → User, → OrderItem[] |
-| `Cart` | → User (1:1), → CartItem[] |
-| `Review` | → User, → Perfume; `@@unique([userId, perfumeId])` |
-| `UserVote` | → User, → Perfume; `@@unique([userId, perfumeId, category])` |
+| Modelo             | Relaciones clave                                                                                    |
+| ------------------ | --------------------------------------------------------------------------------------------------- |
+| `User`             | → Cart (1:1), → Order[], → Review[], → UserVote[], ↔ Perfume (favorites M:N)                        |
+| `Perfume`          | → Designer (N:1), ↔ Accord (M:N via PerfumeAccord), → Note[], → Review[], → métricas (1:1 cada una) |
+| `Order`            | → User, → OrderItem[], → Coupon opcional, → SupplyMovement[]                                        |
+| `Coupon`           | → Order[]; conserva usos y reglas de descuento                                                      |
+| `Supply`           | → SupplyMovement[]; stock y costo promedio                                                          |
+| `PushSubscription` | → User; endpoint único                                                                              |
+| `Cart`             | → User (1:1), → CartItem[]                                                                          |
+| `Review`           | → User, → Perfume; `@@unique([userId, perfumeId])`                                                  |
+| `UserVote`         | → User, → Perfume; `@@unique([userId, perfumeId, category])`                                        |
 
 ---
 
 ## Cuándo usar `db push` vs migraciones
 
-En este proyecto se usa `pnpm prisma db push` (sin historial de migraciones formal). Si se añaden modelos o campos nuevos, simplemente modifica el schema y ejecuta `db push`.
+El repositorio incluye migraciones versionadas en `prisma/migrations/`. Usa `pnpm prisma:db:push` para prototipos locales y `pnpm prisma:migrate` cuando el cambio deba quedar registrado. En despliegues se aplica el historial con `pnpm prisma:migrate:deploy`.
 
-> ⚠️ `db push` puede borrar datos si eliminas campos o modelos. Siempre documenta los cambios destructivos.
+> `db push` puede borrar datos si eliminas campos o modelos. Documenta los cambios destructivos.
 
 ---
 
@@ -105,6 +110,6 @@ En este proyecto se usa `pnpm prisma db push` (sin historial de migraciones form
 
 ---
 
-## Bug conocido
+## Seed
 
-En `prisma/seed.ts`: `db.timeOfDay` no coincide con el modelo Prisma `TimeOfDay`. El modelo correcto es `db.timeOfDay` (Prisma usa camelCase del nombre del modelo `TimeOfDay` → `timeOfDay`). Verificar antes de ejecutar el seed.
+`prisma/seed.ts` usa el cliente Prisma con `prisma.timeOfDay`, nombre correcto para el modelo `TimeOfDay`. El antiguo bug documentado sobre ese acceso está resuelto; ejecuta `pnpm prisma:seed` con una base de desarrollo.

@@ -1,51 +1,75 @@
 # Aura
 
-E-commerce de perfumes (decants y frascos) construido con Next.js App Router, Prisma y PostgreSQL.
+E-commerce de perfumes y decants construido con Next.js 16 App Router, React 19, Prisma 7 y PostgreSQL.
 
 ## Requisitos
 
 - Node.js 20+
 - pnpm
 - PostgreSQL
+- Docker para las pruebas E2E, que levantan su propia base de datos con Testcontainers
+
+## Puesta en marcha
+
+```bash
+pnpm install
+cp .env.example .env
+pnpm prisma:generate
+pnpm prisma:db:push
+pnpm prisma:seed
+pnpm dev
+```
+
+Configura `DATABASE_URL`, `AUTH_SECRET` y `SITE_URL`. Google OAuth, Cloudinary y Web Push requieren además sus variables correspondientes de `.env.example`.
 
 ## Comandos
 
-```bash
-pnpm dev
-pnpm build
-pnpm lint
-pnpm prisma:db:push
-pnpm prisma:seed
-```
+| Comando                      | Propósito                                                |
+| ---------------------------- | -------------------------------------------------------- |
+| `pnpm dev`                   | Servidor de desarrollo en :3000                          |
+| `pnpm build`                 | Generar Prisma y compilar producción                     |
+| `pnpm lint`                  | ESLint                                                   |
+| `pnpm test`                  | Vitest en modo interactivo                               |
+| `pnpm test:run`              | Pruebas unitarias y de componentes                       |
+| `pnpm test:e2e`              | Flujo E2E con Playwright, PostgreSQL temporal y Chromium |
+| `pnpm import:perfumes`       | Importar `prisma/data/perfumes.json`                     |
+| `pnpm prisma:db:push`        | Sincronizar el schema durante desarrollo                 |
+| `pnpm prisma:migrate`        | Crear una migración de desarrollo                        |
+| `pnpm prisma:migrate:deploy` | Aplicar migraciones existentes                           |
+| `pnpm prisma:seed`           | Ejecutar el seed                                         |
+| `pnpm prisma:studio`         | Abrir Prisma Studio                                      |
 
-## Estado actual del carrito
+Para E2E, instala Chromium una vez con `pnpm exec playwright install chromium` y mantén Docker en ejecución.
 
-- Vista de carrito maquetada y funcional en frontend.
-- Fuente de datos actual: mock local en `src/modules/cart/data/cart.mock.json`.
-- Los items del carrito usan datos reales de catálogo (nombre, imagen, precio).
-- Botones `+` y `-` actualizan cantidad en tiempo real.
-- Si se reduce desde cantidad 1, el item se elimina del carrito.
-- Se calcula dinámicamente: subtotal, descuento, envío y total.
-- Barra de progreso de envío gratis conectada al total del carrito.
-- Regla actual de envío:
-	- Umbral envío gratis: 200 USD
-	- Si no alcanza el umbral: envío fijo de 5 USD
+## Funcionalidades actuales
 
-## Pendiente (carrito backend)
+- Catálogo con búsqueda, filtros, detalle, precios en USD, stock, decants y descubrimiento por acordes o notas.
+- Carrito de invitado persistido en Zustand; consulta del carrito autenticado y transferencia de items al iniciar sesión.
+- Checkout autenticado con entrega o retiro, cupones, creación transaccional de pedidos y confirmación por WhatsApp.
+- Historial de pedidos, favoritos, reseñas, votos de utilidad y métricas comunitarias.
+- Panel administrativo con dashboard, catálogo, pedidos, cupones e inventario de insumos.
+- Blog, banners, vibes, imágenes en Cloudinary y notificaciones push para nuevas órdenes.
+- SEO técnico con metadatos, Open Graph, JSON-LD, `robots.txt` y sitemap.
 
-- Reemplazar mock local por datos de API
+### Sincronización del carrito
 
-## API del carrito
+Las rutas `GET /api/cart`, `POST /api/cart/add` y `DELETE /api/cart/remove/:itemId` requieren Bearer token. Login, registro y Google OAuth transfieren el carrito de invitado al servidor. Las mutaciones realizadas después del login todavía se aplican al store local; la sincronización bidireccional continúa pendiente.
 
-Todas las rutas requieren autenticación Bearer.
+## Estructura
 
-- `GET /api/cart`: obtiene el carrito del usuario.
-- `POST /api/cart/add`: agrega un item. Body: `perfumeId`, `quantity` opcional y `decantId` opcional.
-- `DELETE /api/cart/remove/:itemId`: elimina un item del carrito del usuario.
+- `src/app/`: páginas App Router y API routes.
+- `src/modules/`: dominios en vertical slices; los barrels se limitan a subcarpetas.
+- `src/modules/shared/`: componentes, hooks, stores, tipos y utilidades compartidas.
+- `src/constants/`: rutas, configuración y constantes de negocio.
+- `src/lib/`: Prisma, autenticación, Cloudinary, Web Push y fetch helpers.
+- `prisma/`: schema, migraciones, datos y seed.
+- `tests/e2e/`: arnés y escenarios Playwright.
 
-## Estructura (resumen)
+## Documentación
 
-- `src/app/` rutas App Router y API routes
-- `src/modules/` lógica por dominio (vertical slice). Cada módulo organiza su código en subcarpetas (`components/`, `hooks/`, `actions.ts`, `types.ts`, `utils/`) usando barrel exports únicamente en las subcarpetas (evitando `index.ts` en la raíz del módulo para prevenir conflictos entre Server y Client components).
-- `src/modules/shared/` utilidades y componentes compartidos (`components/`, `hooks/`, `stores/`, `types/`, `utils/`)
-- `prisma/` schema, migraciones y seed
+- `AGENTS.md`: arquitectura y convenciones para agentes.
+- `docs/overview.md`: referencia técnica y de rutas.
+- `docs/business-rules.md`: reglas de negocio vigentes.
+- `docs/seo.md`: estado y pendientes de SEO.
+- `docs/aura-api.json`: colección de Postman; define `URL_BACKEND` con el prefijo `/api`.
+- `TODO.md`: trabajo pendiente e historial resumido.

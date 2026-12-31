@@ -1,252 +1,167 @@
-# Reglas de Negocio
+# Reglas de negocio
 
-> Documento vivo. Se actualiza a medida que se agregan nuevas funcionalidades.
-
----
+Documento vivo contrastado con `prisma/schema.prisma` y los módulos actuales.
 
 ## 1. Suscripción Aura
 
-### Propósito
+### Estado
 
-Los usuarios pueden pagar un importe mensual configurable para acceder a beneficios exclusivos dentro de la plataforma. Este modelo busca fidelizar clientes y generar ingresos recurrentes.
+Propuesta pendiente de implementación. No existe todavía el módulo, modelo ni flujo de cobro.
 
-### Importe
+### Alcance previsto
 
-- El importe mensual es **configurable desde el panel de administración** (no hardcodeado).
-- Puede ser modificado en cualquier momento. Los cambios aplican para las nuevas suscripciones o renovaciones, no afectan a períodos ya pagados.
-
-### Beneficios (por definir)
-
-Los beneficios asociados a la suscripción se definirán en una etapa posterior. Ejemplos potenciales:
-
-- Envío gratuito en todos los pedidos
-- Descuento exclusivo en decants
-- Acceso anticipado a nuevos lanzamientos
-- Muestras gratis en cada pedido
-- Precio especial en frascos completos
-
-### Estado del usuario
-
-- Un usuario puede tener estado **suscrito** o **no suscrito**.
-- El estado se refleja en el perfil del usuario y en la experiencia de compra.
-- La suscripción se renueva automáticamente cada mes.
-
-### Integración
-
-- El pago se procesará a través de un proveedor de pagos (por definir: Stripe, Mercado Pago, etc.).
-- La lógica de negocio vivirá en `src/modules/subscription/`.
-- La suscripción estará vinculada al modelo `User` en Prisma.
+- Importe mensual configurable desde administración.
+- Renovación mensual y beneficios por definir.
+- Integración futura con un proveedor de pagos y relación con `User`.
 
 ### Pendiente
 
-- [ ] Definir tabla de beneficios
-- [ ] Integrar proveedor de pagos
-- [ ] Crear flujo de suscripción desde el frontend
-- [ ] Panel de administración para configurar importe
+- [ ] Definir beneficios y reglas de renovación/cancelación.
+- [ ] Elegir proveedor de pagos.
+- [ ] Diseñar modelo, administración y experiencia de suscripción.
 
----
+## 2. Autenticación y sesión
 
-## 2. Autenticación y Sesión
-
-### Duración de sesión
-
-- El token JWT tiene una expiración de **1 minuto** (`AUTH_TOKEN_EXPIRATION=1m`).
-- Al expirar, el usuario es redirigido al home y debe iniciar sesión nuevamente.
-
-### Protección de rutas
-
-- Las rutas `/login` y `/register` son **inaccesibles** para usuarios con sesión activa (redirigen a `/`).
-- La ruta `/account` es **inaccesible** para usuarios sin sesión (redirige a `/login`).
-- `/admin` requiere autenticación y rol `ADMIN`; los invitados se redirigen a `/login?redirect=admin` y los usuarios `USER` a `/`.
-- Después del login, un administrador entra a `/admin`; `redirect=checkout` conserva prioridad sobre el destino por rol.
-- Las mutaciones administrativas del catálogo y contenido requieren un token válido con rol `ADMIN`; los GET públicos permanecen disponibles.
-- Login, registro y Google OAuth guardan el JWT en la cookie `HttpOnly` `aura_session`; logout la elimina.
-- El layout de servidor de `/admin` verifica la cookie y el rol en la base antes de renderizar datos administrativos, evitando que las consultas dependan solo del guard de cliente.
+- El JWT se firma con `AUTH_SECRET`; su expiración predeterminada es **1 hora** y puede configurarse con `AUTH_TOKEN_EXPIRATION`.
+- Login, registro y Google OAuth devuelven `{ user, token }` y guardan el JWT en la cookie HttpOnly `aura_session`.
+- El cliente conserva el token en `aura_auth` para autorización Bearer. Logout elimina cookie, sesión local y carrito local.
+- `/login` y `/register` redirigen a usuarios autenticados; cuenta, checkout y pedidos requieren sesión.
+- `/admin` requiere rol `ADMIN`: invitados a `/login?redirect=admin`, usuarios `USER` a `/`.
+- Un administrador entra por defecto a `/admin`; `redirect=checkout` tiene prioridad.
+- El layout de administración verifica cookie, JWT y rol en PostgreSQL antes de renderizar datos.
+- Las mutaciones administrativas usan `authenticateAdmin`; los GET públicos de catálogo permanecen disponibles.
+- Google OAuth vincula por email y actualiza `googleId`, nombre y avatar. Los usuarios exclusivamente Google tienen `password = null`.
+- Refresh tokens, recuperación de contraseña y verificación de email siguen pendientes.
 
 ### Favoritos
 
-- Los favoritos están **vinculados a la cuenta del usuario** y se persisten en la base de datos PostgreSQL mediante la relación muchos a muchos `@relation("FavoritePerfumes")` en el modelo Prisma.
-- Requieren autenticación mediante Bearer token (`GET /api/favorites`, `POST /api/favorites`, `DELETE /api/favorites`).
-- Si un usuario no autenticado intenta agregar o alternar un favorito, es redirigido automáticamente a la pantalla de `/login`.
-- El hook `useFavorites()` en React Query proporciona actualizaciones optimistas en la UI y sincronización del estado.
+- Se almacenan en la relación M:N `User ↔ Perfume` llamada `FavoritePerfumes`.
+- `GET/POST/DELETE /api/favorites` requiere Bearer token.
+- La UI aplica actualizaciones optimistas y redirige a login cuando no hay sesión.
 
----
+## 3. Carrito
 
-## 3. Carrito de Compras
+- Cada usuario tiene como máximo un carrito (`Cart.userId` único), eliminado en cascada con el usuario.
+- Un item contiene un perfume y opcionalmente un decant; la misma combinación acumula cantidad en la API.
+- El invitado usa Zustand persistido en `aura_guest_cart`. Decrementar desde uno elimina el item.
+- Login, registro y Google OAuth transfieren los items locales al servidor.
+- Un usuario autenticado consulta su carrito remoto; si está vacío, la UI conserva temporalmente los items locales.
+- Incrementar, decrementar o eliminar después del login todavía modifica el store local. La sincronización continua con la API está pendiente.
+- El cupón aplicado también vive en el store local y se recalcula al cambiar productos.
 
-### Propósito
+### API
 
-Cada usuario autenticado tiene un carrito donde acumula productos antes de comprar.
+- `GET /api/cart`: carrito con perfume, diseñador y decant.
+- `POST /api/cart/add`: `perfumeId`, `quantity` opcional y `decantId` opcional.
+- `DELETE /api/cart/remove/:itemId`: elimina un item propio.
+- Todas requieren Bearer token.
 
-### Reglas
+## 4. Órdenes y checkout
 
-- Un usuario puede tener **un solo carrito** activo (relación 1:1).
-- El carrito se crea automáticamente cuando el usuario agrega el primer producto.
-- Cada item del carrito referencia un **Perfume** (obligatorio) y opcionalmente un **Decant** (si eligió un tamaño específico).
-- Si se elimina el usuario, se elimina su carrito en cascada.
+### Flujo implementado
 
-### Estado
+1. El usuario autenticado revisa productos, entrega, contacto, moneda, pago y cupón.
+2. El servidor valida el payload y obtiene precios y stock actuales.
+3. Calcula subtotal original, descuento de productos, descuento de cupón, envío y total.
+4. Dentro de una transacción consume el cupón, crea `Order` y `OrderItem`, decrementa stock y vacía el carrito remoto.
+5. La orden nace en `PENDING` y se devuelve con sus relaciones.
+6. Se notifica a los administradores por push; un fallo de notificación no revierte la compra.
+7. El checkout muestra confirmación y genera WhatsApp con los importes devueltos por el servidor.
 
-- El carrito no tiene estado (siempre está "activo").
-- Al crear una orden, el carrito se vacía (no se elimina, se limpian los items).
+### Precios y stock
 
-### Implementado actualmente (frontend)
+- El `OrderItem.price` conserva el precio unitario cobrado al comprar.
+- Un frasco usa el precio vigente del perfume; su descuento porcentual se registra en los totales.
+- Un decant usa su propio precio y no recibe el descuento del frasco.
+- Se valida stock tanto del perfume como del decant según el item y se verifica que el decant pertenezca al perfume.
+- Delivery cuesta 5 USD si el total de productos después de cupón es menor a 200 USD; desde 200 USD es gratuito. Pickup siempre tiene envío 0.
+- El servidor ignora los totales del cliente al calcular los importes persistidos.
 
-- Existe una implementación funcional en UI con datos mock locales.
-- Se pueden incrementar/decrementar cantidades por item.
-- Si un item llega a cantidad 0 por decremento, se elimina de la lista.
-- El resumen calcula en tiempo real: subtotal, descuento, envío y total.
-- Regla de envío en frontend actual:
-  - Umbral de envío gratis: 200 USD
-  - Si no se alcanza el umbral, aplica 5 USD de envío
-- El progreso al envío gratis se muestra con barra dinámica y mensaje de monto restante.
-- El descuento se renderiza solo cuando es mayor a 0.
+### Pago y estados
 
-### API implementada
-
-- Todas las rutas requieren Bearer token.
-- `GET /api/cart` devuelve el carrito del usuario, con items, perfume, diseñador y decant cuando aplique.
-- `POST /api/cart/add` agrega un perfume al carrito. Recibe `perfumeId`, `quantity` opcional y `decantId` opcional.
-- Al agregar la misma combinación de perfume y decant, se incrementa la cantidad existente.
-- `DELETE /api/cart/remove/:itemId` elimina un item solo si pertenece al carrito del usuario autenticado.
-
-### Pendiente
-
-- [ ] Reemplazar fuente mock local por API real del carrito
-- [ ] Sincronizar carrito localStorage ↔ servidor para usuarios no autenticados
-
----
-
-## 4. Órdenes
-
-### Propósito
-
-Registrar las compras realizadas por los usuarios.
-
-### Flujo
-
-1. El usuario revisa su carrito y procede al checkout.
-2. Se calculan subtotal, descuento, envío y total (validados server-side).
-3. Se valida el stock de cada ítem (perfume y decant).
-4. Se crea la orden con estado `PENDING` dentro de una transacción.
-5. Se decrementa el stock de los ítems comprados.
-6. Se vacía el carrito del usuario.
-7. El usuario completa el pago → estado `CONFIRMED`.
-8. El administrador prepara el envío → estado `SHIPPED`.
-9. El usuario recibe → estado `DELIVERED`.
-10. El usuario o admin pueden cancelar → estado `CANCELLED`.
-
-### Reglas
-
-- Cada item de la orden guarda el **precio en el momento de la compra** (no el precio actual del perfume/decant).
-- Una orden puede tener items de tipo **Perfume** (frasco completo) o **Decant** (fracción).
-- Si el ítem tiene `decantId`, el precio se toma del decant. Si no, del perfume (ya con descuento aplicado).
-- El envío es gratuito para delivery con total ≥ $200. Bajo ese umbral, $5. Pickup no tiene costo de envío.
-- Métodos de pago soportados: `MOBILE_PAYMENT`, `BINANCE`, `ZINLI`. Monedas: `VES`, `USD`.
+- Checkout acepta monedas `VES` y `USD`, y proveedores `MOBILE_PAYMENT`, `BINANCE` y `ZINLI`.
+- Prisma incluye `CASH`, pero `CreateOrderSchema` no lo admite actualmente.
+- Estados previstos: `PENDING → CONFIRMED → SHIPPED → DELIVERED`, o `CANCELLED`.
+- El historial y detalle del usuario están implementados. El endpoint para cambiar estados y la integración con un proveedor de pago real están pendientes.
 
 ### Endpoints
 
-- `GET /api/orders` — Lista las órdenes del usuario autenticado
-- `POST /api/orders` — Crea una orden (body validado con Zod, requiere Bearer token)
-- `GET /api/orders/[id]` — Detalle de una orden específica
+- `GET /api/orders`: órdenes del usuario autenticado.
+- `POST /api/orders`: crea una orden propia.
+- `GET /api/orders/[id]`: detalle solo si pertenece al usuario.
 
-### Implementado
+## 5. Cupones
 
-- [x] Schema Zod `CreateOrderSchema` con validación de enums UPPERCASE
-- [x] `createOrder` — transacción con validación de stock, creación de Order+OrderItems, vaciado de carrito
-- [x] `getOrders` y `getOrderById` — consultas con includes completos
-- [x] API routes con autenticación Bearer token
-- [x] Fetch helpers en `src/lib/api/orders.ts`
-- [x] Const objects UPPERCASE sincronizados con Prisma enums: `DeliveryMethod`, `PaymentCurrency`, `PaymentProvider`
+- Tipos: `PERCENTAGE` hasta 100% y `FIXED`.
+- El código se normaliza a mayúsculas, es único y admite letras, números, guiones y guiones bajos.
+- Puede definir compra mínima, expiración, límite de usos y estado activo.
+- El descuento se calcula sobre productos después del descuento propio de los perfumes y nunca supera ese total.
+- La compra mínima usa ese mismo neto de productos. El umbral de envío gratis también descuenta el cupón.
+- `POST /api/coupons/validate` recibe `code` y `subtotal` como total neto de productos.
+- `/admin/coupons` y su CRUD requieren administrador.
+- Al crear la orden se revalida y consume el cupón con una actualización condicional dentro de la transacción.
+- `Order` conserva `couponId`, `couponCode` y `couponDiscount`; `discount` incluye producto y cupón.
 
-### Pendiente
+## 6. Descubrimiento por acordes
 
-- [ ] Integrar `useCreateOrder` hook en el Checkout.tsx (reemplazar console.log)
-- [ ] Conectar con proveedor de pagos real
-- [ ] Panel de administración para cambiar estados de órdenes
+- El detalle enlaza a `/acordes/[slug]`.
+- Se buscan perfumes que compartan al menos un acorde y se excluye el perfume de origen.
+- El orden considera cantidad de acordes compartidos, rating y nombre.
+- Cada tarjeta indica los acordes coincidentes.
 
-### Tipos de perfume
+## 7. Descubrimiento por notas
 
-- `ARABIC` — Perfumes árabes/aceites
-- `DESIGNER` — Perfumes de diseñador (Dior, Chanel, etc.)
-- `DECANT` — Decants (fracciones de ml)
-- `NICHE` — Perfumes de nicho
+- Cada nota enlaza a `/notas/[id]`; el ID evita depender del nombre visible.
+- `getCards` y `GET /api/perfumes` aceptan `noteId` mediante `PerfumeNote`.
+- `Note.normalizedName` deduplica nombres; `PerfumeNote` conserva la etapa `TOP`, `HEART` o `BASE`.
+- La página muestra total, tarjetas por rating y estado vacío con acceso al catálogo.
 
-### Géneros
+## 8. Reseñas y comunidad
 
-- `MALE` — Hombre
-- `FEMALE` — Mujer
-- `UNISEX` — Unisex
+- Existe una reseña por `(userId, perfumeId)`.
+- Crear, editar o eliminar recalcula `perfume.rating` y `perfume.reviewCount`.
+- Solo el autor edita o elimina su reseña.
+- `ReviewVote` deduplica por `(reviewId, userId)`; repetir el mismo voto lo retira y cambiarlo actualiza los contadores.
+- Los votos de perfume se deduplican por `(userId, perfumeId, category)`.
 
-### Métricas comunitarias
+| Categoría               | Valores                                |
+| ----------------------- | -------------------------------------- |
+| `season`                | `winter`, `spring`, `summer`, `autumn` |
+| `timeOfDay`             | `day`, `night`                         |
+| `longevity`             | `weak`, `moderate`, `long`, `veryLong` |
+| `sillage`, `projection` | `soft`, `moderate`, `heavy`, `huge`    |
+| `feeling`               | `love`, `like`, `dislike`, `hate`      |
 
-Cada perfume puede tener votos de la comunidad en 4 dimensiones:
+## 9. Administración
 
-- **Longevidad**: scarce, weak, moderate, long, veryLong
-- **Estela (Sillage)**: soft, moderate, heavy, huge
-- **Temporada (Season)**: winter, spring, summer, autumn + day/night
-- **Sentimiento (Feeling)**: love, like, indifferent, dislike, hate
+- El dashboard resume ventas, pedidos, inventario y actividad reciente.
+- Hay gestión de perfumes, decants, diseñadores, acordes, notas, cupones e insumos. Tags, banners y posts tienen API, pero no páginas propias en el menú administrativo actual.
+- La tabla de pedidos permite consultar y filtrar; todavía no cambia estados.
+- Las mutaciones de catálogo y contenido protegidas requieren `ADMIN`.
+- Las acciones administrativas muestran toasts y revalidan las vistas afectadas.
 
----
+## 10. Inventario de insumos
 
-## 5. Cupones de Descuento
+- `Supply` define nombre único, categoría, unidad, stock, stock mínimo, costo unitario y activación.
+- Categorías: `DECANT_BOTTLE`, `GLOVES`, `SYRINGE`, `BOX`, `BAG`, `OTHER`.
+- Unidades: `UNIT`, `PAIR`, `ML`.
+- `PURCHASE` suma stock, exige costo unitario y recalcula el costo promedio ponderado.
+- `CONSUMPTION` exige stock suficiente, resta cantidad y valora el consumo al costo vigente; puede asociarse a una orden.
+- `RETURN` repone stock y valora la devolución al costo vigente.
+- `ADJUSTMENT` interpreta `quantity` como el stock final y guarda la diferencia, que puede ser negativa.
+- Las métricas incluyen compras, consumo neto de devoluciones, valor del inventario e insumos en o bajo su mínimo.
+- Un insumo con movimientos no se elimina: se desactiva para conservar trazabilidad.
 
-### Reglas
+## 11. Imágenes y uploads
 
-- Los cupones pueden ser porcentuales (`PERCENTAGE`, hasta 100%) o de monto fijo (`FIXED`).
-- El código se normaliza a mayúsculas y es único.
-- Pueden configurar compra mínima, fecha de expiración, límite de usos y estado activo.
-- El descuento se calcula sobre el total de productos después de los descuentos propios de cada perfume.
-- El descuento del cupón nunca supera el total de productos.
-- La compra mínima y el umbral de envío gratis se evalúan después de los descuentos de productos; el envío gratis considera también el cupón.
+- `POST /api/uploads` requiere administrador y campos multipart `images`; `prefix` es opcional.
+- Cloudinary devuelve URL segura y `public_id` por cada imagen.
+- Se aceptan JPEG, PNG, WebP, AVIF y GIF, hasta 10 MB por archivo y con el límite de archivos definido en `uploads/schema.ts`.
+- Los helpers de perfume, decant y nota derivan rutas WebP según sus convenciones; los uploads nuevos no usan S3.
 
-### Integración
+## 12. Notificaciones push
 
-- CRUD administrativo en `/admin/coupons`; sus endpoints requieren un administrador autenticado.
-- `POST /api/coupons/validate` permite validar y aplicar un cupón desde el carrito o checkout.
-- Al crear la orden, el cupón se vuelve a validar y su uso se incrementa dentro de la misma transacción.
-- La orden guarda el código, la relación opcional con el cupón y el monto del descuento para conservar el historial.
-
----
-
-## 6. Búsqueda por Acordes Similares
-
-- El detalle de cada perfume enlaza a `/acordes/[slug]`.
-- La búsqueda usa los IDs de todos los acordes del perfume seleccionado y excluye ese perfume de los resultados.
-- Un perfume aparece cuando comparte al menos uno de los acordes; no necesita contener todos.
-- Los resultados se ordenan por cantidad de acordes compartidos, rating y nombre.
-- Cada tarjeta indica cuántos y cuáles acordes comparte con el perfume de origen.
-
----
-
-## 7. Búsqueda por Nota Olfativa
-
-- Cada nota del detalle enlaza a `/notas/[id]` usando su ID, ya que el nombre no es único.
-- `getCards` y `GET /api/perfumes` aceptan `noteId` y filtran mediante la relación `PerfumeNote`.
-- La pantalla muestra la nota, el total de perfumes y las tarjetas ordenadas por rating.
-- Las notas sin perfumes asociados muestran un estado vacío con acceso al catálogo.
-
----
-
-## Plantilla para nuevas reglas
-
-```markdown
-## N. [Nombre de la Regla]
-
-### Propósito
-
-[Descripción breve]
-
-### Reglas
-
-- [Regla 1]
-- [Regla 2]
-
-### Integración
-
-[Módulo/s involucrados]
-
-### Pendiente
-
-- [ ] [Tarea pendiente]
-```
+- Administradores pueden registrar y eliminar suscripciones mediante `/api/push/subscribe` y `/api/push/unsubscribe` con Bearer token.
+- Cada endpoint de suscripción es único y pertenece a un usuario.
+- Una nueva orden notifica a todos los administradores suscritos.
+- Suscripciones que responden 404 o 410 se eliminan; otros fallos se registran sin impedir la creación de la orden.

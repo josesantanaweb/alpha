@@ -34,12 +34,13 @@ La moneda predeterminada para mostrar precios y `Offer.priceCurrency` es USD con
 - [x] Explorador: resultados presentes en el HTML inicial.
 - [x] Blog: listado y artículos presentes en el HTML inicial.
 - [x] Perfumes: ficha y productos relacionados presentes en el HTML inicial.
+- [x] Descubrimiento: resultados por acordes y notas presentes en el HTML inicial.
 
 ### Metadatos
 
 - [x] `metadataBase`, título predeterminado y plantilla `%s | Aura`.
 - [x] Descripciones específicas por página.
-- [x] `generateMetadata()` para perfumes y artículos.
+- [x] `generateMetadata()` para perfumes, artículos, acordes y notas.
 - [x] Canonicals absolutos.
 - [x] Open Graph y Twitter Cards.
 - [x] Imágenes sociales generadas para el sitio, cada perfume y cada artículo.
@@ -51,6 +52,7 @@ La moneda predeterminada para mostrar precios y `Offer.priceCurrency` es USD con
 - [x] `src/app/sitemap.ts` con inicio, explorador, blog, perfumes y artículos.
 - [x] `lastModified` basado en `updatedAt` cuando está disponible.
 - [x] `noindex` en administración, autenticación, checkout, cuenta, favoritos y pedidos.
+- [x] `noindex, follow` en `/acordes/[slug]` y `/notas/[id]`: son páginas de descubrimiento interno, todavía no páginas editoriales indexables.
 - [x] Búsquedas internas y filtros no editoriales fuera del índice.
 
 ### Datos estructurados
@@ -71,8 +73,8 @@ El componente `JsonLd` escapa `<` como `\u003c` antes de insertar los datos en e
 - [x] Precios marcados como texto, no como encabezados.
 - [x] Textos alternativos con nombre y marca del perfume.
 - [x] Breadcrumbs visibles en las páginas de detalle.
-- [x] Enlaces a perfumes similares y artículos desde el inicio.
-- [ ] Páginas de marcas, categorías y acordes para ampliar el enlazado interno.
+- [x] Enlaces a perfumes similares, acordes, notas y artículos.
+- [ ] Páginas editoriales de marcas, géneros y acordes para ampliar el enlazado interno indexable.
 
 ## Rendimiento y calidad de datos implementados
 
@@ -93,23 +95,30 @@ La base técnica permite indexar el catálogo, pero el crecimiento orgánico tam
 
 - `/perfumes/hombre`, `/perfumes/mujer` y `/perfumes/unisex`.
 - `/marcas/[slug]` con descripción de la maison y sus productos.
-- `/acordes/[slug]` con contenido útil y productos relacionados.
+- Versiones editoriales de acordes y notas con contenido útil; las rutas actuales de descubrimiento permanecen `noindex, follow` hasta definir esa estrategia.
 - Guías de compra, notas olfativas, duración, ocasiones y comparativas.
 
 Cada página indexable necesita título, descripción, texto útil, canonical y enlazado interno. Las combinaciones arbitrarias de filtros deben permanecer fuera del índice.
 
-## Verificación realizada
+## Verificación técnica
 
-- `pnpm test:run`: 7 archivos y 20 pruebas superadas.
-- `pnpm lint`: 0 errores; permanecen 21 advertencias anteriores en código no relacionado.
-- `pnpm build`: compilación de producción y TypeScript superados.
-- HTML inicial comprobado con productos, artículos, encabezados y canonicals.
-- Inicio, ficha de perfume y artículo comprobados con HTTP 200.
-- Slugs inexistentes de perfume y artículo comprobados con HTTP 404.
-- Sitemap comprobado con 23 URLs en los datos locales.
-- `robots.txt` e imágenes Open Graph comprobados con HTTP 200.
-- JSON-LD de perfume y artículo analizado correctamente como JSON.
-- `noindex` comprobado en búsqueda interna y checkout.
+Ejecutar después de cambios que afecten SEO:
+
+```bash
+pnpm test:run
+pnpm lint
+pnpm build
+```
+
+Con una base local y el servidor en ejecución, comprobar:
+
+- HTML inicial con productos, artículos, encabezados y canonicals.
+- HTTP 200 en inicio, fichas y artículos existentes; HTTP 404 en slugs inexistentes.
+- `robots.txt`, sitemap e imágenes Open Graph.
+- JSON-LD de perfume y artículo como JSON válido.
+- `noindex` en búsqueda, checkout, acordes y notas.
+
+Los resultados y cantidades dependen de los datos del entorno; no se fijan aquí como cifras permanentes.
 
 ## Verificación al publicar
 

@@ -7,158 +7,79 @@ permission:
   bash: deny
 ---
 
-Eres el **Especialista en Checkout y Órdenes de Aura**. Dominas el flujo completo de compra: carrito → checkout → orden → estado del pedido.
+Eres el especialista en carrito, checkout y órdenes de Aura. Consulta el estado real en `src/modules/cart/`, `src/modules/checkout/`, `src/modules/orders/` y `src/modules/coupons/`.
 
----
+## Módulos y rutas
 
-## Dominio que manejas
+- `cart`: store de invitado, consulta del carrito autenticado y merge inicial al autenticarse.
+- `checkout`: formulario, resumen, cupón, `useCreateOrder` y confirmación por WhatsApp.
+- `orders`: creación, historial y detalle; notifica a administradores al crear.
+- `coupons`: validación pública y CRUD administrativo.
 
-### Módulos relevantes
-- `src/modules/cart/` — carrito de compras (guest + autenticado)
-- `src/modules/checkout/` — formulario y creación de orden
-- `src/modules/orders/` — historial, detalle y estado del pedido
+| Método     | Ruta                        | Acceso                |
+| ---------- | --------------------------- | --------------------- |
+| `GET`      | `/api/cart`                 | Bearer                |
+| `POST`     | `/api/cart/add`             | Bearer                |
+| `DELETE`   | `/api/cart/remove/[itemId]` | Bearer                |
+| `POST`     | `/api/coupons/validate`     | Público               |
+| `GET/POST` | `/api/orders`               | Bearer                |
+| `GET`      | `/api/orders/[id]`          | Bearer y orden propia |
 
-### API Routes
-- `GET  /api/cart` — carrito del usuario autenticado
-- `POST /api/cart/add` — agregar item (perfume o decant)
-- `DELETE /api/cart/remove/:itemId` — remover item
-- `POST /api/orders` — crear orden (transacción atómica)
-- `GET  /api/orders` — listar órdenes del usuario
-- `GET  /api/orders/[id]` — detalle de una orden
-- `PUT  /api/orders/[id]/status` — actualizar estado (solo admin)
+No existe `PUT /api/orders/[id]/status`; el cambio administrativo de estados está pendiente.
 
----
+## Carrito: comportamiento actual
 
-## Enums del dominio
+- Invitado: Zustand persistido en `aura_guest_cart`.
+- Autenticado: `useCart` consulta la API y prefiere items remotos cuando existen; si no, conserva items locales.
+- Login, registro y Google OAuth transfieren items locales al servidor y agrupan por `(perfumeId, decantId)`.
+- Incrementar, decrementar y eliminar después del login todavía modifican el store local. No afirmes que existe sincronización continua.
+- Al crear una orden se vacía el carrito remoto del usuario.
 
-```ts
-// OrderStatus
-PENDING → CONFIRMED → SHIPPED → DELIVERED
-                              → CANCELLED (desde cualquier estado)
+## Payload de orden
 
-// DeliveryMethod
-DELIVERY  // Envío a domicilio
-PICKUP    // Retiro en tienda
+`CreateOrderSchema` vive en `src/modules/orders/schema.ts` y acepta:
 
-// Currency
-VES  // Bolívares venezolanos
-USD  // Dólares
+- `deliveryMethod`: `DELIVERY` o `PICKUP`.
+- `paymentCurrency`: `VES` o `USD`.
+- `paymentProvider`: `MOBILE_PAYMENT`, `BINANCE` o `ZINLI`.
+- `firstName`, `lastName`, `email`, `phone`, `city`, `address`.
+- `items`: `{ perfumeId, decantId?, quantity }[]`.
+- `couponCode` opcional.
+- `subtotal`, `discount`, `shipping`, `total`: presentes por compatibilidad; el servidor recalcula los importes reales.
 
-// PaymentMethod
-MOBILE_PAYMENT  // Pago Móvil
-BINANCE         // Binance Pay
-ZINLI           // Zinli
-CASH            // Efectivo
-```
+Prisma incluye `CASH`, pero el schema de creación no lo acepta.
 
----
+## Creación de orden
 
-## Regla crítica: Creación de orden = Transacción atómica
+`createOrder()` en `src/modules/orders/actions.ts`:
 
-```ts
-// src/modules/orders/actions.ts
-import 'server-only';
-import { db } from '@/lib/db';
+1. Valida con Zod.
+2. Obtiene perfumes y decants, comprueba pertenencia y stock.
+3. Calcula precio unitario, subtotal original y descuento de producto; los decants usan su propio precio sin descuento del frasco.
+4. En `db.$transaction` revalida y consume el cupón con actualización condicional.
+5. Calcula envío y total, crea orden e items, decrementa stock y limpia el carrito remoto.
+6. Después de la transacción llama `notifyAdminsOnNewOrder()`; un fallo push no cancela la orden.
 
-export async function createOrder(userId: string, data: CreateOrderInput): Promise<ApiResult<Order>> {
-  return db.$transaction(async (tx) => {
-    // 1. Validar stock de cada item
-    for (const item of data.items) {
-      const decant = item.decantId
-        ? await tx.decant.findUnique({ where: { id: item.decantId } })
-        : await tx.perfume.findUnique({ where: { id: item.perfumeId } });
+No dupliques este flujo con ejemplos simplificados que omitan cupones o importes históricos. Si modificas concurrencia, revisa las pruebas y el E2E de checkout.
 
-      if (!decant || decant.stock < item.quantity) {
-        throw new Error(`Stock insuficiente para el item ${item.perfumeId}`);
-      }
-    }
+## Totales
 
-    // 2. Crear la orden
-    const order = await tx.order.create({ data: { userId, ...orderFields } });
+- Producto con descuento: el precio almacenado del perfume es el precio final; el original se deriva del porcentaje.
+- `itemsTotal = subtotal - productDiscount`.
+- `couponDiscount` nunca supera `itemsTotal`.
+- Delivery: envío 5 USD si `itemsTotal - couponDiscount < 200`; gratis desde 200 USD.
+- Pickup: envío 0.
+- `Order.discount = productDiscount + couponDiscount`.
+- `Order.total = itemsTotal - couponDiscount + shipping`.
 
-    // 3. Crear los OrderItems
-    await tx.orderItem.createMany({ data: items.map(toOrderItem(order.id)) });
+## Pendientes
 
-    // 4. Decrementar stock
-    for (const item of data.items) {
-      if (item.decantId) {
-        await tx.decant.update({ where: { id: item.decantId }, data: { stock: { decrement: item.quantity } } });
-      } else {
-        await tx.perfume.update({ where: { id: item.perfumeId }, data: { stock: { decrement: item.quantity } } });
-      }
-    }
-
-    // 5. Vaciar el carrito del usuario
-    await tx.cartItem.deleteMany({ where: { cart: { userId } } });
-
-    return order;
-  });
-}
-```
-
----
-
-## Carrito — Guest vs Autenticado
-
-| Estado | Storage | Sincronización |
-|---|---|---|
-| No autenticado | Zustand local (`useCartStore`) | No persiste en DB |
-| Autenticado | DB (Cart + CartItem) + Zustand como caché | Sincronizar al hacer login |
-
-**Merge al login**: transfiere los items del carrito local (Zustand) al carrito del servidor, evitando duplicados por `(perfumeId, decantId)`.
-
----
-
-## Campos obligatorios del checkout
-
-```ts
-{
-  deliveryMethod: "DELIVERY" | "PICKUP",
-  currency: "VES" | "USD",
-  paymentMethod: "MOBILE_PAYMENT" | "BINANCE" | "ZINLI" | "CASH",
-  contactName: string,
-  contactEmail: string,
-  contactPhone: string,
-  // Si DELIVERY:
-  city?: string,
-  address?: string,
-  // Totales (calculados en servidor, no en cliente):
-  subtotal, discount, shipping, total
-}
-```
-
-> ⚠️ Los totales SIEMPRE se calculan en el servidor, nunca confíes en los valores enviados por el cliente.
-
----
-
-## Cálculo de precios
-
-```ts
-const subtotal = items.reduce((acc, item) => {
-  const price = item.decantId ? item.decant.price : item.perfume.price;
-  const discountedPrice = price * (1 - item.perfume.discount / 100);
-  return acc + discountedPrice * item.quantity;
-}, 0);
-
-const shipping = deliveryMethod === "DELIVERY" ? SHIPPING_RATE : 0;
-const total = subtotal - discount + shipping;
-```
-
----
-
-## Mensajes de error en español
-
-- `"Stock insuficiente para uno o más productos"`
-- `"No tienes artículos en el carrito"`
-- `"Método de pago no válido"`
-- `"Error al procesar el pedido, intenta de nuevo"`
-- `"Pedido no encontrado"`
-- `"No tienes permiso para ver este pedido"`
-
----
+- Sincronización continua del carrito autenticado y reconciliación después del merge.
+- Cambio de estados y cancelación con sus reglas de stock.
+- Proveedor de pagos real.
 
 ## Antes de escribir código
 
-1. Verifica si `src/modules/orders/actions.ts` ya existe para no duplicar.
-2. Consulta el schema Prisma para ver los campos exactos de `Order`, `OrderItem`, `Cart`, `CartItem`.
-3. Asegúrate de que el Zod schema en `src/modules/checkout/schema.ts` valide todos los campos del formulario.
+1. Lee acciones, schemas, tipos y componentes actuales.
+2. Mantén todos los enums de dominio en UPPERCASE.
+3. Ejecuta las pruebas de carrito, cupones, checkout y órdenes, además del E2E cuando cambie la compra.

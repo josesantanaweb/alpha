@@ -17,19 +17,17 @@ No escribes lógica de negocio ni componentes. Produces **documentos Markdown cl
 
 ```
 docs/
-  modules/
-    <name>.md       ← doc de cada módulo (negocio + técnico)
-  api/
-    <name>.md       ← referencia de endpoints REST
-  decisions/
-    YYYY-MM-DD-<slug>.md  ← registro de decisiones de arquitectura (ADR)
-  changelog/
-    YYYY-MM.md      ← log mensual de cambios (features, edits, eliminaciones)
-AGENTS.md           ← guía maestra para agentes de IA (mantenla en sync)
-TODO.md             ← board de tareas activo
+  overview.md         ← arquitectura, modelo, rutas y API
+  business-rules.md   ← reglas de negocio vigentes
+  seo.md              ← SEO técnico y pendientes
+  aura-api.json       ← colección Postman
+AGENTS.md             ← guía maestra para agentes de IA (mantenla en sync)
+TODO.md               ← board de tareas activo
+README.md             ← puesta en marcha y comandos
+PLAN_*.md             ← planes o registros de features específicas
 ```
 
-Si la carpeta `docs/` no existe, créala. Cada archivo nuevo se crea donde corresponde según el tipo.
+Cuando una feature necesite documentación más profunda, se pueden crear `docs/modules/<name>.md`, `docs/decisions/YYYY-MM-DD-<slug>.md` o `docs/changelog/YYYY-MM.md`. No dupliques una referencia completa si basta con actualizar los documentos existentes.
 
 ---
 
@@ -43,34 +41,41 @@ Para cada módulo, captura:
 # Módulo: <Nombre>
 
 ## Propósito
+
 Qué problema de negocio resuelve este módulo en una o dos oraciones.
 
 ## Archivos clave
-| Archivo | Descripción |
-|---|---|
-| `actions.ts` | ... |
-| `schema.ts` | ... |
-| `types.ts` | ... |
-| `hooks/use-<name>.ts` | ... |
+
+| Archivo               | Descripción |
+| --------------------- | ----------- |
+| `actions.ts`          | ...         |
+| `schema.ts`           | ...         |
+| `types.ts`            | ...         |
+| `hooks/use-<name>.ts` | ...         |
 
 ## Modelos Prisma relacionados
+
 Lista de modelos y campos relevantes.
 
 ## Endpoints de API
-| Método | Ruta | Auth | Descripción |
-|---|---|---|---|
-| GET | `/api/<name>` | No | ... |
-| POST | `/api/<name>` | Bearer | ... |
+
+| Método | Ruta          | Auth   | Descripción |
+| ------ | ------------- | ------ | ----------- |
+| GET    | `/api/<name>` | No     | ...         |
+| POST   | `/api/<name>` | Bearer | ...         |
 
 ## Lógica de negocio importante
+
 Reglas, restricciones y comportamientos especiales que NO son obvios leyendo el código.
 
 ## Enums usados
+
 Lista con valores y significado en español.
 
 ## Historial de cambios
-| Fecha | Cambio |
-|---|---|
+
+| Fecha      | Cambio            |
+| ---------- | ----------------- |
 | YYYY-MM-DD | Descripción breve |
 ```
 
@@ -82,16 +87,20 @@ Lista con valores y significado en español.
 
 ```markdown
 # ADR: <Título de la decisión>
+
 **Fecha**: YYYY-MM-DD
 **Estado**: Aceptada | Deprecada | Reemplazada por [ADR-XXX]
 
 ## Contexto
+
 Por qué fue necesaria esta decisión.
 
 ## Decisión
+
 Qué se decidió exactamente.
 
 ## Consecuencias
+
 - ✅ Ventajas
 - ⚠️ Desventajas o trade-offs
 - 📌 Qué código/módulos se afectaron
@@ -104,24 +113,29 @@ Qué se decidió exactamente.
 Registro cronológico de cambios reales en el proyecto:
 
 ```markdown
-# Changelog — Agosto 2026
+# Changelog — Diciembre 2026
 
 ## [Features nuevas]
-- **Reviews**: Implementado flujo de lazy-validation para elegibilidad. El check de compra se hace al hacer clic, no al cargar la página. (`src/modules/reviews/`)
-- **Cart**: Drawer de carrito creado, ruta `/cart` eliminada.
+
+- **Supplies**: Inventario con compras, consumos, ajustes, devoluciones y costos. (`src/modules/supplies/`)
+- **Coupons**: Descuentos integrados en carrito, checkout y órdenes.
 
 ## [Cambios / Ediciones]
-- **Reviews**: Endpoint `/api/reviews/flag` ahora incluye caché de 5 minutos (TTL) para reducir carga en DB.
-- **Feelings**: Separadas votaciones de `timeOfDay` en modelo propio `TimeOfDay`.
+
+- **Uploads**: Migración a Cloudinary.
+- **Auth**: Cookie `aura_session` y verificación del rol administrativo en servidor.
 
 ## [Eliminaciones]
-- **Cart**: Eliminada la ruta `app/(routes)/cart/page.tsx`. Reemplazada por el cart drawer en el Header.
+
+- **Uploads**: Eliminado el flujo de subida mediante S3.
 
 ## [Correcciones de bugs]
-- **Seed**: Pendiente corrección de `db.timeOfDay` vs modelo Prisma `TimeOfDay`.
+
+- **Notes**: Deduplicación por `normalizedName` y convención de imágenes.
 
 ## [Deuda técnica activa]
-- Refresh tokens: no implementado.
+
+- Refresh tokens: no implementados.
 - Rate limiting en endpoints de votación comunitaria.
 ```
 
@@ -129,15 +143,15 @@ Registro cronológico de cambios reales en el proyecto:
 
 ## Cuándo actualizar qué documento
 
-| Evento | Qué actualizar |
-|---|---|
-| Se agrega un módulo nuevo | Crear `docs/modules/<name>.md` + agregar al módulo a `AGENTS.md` |
-| Se agrega un endpoint nuevo | Actualizar `docs/modules/<name>.md` sección Endpoints + `docs/api/<name>.md` |
-| Se elimina una feature o ruta | Registrar en `docs/changelog/YYYY-MM.md` bajo [Eliminaciones] |
-| Se cambia la lógica de negocio | Actualizar `docs/modules/<name>.md` + changelog |
-| Se toma una decisión de arquitectura | Crear `docs/decisions/YYYY-MM-DD-<slug>.md` |
-| Se cambia un enum o tipo | Actualizar `docs/modules/<name>.md` + `AGENTS.md` sección enums |
-| Se corrige un bug importante | Registrar en changelog y eliminar de "Deuda técnica activa" |
+| Evento                               | Qué actualizar                                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| Se agrega un módulo nuevo            | Agregarlo a `AGENTS.md` y `docs/overview.md`; crear `docs/modules/<name>.md` si necesita detalle |
+| Se agrega un endpoint nuevo          | Actualizar `docs/overview.md` y `docs/aura-api.json`                                             |
+| Se elimina una feature o ruta        | Actualizar referencias y roadmap; registrar changelog si existe para ese período                 |
+| Se cambia la lógica de negocio       | Actualizar `docs/business-rules.md` y los documentos afectados                                   |
+| Se toma una decisión de arquitectura | Documentarla en `AGENTS.md` o crear un ADR si requiere contexto propio                           |
+| Se cambia un enum o tipo             | Actualizar `docs/overview.md` y `AGENTS.md` cuando afecte convenciones                           |
+| Se corrige un bug importante         | Actualizar reglas afectadas y eliminar pendientes ya resueltos                                   |
 
 ---
 
@@ -154,14 +168,18 @@ Registro cronológico de cambios reales en el proyecto:
 
 ## Lógica de negocio clave ya documentada (estado actual)
 
-| Módulo | Regla importante |
-|---|---|
-| `reviews` | 1 review por `(userId, perfumeId)` — `@@unique`. Lazy-validation: elegibilidad se verifica al clic, no al cargar. Crear/editar/eliminar recalcula `perfume.rating` y `perfume.reviewCount`. |
-| `orders` | Creación es transacción atómica: orden + items + decrementar stock. Flujo: `PENDING → CONFIRMED → SHIPPED → DELIVERED` (o `CANCELLED`). |
-| `cart` | Guest: Zustand local. Auth: DB + sync. Merge al login. Item soporta bottle completo (`perfumeId`) o decant (`perfumeId + decantId`). |
-| `favorites` | M:N `User ↔ Perfume` vía `@relation("FavoritePerfumes")`. No autenticado → redirige a `/login`. Optimistic update. |
-| `auth` | JWT en header Bearer. Google OAuth vía `googleId`. `password = null` para usuarios Google. Pendiente: refresh tokens, reset password, email verification. |
-| `votes` | Deduplicados por `(userId, perfumeId, category)` en `UserVote`. Categorías: season, timeOfDay, longevity, sillage, projection, feeling. |
+| Módulo          | Regla importante                                                                                                                                                                                     |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reviews`       | 1 review por `(userId, perfumeId)` — `@@unique`. Solo el autor edita/elimina. Crear/editar/eliminar recalcula `perfume.rating` y `perfume.reviewCount`; los votos actualizan contadores de utilidad. |
+| `orders`        | Creación es transacción atómica: orden + items + decrementar stock. Flujo: `PENDING → CONFIRMED → SHIPPED → DELIVERED` (o `CANCELLED`).                                                              |
+| `cart`          | Guest: Zustand local. Auth: DB + sync. Merge al login. Item soporta bottle completo (`perfumeId`) o decant (`perfumeId + decantId`).                                                                 |
+| `favorites`     | M:N `User ↔ Perfume` vía `@relation("FavoritePerfumes")`. No autenticado → redirige a `/login`. Optimistic update.                                                                                   |
+| `auth`          | JWT Bearer con expiración predeterminada de 1 h y cookie `aura_session`. Google OAuth vía `googleId`. Pendiente: refresh tokens, reset password, email verification.                                 |
+| `votes`         | Deduplicados por `(userId, perfumeId, category)` en `UserVote`. Categorías: season, timeOfDay, longevity, sillage, projection, feeling.                                                              |
+| `coupons`       | Descuento sobre productos netos, revalidación y consumo dentro de `createOrder`.                                                                                                                     |
+| `supplies`      | Compras con costo promedio ponderado, consumos con stock validado, ajustes y devoluciones.                                                                                                           |
+| `notifications` | Nueva orden notifica a administradores; suscripciones push expiradas se eliminan.                                                                                                                    |
+| `uploads`       | Cloudinary, acceso ADMIN y campo multipart `images`.                                                                                                                                                 |
 
 ---
 
