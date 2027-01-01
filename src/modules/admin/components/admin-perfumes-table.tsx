@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactElement } from "react";
+import { useCallback, useMemo, useState, type ReactElement } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Gender, PerfumeType } from "@prisma/client";
@@ -24,12 +24,13 @@ import {
   ADMIN_PAGE_SIZE_OPTIONS,
   PERFUME_TYPE_LABELS,
 } from "@/constants";
-import { deletePerfumes } from "@/lib/api/perfumes";
+import { deletePerfumes, updatePerfume } from "@/lib/api/perfumes";
 import {
   Button,
   Checkbox,
   SearchInput,
   Select,
+  Switch,
   TablePagination,
   TableSummary,
   type SelectOption,
@@ -79,7 +80,12 @@ const getCellPadding = (columnId: string): string => {
 
 const createColumns = (
   onEdit: (perfume: AdminPerfumeRow) => void,
-  onDelete: (perfume: AdminPerfumeRow) => void
+  onDelete: (perfume: AdminPerfumeRow) => void,
+  onPublicationChange: (
+    perfume: AdminPerfumeRow,
+    input: HTMLInputElement
+  ) => void,
+  pendingPublicationId: string | null
 ) =>
   helper.columns([
     helper.display({
@@ -192,6 +198,19 @@ const createColumns = (
         );
       },
     }),
+    helper.accessor("isPublished", {
+      header: "Publicado",
+      cell: ({ row }) => (
+        <Switch
+          aria-label={`Publicar ${row.original.name} en la tienda`}
+          defaultChecked={row.original.isPublished}
+          disabled={pendingPublicationId === row.original.id}
+          onChange={(event) =>
+            onPublicationChange(row.original, event.currentTarget)
+          }
+        />
+      ),
+    }),
     helper.display({
       id: "actions",
       header: "Acción",
@@ -220,6 +239,32 @@ export const AdminPerfumesTable = ({
     useState<AdminPerfumeRow | null>(null);
   const [rowSelection, setRowSelection] = useState<Record<string, true>>({});
   const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
+  const [pendingPublicationId, setPendingPublicationId] = useState<
+    string | null
+  >(null);
+
+  const handlePublicationChange = useCallback(async (
+    perfume: AdminPerfumeRow,
+    input: HTMLInputElement
+  ) => {
+    const isPublished = input.checked;
+    setPendingPublicationId(perfume.id);
+    const result = await updatePerfume(perfume.id, { isPublished });
+
+    if (!result.success) {
+      input.checked = perfume.isPublished;
+      toast.error(
+        result.message ?? "No pudimos actualizar la publicación del perfume."
+      );
+    } else {
+      toast.success(
+        `${perfume.name} ${isPublished ? "se publicó" : "se despublicó"} correctamente.`
+      );
+      router.refresh();
+    }
+
+    setPendingPublicationId(null);
+  }, [router]);
 
   const columns = useMemo(
     () =>
@@ -229,9 +274,13 @@ export const AdminPerfumesTable = ({
         },
         (perfume) => {
           setDeletingPerfume(perfume);
-        }
+        },
+        (perfume, input) => {
+          void handlePublicationChange(perfume, input);
+        },
+        pendingPublicationId
       ),
-    []
+    [handlePublicationChange, pendingPublicationId]
   );
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(
     ADMIN_ALL_FILTER_VALUE

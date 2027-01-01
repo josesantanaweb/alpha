@@ -96,6 +96,7 @@ export interface AdminPerfumeRow {
   discount: number;
   stock: number;
   remainingMl: number;
+  isPublished: boolean;
   accordIds: string[];
   notes: AdminPerfumeNoteAssignment[];
 }

@@ -12,7 +12,7 @@ export async function getByIds(
 
   try {
     const perfumes = await db.perfume.findMany({
-      where: { id: { in: ids } },
+      where: { id: { in: ids }, isPublished: true },
       include: {
         decants: true,
         accords: { include: { accord: true } },
@@ -52,6 +52,7 @@ export async function getUserFavorites(
       where: { id: userId },
       include: {
         favorites: {
+          where: { isPublished: true },
           include: {
             decants: true,
             accords: { include: { accord: true } },

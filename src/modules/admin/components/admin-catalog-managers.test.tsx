@@ -10,6 +10,7 @@ import { AdminNotesManager } from "./admin-notes-manager";
 const {
   refreshMock,
   toastSuccessMock,
+  toastErrorMock,
   createDesignerMock,
   updateDesignerMock,
   deleteDesignerMock,
@@ -25,6 +26,7 @@ const {
 } = vi.hoisted(() => ({
   refreshMock: vi.fn(),
   toastSuccessMock: vi.fn(),
+  toastErrorMock: vi.fn(),
   createDesignerMock: vi.fn(),
   updateDesignerMock: vi.fn(),
   deleteDesignerMock: vi.fn(),
@@ -44,7 +46,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("react-hot-toast", () => ({
-  default: { success: toastSuccessMock },
+  default: { success: toastSuccessMock, error: toastErrorMock },
 }));
 
 vi.mock("@/lib/api/designers", () => ({
@@ -90,11 +92,24 @@ const decant: AdminDecantRow = {
   image: null,
 };
 
+const designer = {
+  id: "123e4567-e89b-42d3-a456-426614174000",
+  name: "Casa Prueba",
+  slug: "casa-prueba",
+  image: null,
+  description: null,
+  showInHome: true,
+  createdAt: new Date(),
+  updatedAt: new Date(),
+};
+
 describe("Admin catalog managers", () => {
   beforeEach(() => {
     refreshMock.mockReset();
     toastSuccessMock.mockReset();
+    toastErrorMock.mockReset();
     createDesignerMock.mockReset();
+    updateDesignerMock.mockReset();
     updateAccordMock.mockReset();
     deleteAccordMock.mockReset();
     createNoteMock.mockReset();
@@ -105,20 +120,7 @@ describe("Admin catalog managers", () => {
     {
       title: "diseñadores",
       ui: (
-        <AdminDesignersManager
-          designers={[
-            {
-              id: "123e4567-e89b-42d3-a456-426614174000",
-              name: "Casa Prueba",
-              slug: "casa-prueba",
-              image: null,
-              description: null,
-              showInHome: true,
-              createdAt: new Date(),
-              updatedAt: new Date(),
-            },
-          ]}
-        />
+        <AdminDesignersManager designers={[designer]} />
       ),
     },
     {
@@ -205,6 +207,50 @@ describe("Admin catalog managers", () => {
         showInHome: true,
       })
     );
+  });
+
+  it("toggles designer home visibility from the table", async () => {
+    const user = userEvent.setup();
+    updateDesignerMock.mockResolvedValue({ success: true, status: 200 });
+    render(<AdminDesignersManager designers={[designer]} />);
+
+    const control = screen.getByRole("switch", {
+      name: "Mostrar Casa Prueba en la página de inicio",
+    });
+    expect(control).toBeChecked();
+    await user.click(control);
+
+    await waitFor(() =>
+      expect(updateDesignerMock).toHaveBeenCalledWith(designer.id, {
+        showInHome: false,
+      })
+    );
+    expect(control).not.toBeChecked();
+    expect(refreshMock).toHaveBeenCalledOnce();
+    expect(toastSuccessMock).toHaveBeenCalledWith(
+      "Casa Prueba se ocultará en el inicio."
+    );
+  });
+
+  it("restores the switch when the visibility update fails", async () => {
+    const user = userEvent.setup();
+    updateDesignerMock.mockResolvedValue({
+      success: false,
+      status: 500,
+      message: "No se pudo actualizar.",
+    });
+    render(<AdminDesignersManager designers={[designer]} />);
+
+    const control = screen.getByRole("switch", {
+      name: "Mostrar Casa Prueba en la página de inicio",
+    });
+    await user.click(control);
+
+    await waitFor(() =>
+      expect(toastErrorMock).toHaveBeenCalledWith("No se pudo actualizar.")
+    );
+    expect(control).toBeChecked();
+    expect(refreshMock).not.toHaveBeenCalled();
   });
 
   it("edits and deletes an accord from its row actions", async () => {

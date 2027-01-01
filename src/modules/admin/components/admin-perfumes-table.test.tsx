@@ -4,20 +4,26 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminPerfumeRow } from "../types";
 import { AdminPerfumesTable } from "./admin-perfumes-table";
 
-const { deletePerfumesMock, refreshMock, toastSuccessMock, updatePerfumeMock } =
-  vi.hoisted(() => ({
-    deletePerfumesMock: vi.fn(),
-    refreshMock: vi.fn(),
-    toastSuccessMock: vi.fn(),
-    updatePerfumeMock: vi.fn(),
-  }));
+const {
+  deletePerfumesMock,
+  refreshMock,
+  toastSuccessMock,
+  toastErrorMock,
+  updatePerfumeMock,
+} = vi.hoisted(() => ({
+  deletePerfumesMock: vi.fn(),
+  refreshMock: vi.fn(),
+  toastSuccessMock: vi.fn(),
+  toastErrorMock: vi.fn(),
+  updatePerfumeMock: vi.fn(),
+}));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: refreshMock }),
 }));
 
 vi.mock("react-hot-toast", () => ({
-  default: { success: toastSuccessMock },
+  default: { success: toastSuccessMock, error: toastErrorMock },
 }));
 
 vi.mock("@/lib/api/perfumes", () => ({
@@ -45,6 +51,7 @@ const perfume: AdminPerfumeRow = {
   discount: 0,
   stock: 5,
   remainingMl: 80,
+  isPublished: true,
   accordIds: [],
   notes: [],
 };
@@ -59,6 +66,7 @@ describe("AdminPerfumesTable", () => {
     deletePerfumesMock.mockReset();
     refreshMock.mockReset();
     toastSuccessMock.mockReset();
+    toastErrorMock.mockReset();
     updatePerfumeMock.mockReset();
   });
 
@@ -108,6 +116,50 @@ describe("AdminPerfumesTable", () => {
       "Se eliminó 1 perfume correctamente."
     );
     expect(refreshMock).toHaveBeenCalledOnce();
+  });
+
+  it("unpublishes a perfume from the table", async () => {
+    const user = userEvent.setup();
+    updatePerfumeMock.mockResolvedValue({ success: true, status: 200 });
+    renderTable();
+
+    const control = screen.getByRole("switch", {
+      name: "Publicar Naxos en la tienda",
+    });
+    expect(control).toBeChecked();
+    await user.click(control);
+
+    await waitFor(() =>
+      expect(updatePerfumeMock).toHaveBeenCalledWith(perfume.id, {
+        isPublished: false,
+      })
+    );
+    expect(control).not.toBeChecked();
+    expect(refreshMock).toHaveBeenCalledOnce();
+    expect(toastSuccessMock).toHaveBeenCalledWith(
+      "Naxos se despublicó correctamente."
+    );
+  });
+
+  it("restores the publication switch when the update fails", async () => {
+    const user = userEvent.setup();
+    updatePerfumeMock.mockResolvedValue({
+      success: false,
+      status: 500,
+      message: "No se pudo actualizar.",
+    });
+    renderTable();
+
+    const control = screen.getByRole("switch", {
+      name: "Publicar Naxos en la tienda",
+    });
+    await user.click(control);
+
+    await waitFor(() =>
+      expect(toastErrorMock).toHaveBeenCalledWith("No se pudo actualizar.")
+    );
+    expect(control).toBeChecked();
+    expect(refreshMock).not.toHaveBeenCalled();
   });
 
   it("shows a success toast after updating a perfume", async () => {

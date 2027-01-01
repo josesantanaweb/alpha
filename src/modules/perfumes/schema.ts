@@ -39,6 +39,7 @@ export const CreatePerfumeSchemaBase = z.object({
     .int("Los mililitros deben ser un número entero")
     .min(0, "Los mililitros deben ser mayores o iguales a 0")
     .max(100, "Los mililitros deben ser menores o iguales a 100"),
+  isPublished: z.boolean().optional(),
   accordIds: z.array(z.string().uuid()).optional().default([]),
   notes: z
     .array(

@@ -151,7 +151,10 @@ export async function getBestSellingCards(
   try {
     const sales = await db.orderItem.groupBy({
       by: ["perfumeId"],
-      where: { order: { status: { not: OrderStatus.CANCELLED } } },
+      where: {
+        order: { status: { not: OrderStatus.CANCELLED } },
+        perfume: { isPublished: true },
+      },
       _sum: { quantity: true },
       orderBy: { _sum: { quantity: "desc" } },
       take: limit,
@@ -167,11 +170,11 @@ export async function getBestSellingCards(
     const perfumeIds = sales.map((sale) => sale.perfumeId);
     const [soldPerfumes, additionalPerfumes] = await Promise.all([
       db.perfume.findMany({
-        where: { id: { in: perfumeIds } },
+        where: { id: { in: perfumeIds }, isPublished: true },
         include: { designer: true },
       }),
       db.perfume.findMany({
-        where: { id: { notIn: perfumeIds } },
+        where: { id: { notIn: perfumeIds }, isPublished: true },
         include: { designer: true },
         orderBy: { rating: "desc" },
         take: Math.max(limit - sales.length, 0),
@@ -219,7 +222,7 @@ export async function getSimilarCards(
     }
 
     const perfumes = await db.perfume.findMany({
-      where: { id: { not: perfume.id }, OR: or },
+      where: { id: { not: perfume.id }, isPublished: true, OR: or },
       include: { designer: true },
       orderBy: { rating: "desc" },
       take: limit,
@@ -250,6 +253,7 @@ export async function getSimilarAccordCards(
     const perfumes = await db.perfume.findMany({
       where: {
         id: { not: perfume.id },
+        isPublished: true,
         accords: { some: { accordId: { in: accordIds } } },
       },
       include: {
@@ -287,8 +291,8 @@ export async function getOne(
   }
 
   try {
-    const perfume = await db.perfume.findUnique({
-      where: { id },
+    const perfume = await db.perfume.findFirst({
+      where: { id, isPublished: true },
       include: {
         decants: true,
         accords: { include: { accord: true } },
@@ -334,8 +338,8 @@ export async function getBySlug(
   }
 
   try {
-    const perfume = await db.perfume.findUnique({
-      where: { slug },
+    const perfume = await db.perfume.findFirst({
+      where: { slug, isPublished: true },
       include: {
         decants: true,
         accords: { include: { accord: true } },
@@ -374,6 +378,7 @@ export async function getSitemapEntries(): Promise<
 > {
   try {
     const perfumes = await db.perfume.findMany({
+      where: { isPublished: true },
       select: { slug: true, image: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
     });
@@ -509,6 +514,9 @@ export async function update(
       },
     });
 
+    revalidatePath("/");
+    revalidatePath("/explorer");
+    revalidatePath("/favorites");
     revalidatePath("/admin");
     revalidatePath("/admin/perfumes");
 

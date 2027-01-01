@@ -4,7 +4,7 @@ import type { GetPerfumesParams } from "../types";
 export function buildPerfumeWhere(
   params: GetPerfumesParams
 ): Prisma.PerfumeWhereInput {
-  const where: Prisma.PerfumeWhereInput = {};
+  const where: Prisma.PerfumeWhereInput = { isPublished: true };
 
   if (params.search) {
     where.name = { contains: params.search, mode: "insensitive" };

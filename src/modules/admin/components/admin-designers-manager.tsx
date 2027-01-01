@@ -1,17 +1,24 @@
 "use client";
 
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import type { Designer } from "@prisma/client";
-import { deleteDesigner, deleteDesigners } from "@/lib/api/designers";
+import toast from "react-hot-toast";
+import {
+  deleteDesigner,
+  deleteDesigners,
+  updateDesigner,
+} from "@/lib/api/designers";
 import { getDesignerImagePath } from "@/modules/designers/utils";
+import { Switch } from "@/modules/shared/components";
 import { AdminDesignerFormModal } from "./admin-designer-form-modal";
 import {
   AdminResourceManager,
   type AdminResourceColumn,
 } from "./admin-resource-manager";
 
-const columns: AdminResourceColumn<Designer>[] = [
+const baseColumns: AdminResourceColumn<Designer>[] = [
   {
     id: "name",
     header: "Diseñador",
@@ -41,21 +48,6 @@ const columns: AdminResourceColumn<Designer>[] = [
       <span className="text-body text-sm">{designer.slug}</span>
     ),
   },
-  {
-    id: "showInHome",
-    header: "Visible en inicio",
-    cell: (designer) => (
-      <span
-        className={
-          designer.showInHome
-            ? "bg-success/10 text-success inline-flex rounded-full px-2.5 py-1 text-xs font-semibold"
-            : "bg-surface text-body inline-flex rounded-full px-2.5 py-1 text-xs font-semibold"
-        }
-      >
-        {designer.showInHome ? "Sí" : "No"}
-      </span>
-    ),
-  },
 ];
 
 const getDesignerName = (designer: Designer) => designer.name;
@@ -64,16 +56,62 @@ export const AdminDesignersManager = ({
   designers,
 }: {
   designers: Designer[];
-}): ReactElement => (
-  <AdminResourceManager
-    title="Diseñadores"
-    singularLabel="diseñador"
-    pluralLabel="diseñadores"
-    items={designers}
-    columns={columns}
-    getItemName={getDesignerName}
-    deleteItem={deleteDesigner}
-    deleteItems={deleteDesigners}
-    renderForm={(props) => <AdminDesignerFormModal {...props} />}
-  />
-);
+}): ReactElement => {
+  const router = useRouter();
+  const [pendingId, setPendingId] = useState<string | null>(null);
+
+  const handleVisibilityChange = async (
+    designer: Designer,
+    input: HTMLInputElement
+  ) => {
+    const showInHome = input.checked;
+    setPendingId(designer.id);
+    const result = await updateDesigner(designer.id, { showInHome });
+
+    if (!result.success) {
+      input.checked = designer.showInHome;
+      toast.error(
+        result.message ?? "No pudimos actualizar la visibilidad del diseñador."
+      );
+    } else {
+      toast.success(
+        `${designer.name} ${showInHome ? "se mostrará" : "se ocultará"} en el inicio.`
+      );
+      router.refresh();
+    }
+
+    setPendingId(null);
+  };
+
+  const columns: AdminResourceColumn<Designer>[] = [
+    ...baseColumns,
+    {
+      id: "showInHome",
+      header: "Visible en inicio",
+      cell: (designer) => (
+        <Switch
+          aria-label={`Mostrar ${designer.name} en la página de inicio`}
+          defaultChecked={designer.showInHome}
+          disabled={pendingId === designer.id}
+          onChange={(event) => {
+            void handleVisibilityChange(designer, event.currentTarget);
+          }}
+        />
+      ),
+    },
+  ];
+
+  return (
+    <AdminResourceManager
+      title="Diseñadores"
+      singularLabel="diseñador"
+      pluralLabel="diseñadores"
+      items={designers}
+      columns={columns}
+      getItemName={getDesignerName}
+      deleteItem={deleteDesigner}
+      deleteItems={deleteDesigners}
+      renderForm={(props) => <AdminDesignerFormModal {...props} />}
+    />
+  );
+};

@@ -11,6 +11,7 @@ describe("buildPerfumeWhere", () => {
         priceMax: "80",
       })
     ).toEqual({
+      isPublished: true,
       name: { contains: "oud", mode: "insensitive" },
       gender: "UNISEX",
       price: { gte: 20, lte: 80 },
@@ -19,6 +20,7 @@ describe("buildPerfumeWhere", () => {
 
   it("filters accord names case-insensitively", () => {
     expect(buildPerfumeWhere({ accord: "Amaderado" })).toEqual({
+      isPublished: true,
       accords: {
         some: {
           accord: { name: { equals: "Amaderado", mode: "insensitive" } },
@@ -29,11 +31,12 @@ describe("buildPerfumeWhere", () => {
 
   it("filters perfumes by note ID", () => {
     expect(buildPerfumeWhere({ noteId: "note-id" })).toEqual({
+      isPublished: true,
       notes: { some: { noteId: "note-id" } },
     });
   });
 
-  it("returns an empty filter without params", () => {
-    expect(buildPerfumeWhere({})).toEqual({});
+  it("only includes published perfumes without params", () => {
+    expect(buildPerfumeWhere({})).toEqual({ isPublished: true });
   });
 });

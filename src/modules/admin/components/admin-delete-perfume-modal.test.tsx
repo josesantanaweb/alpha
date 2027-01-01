@@ -26,6 +26,7 @@ const perfume: AdminPerfumeRow = {
   discount: 0,
   stock: 5,
   remainingMl: 80,
+  isPublished: true,
   accordIds: [],
 };
 

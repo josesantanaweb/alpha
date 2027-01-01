@@ -39,7 +39,7 @@ const perfume = {
   remainingMl: 100,
 };
 
-describe("Perfume image actions", () => {
+describe("Perfume actions", () => {
   beforeEach(() => {
     for (const mock of [
       createMock,
@@ -138,5 +138,24 @@ describe("Perfume image actions", () => {
       where: { id: "123e4567-e89b-42d3-a456-426614174001" },
       data: { name: "Hawas Ice", image },
     });
+  });
+
+  it("updates publication without changing the current image", async () => {
+    updateMock.mockImplementation(({ data }) => ({
+      id: "123e4567-e89b-42d3-a456-426614174001",
+      ...data,
+    }));
+
+    await update("123e4567-e89b-42d3-a456-426614174001", {
+      isPublished: false,
+    });
+
+    expect(updateMock).toHaveBeenCalledWith({
+      where: { id: "123e4567-e89b-42d3-a456-426614174001" },
+      data: { isPublished: false },
+    });
+    expect(revalidatePathMock).toHaveBeenCalledWith("/");
+    expect(revalidatePathMock).toHaveBeenCalledWith("/explorer");
+    expect(revalidatePathMock).toHaveBeenCalledWith("/favorites");
   });
 });

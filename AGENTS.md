@@ -249,9 +249,14 @@ enum NoteStage      { TOP  HEART  BASE }
 
 ## Designers
 
-- The home visibility field uses the shared `Switch` component.
+- The home visibility field and the admin table toggle use the shared `Switch` component; table changes call `updateDesigner` and restore the previous state on failure.
 - Designer logos accept a custom Cloudinary image; otherwise use `getDesignerImagePath(name)` → `/images/designers/<slug>.svg`.
 - Create and update actions persist the local fallback, and logo views also derive it for legacy records without an image.
+
+## Perfumes
+
+- `Perfume.isPublished` defaults to `true`; the admin table uses the shared `Switch` to publish or unpublish through `updatePerfume` and restores the previous state on failure.
+- Public catalog, detail, recommendation, favorite, best-selling, and sitemap queries only include published perfumes. Admin listings retain both states.
 
 ## Favorites Module
 

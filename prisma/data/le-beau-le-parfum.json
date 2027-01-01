@@ -1,0 +1,60 @@
+[
+  {
+    "name": "Le Beau Le Parfum",
+    "designerName": "Jean Paul Gaultier",
+    "description": "Le Beau Le Parfum de Jean Paul Gaultier es una fragancia de la familia olfativa Oriental Amaderada para Hombres. Le Beau Le Parfum se lanzó en 2022. La nariz detrás de esta fragrancia es Quentin Bisch. Las Notas de Salida son piña, iris, jengibre y ciprés; las Notas de Corazón son coco y notas amaderadas; las Notas de Fondo son haba tonka, sándalo, ámbar y ámbar gris.",
+    "price": 140,
+    "image": "/images/perfumes/le-beau-le-parfum.webp",
+    "type": "DESIGNER",
+    "gender": "MALE",
+    "releaseYear": 2022,
+    "slug": "le-beau-le-parfum",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Piña", "Iris", "Jengibre", "Ciprés"],
+      "HEART": ["Coco", "Notas amaderadas"],
+      "BASE": ["Haba tonka", "Sándalo", "Ámbar", "Ámbar gris"]
+    },
+    "accords": [
+      { "name": "Dulce", "percentage": 86 },
+      { "name": "Amaderado", "percentage": 84 },
+      { "name": "Coco", "percentage": 79 },
+      { "name": "Ámbar", "percentage": 67 },
+      { "name": "Avainillado", "percentage": 62 }
+    ],
+    "community": {
+      "season": {
+        "winter": 4600,
+        "spring": 12200,
+        "summer": 15200,
+        "autumn": 7800
+      },
+      "timeOfDay": {
+        "day": 11500,
+        "night": 10700
+      },
+      "longevity": {
+        "veryWeak": 110,
+        "weak": 274,
+        "moderate": 3400,
+        "long": 9200,
+        "veryLong": 1500
+      },
+      "sillage": {
+        "soft": 461,
+        "moderate": 6000,
+        "heavy": 6600,
+        "huge": 947
+      },
+      "feeling": {
+        "love": 14130,
+        "like": 4096,
+        "ok": 1229,
+        "dislike": 614,
+        "hate": 410
+      }
+    }
+  }
+]

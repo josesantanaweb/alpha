@@ -18,6 +18,7 @@ export function toAdminPerfumeRows(
     discount: perfume.discount,
     stock: perfume.stock,
     remainingMl: perfume.remainingMl,
+    isPublished: perfume.isPublished,
     accordIds: perfume.accords.map((accord) => accord.accordId),
     notes: perfume.notes.map(({ noteId, stage }) => ({ noteId, stage })),
   }));
