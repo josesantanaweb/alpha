@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Asad Elixir",
+    "designerName": "Lattafa Perfumes",
+    "description": "Asad Elixir de Lattafa Perfumes es una fragancia de la familia olfativa Oriental para Hombres. Esta fragrancia es nueva. Asad Elixir se lanzó en 2025. Las Notas de Salida son pimienta rosa, azafrán y toronja (pomelo); las Notas de Corazón son tabaco, vainilla y cedro; las Notas de Fondo son ámbar ligero, incienso, pachulí y cachemira.",
+    "sourceUrl": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Asad-Elixir-117616.html",
+    "price": 27.98,
+    "type": "ARABIC",
+    "gender": "MALE",
+    "releaseYear": 2025,
+    "slug": "asad-elixir",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Pimienta rosa", "Azafrán", "Toronja (pomelo)"],
+      "HEART": ["Tabaco", "Vainilla", "Cedro"],
+      "BASE": ["Ámbar ligero", "Incienso", "Pachulí", "Cachemira"]
+    }
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Asad Bourbon",
+    "designerName": "Lattafa Perfumes",
+    "description": "Asad Bourbon de Lattafa Perfumes es una fragancia de la familia olfativa Oriental Especiada para Hombres. Esta fragrancia es nueva. Asad Bourbon se lanzó en 2025. La nariz detrás de esta fragrancia es Jean-Louis Sieuzac. Las Notas de Salida son lavanda, ciruela Mirabel y pimienta rosa; las Notas de Corazón son cacao, nuez moscada y davana; las Notas de Fondo son vainilla Bourbon, ámbar y vetiver.",
+    "sourceUrl": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Asad-Bourbon-101124.html",
+    "price": 25.98,
+    "type": "ARABIC",
+    "gender": "MALE",
+    "releaseYear": 2025,
+    "slug": "asad-bourbon",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Lavanda", "Ciruela Mirabel", "Pimienta rosa"],
+      "HEART": ["Cacao", "Nuez moscada", "Davana"],
+      "BASE": ["Vainilla Bourbon", "Ámbar", "Vetiver"]
+    }
+  }
+]
