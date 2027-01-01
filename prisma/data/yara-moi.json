@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Yara Moi",
+    "designerName": "Lattafa Perfumes",
+    "description": "Yara Moi de Lattafa Perfumes es una fragancia para Mujeres. Yara Moi se lanzó en 2022. Las Notas de Salida son jazmín y melocotón; las Notas de Corazón son caramelo y ámbar; las Notas de Fondo son pachulí y sándalo.",
+    "sourceUrl": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Yara-Moi-80722.html",
+    "price": 19.98,
+    "type": "ARABIC",
+    "gender": "FEMALE",
+    "releaseYear": 2022,
+    "slug": "yara-moi",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Jazmín", "Melocotón"],
+      "HEART": ["Caramelo", "Ámbar"],
+      "BASE": ["Pachulí", "Sándalo"]
+    }
+  }
+]

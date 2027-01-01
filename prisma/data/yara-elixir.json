@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Yara Elixir",
+    "designerName": "Lattafa Perfumes",
+    "description": "Yara Elixir de Lattafa Perfumes es una fragancia de la familia olfativa Oriental Vainilla para Mujeres. Esta fragrancia es nueva. Yara Elixir se lanzó en 2025. Las Notas de Salida son S'mores de Fresa y grosellas negras; las Notas de Corazón son jazmín y flor de azahar del naranjo; las Notas de Fondo son vainilla, caramelo, ámbar y almizcle.",
+    "sourceUrl": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Yara-Elixir-117615.html",
+    "price": 29.98,
+    "type": "ARABIC",
+    "gender": "FEMALE",
+    "releaseYear": 2025,
+    "slug": "yara-elixir",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["S'mores de Fresa", "Grosellas negras"],
+      "HEART": ["Jazmín", "Flor de azahar del naranjo"],
+      "BASE": ["Vainilla", "Caramelo", "Ámbar", "Almizcle"]
+    }
+  }
+]

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Forever Wanted Elixir",
+    "designerName": "Azzaro",
+    "description": "Forever Wanted Elixir de Azzaro es una fragancia de la familia olfativa Cuero para Hombres. Esta fragrancia es nueva. Forever Wanted Elixir se lanzó en 2025. Forever Wanted Elixir fue creada por Honorine Blanc, Sophie Labbé y Clement Gavarry. Las Notas de Salida son frambuesa, mandarina verde y bergamota; las Notas de Corazón son cardamomo, lavanda y esclarea; las Notas de Fondo son cuero, Wolfwood y vetiver.",
+    "sourceUrl": "https://www.fragrantica.com/perfume/Azzaro/Forever-Wanted-Elixir-102882.html",
+    "price": 0,
+    "type": "DESIGNER",
+    "gender": "MALE",
+    "releaseYear": 2025,
+    "slug": "forever-wanted-elixir",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Frambuesa", "Mandarina verde", "Bergamota"],
+      "HEART": ["Cardamomo", "Lavanda", "Esclarea"],
+      "BASE": ["Cuero", "Wolfwood", "Vetiver"]
+    }
+  }
+]

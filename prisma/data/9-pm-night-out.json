@@ -1,0 +1,21 @@
+[
+  {
+    "name": "9 PM Night Out",
+    "designerName": "Afnan",
+    "description": "9 PM Night Out de Afnan es una fragancia de la familia olfativa Oriental Especiada para Hombres y Mujeres. Esta fragrancia es nueva. 9 PM Night Out se lanzó en 2026. 9 PM Night Out fue creada por Quentin Roussel y Imran Fazlani. Las Notas de Salida son pitahaya, coñac, lavanda, manzana y bergamota; las Notas de Corazón son tófe, gamuza, cardamomo, cedro y Mahonial; las Notas de Fondo son haba tonka, Akigalawood, Ambrofix™ y pachulí.",
+    "sourceUrl": "https://www.fragrantica.com/perfume/Afnan/9-PM-Night-Out-123313.html",
+    "price": 39.98,
+    "type": "ARABIC",
+    "gender": "UNISEX",
+    "releaseYear": 2026,
+    "slug": "9-pm-night-out",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Pitahaya", "Coñac", "Lavanda", "Manzana", "Bergamota"],
+      "HEART": ["Tófe", "Gamuza", "Cardamomo", "Cedro", "Mahonial"],
+      "BASE": ["Haba tonka", "Akigalawood", "Ambrofix™", "Pachulí"]
+    }
+  }
+]

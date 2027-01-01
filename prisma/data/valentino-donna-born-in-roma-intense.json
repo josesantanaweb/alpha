@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Valentino Donna Born In Roma Intense",
+    "designerName": "Valentino",
+    "description": "Valentino Donna Born In Roma Intense de Valentino es una fragancia de la familia olfativa Oriental Floral para Mujeres. Valentino Donna Born In Roma Intense se lanzó en 2023. Valentino Donna Born In Roma Intense fue creada por Amandine Clerc-Marie y Honorine Blanc. Las Notas de Salida son vainilla Bourbon y ámbar; la Nota de Corazón es jazmín; la Nota de Fondo es benjuí.",
+    "sourceUrl": "https://www.fragrantica.com/perfume/Valentino/Valentino-Donna-Born-In-Roma-Intense-78739.html",
+    "price": 0,
+    "type": "DESIGNER",
+    "gender": "FEMALE",
+    "releaseYear": 2023,
+    "slug": "valentino-donna-born-in-roma-intense",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Vainilla Bourbon", "Ámbar"],
+      "HEART": ["Jazmín"],
+      "BASE": ["Benjuí"]
+    }
+  }
+]
