@@ -48,7 +48,7 @@ export const PerfumeBox = ({
         </div>
         <Link href={`/perfume/${slug}`} className="flex w-full justify-center">
           <motion.div
-            className="relative h-28 w-26.5 overflow-hidden"
+            className="relative h-30 w-28 overflow-hidden"
             whileHover={{ scale: 1.1 }}
             transition={{ type: "spring", stiffness: 300, damping: 15 }}
           >

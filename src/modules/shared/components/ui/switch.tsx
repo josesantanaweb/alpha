@@ -30,7 +30,7 @@ export const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
         />
         <span
           aria-hidden="true"
-          className="bg-canvas border-stroke peer-checked:after:bg-surface relative inline-block h-6 w-12 shrink-0 rounded-full border transition-colors peer-checked:border-white peer-checked:bg-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white after:absolute after:top-[1px] after:left-[4px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform after:content-[''] peer-checked:after:translate-x-5"
+          className="bg-canvas border-stroke peer-checked:after:bg-surface relative inline-block h-6 w-12 shrink-0 rounded-full border transition-colors peer-checked:border-white peer-checked:bg-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white after:absolute after:top-px after:left-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform after:content-[''] peer-checked:after:translate-x-5"
         />
         {label && <span className="text-foreground text-sm">{label}</span>}
       </label>

@@ -31,7 +31,6 @@ export const BestSellers = ({
         isLoading={isLoading}
         likedIds={likedIds}
         onLikeToggle={onLikeToggle}
-        perfumeBadge="Tendencia"
         limit={6}
         emptyState={null}
       />

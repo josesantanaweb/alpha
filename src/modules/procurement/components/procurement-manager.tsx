@@ -357,7 +357,7 @@ export const ProcurementManager = ({
       </div>
 
       <div className="border-stroke overflow-x-auto rounded-lg border">
-        <table className="w-full min-w-[1150px] text-left text-sm">
+        <table className="w-full min-w-287.5 text-left text-sm">
           <thead>
             <tr className="border-stroke bg-surface border-b">
               <th className="w-11 px-4 py-3">

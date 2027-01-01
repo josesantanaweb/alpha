@@ -88,7 +88,7 @@ describe("Perfume catalog sections", () => {
       "href",
       "/explorer"
     );
-    expect(screen.getByText("Tendencia")).toBeInTheDocument();
+    expect(screen.queryByText("Tendencia")).not.toBeInTheDocument();
   });
 
   it("renders similar perfumes with its explorer link", () => {
@@ -101,6 +101,7 @@ describe("Perfume catalog sections", () => {
       "href",
       "/explorer"
     );
+    expect(screen.queryByText("Tendencia")).not.toBeInTheDocument();
   });
 
   it("hides the similar section when there are no perfumes", () => {
