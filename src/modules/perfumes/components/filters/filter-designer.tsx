@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import Image from "next/image";
 import { cn } from "@/modules/shared/utils/cn";
 import { useDesigners } from "@/modules/designers/hooks/use-designers";
+import { getDesignerImagePath } from "@/modules/designers/utils";
 
 interface FilterDesignerProps {
   value: string | null;
@@ -32,7 +33,7 @@ export const FilterDesigner = ({
             )}
           >
             <Image
-              src={designer.image || "/images/versace.svg"}
+              src={designer.image || getDesignerImagePath(designer.name)}
               width={200}
               height={200}
               alt={designer.name}

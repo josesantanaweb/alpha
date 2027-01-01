@@ -5,6 +5,7 @@ import { db, isPrismaError } from "@/lib/db";
 import { ApiResult, PaginatedResult } from "@/modules/shared/types";
 import { CreateDesignerSchema, UpdateDesignerSchema } from "./schema";
 import type { GetDesignersParams } from "./types";
+import { getDesignerImagePath } from "./utils";
 
 export async function getAll(
   params: GetDesignersParams = {}
@@ -109,7 +110,10 @@ export async function create(rawData: unknown): Promise<ApiResult<Designer>> {
 
   try {
     const designer = await db.designer.create({
-      data: { ...result.data },
+      data: {
+        ...result.data,
+        image: result.data.image || getDesignerImagePath(result.data.name),
+      },
     });
 
     revalidatePath("/");
@@ -154,11 +158,29 @@ export async function update(id: string, rawData: unknown) {
   }
 
   try {
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const { id: _, ...updateData } = result.data;
+    const { id: validatedId, ...updateData } = result.data;
+    void validatedId;
+
+    const existingDesigner = await db.designer.findUnique({
+      where: { id },
+      select: { name: true, image: true },
+    });
+    const shouldUpdateImage =
+      updateData.image === null ||
+      (updateData.name !== undefined &&
+        updateData.name !== existingDesigner?.name &&
+        (updateData.image === undefined ||
+          updateData.image === existingDesigner?.image));
+    const nextName = updateData.name ?? existingDesigner?.name;
+
     const designer = await db.designer.update({
       where: { id },
-      data: { ...updateData },
+      data: {
+        ...updateData,
+        ...(shouldUpdateImage && nextName !== undefined && {
+          image: getDesignerImagePath(nextName),
+        }),
+      },
     });
 
     revalidatePath("/");

@@ -247,6 +247,12 @@ enum NoteStage      { TOP  HEART  BASE }
 
 ---
 
+## Designers
+
+- The home visibility field uses the shared `Switch` component.
+- Designer logos accept a custom Cloudinary image; otherwise use `getDesignerImagePath(name)` → `/images/designers/<slug>.svg`.
+- Create and update actions persist the local fallback, and logo views also derive it for legacy records without an image.
+
 ## Favorites Module
 
 - Stored in DB via `User ↔ Perfume` many-to-many `@relation("FavoritePerfumes")`.

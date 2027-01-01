@@ -16,3 +16,4 @@ export * from "./like-button";
 export * from "./rating";
 export * from "./star-rating";
 export * from "./size-badge";
+export * from "./switch";

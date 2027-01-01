@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Le Male Elixir Absolu",
+    "designerName": "Jean Paul Gaultier",
+    "description": "Le Male Elixir Absolu de Jean Paul Gaultier es una fragancia de la familia olfativa Amaderada Aromática para Hombres. Esta fragrancia es nueva. Le Male Elixir Absolu se lanzó en 2025. La nariz detrás de esta fragrancia es Quentin Bisch. Las Notas de Salida son ciruela, canela, cardamomo y bergamota; las Notas de Corazón son lavanda, davana y artemisia; las Notas de Fondo son haba tonka, benjuí, ambreta, pachulí y ládano.",
+    "price": 120,
+    "image": "/images/perfumes/le-male-elixir-absolu%20.webp",
+    "type": "DESIGNER",
+    "gender": "MALE",
+    "releaseYear": 2025,
+    "slug": "le-male-elixir-absolu",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Ciruela", "Canela", "Cardamomo", "Bergamota"],
+      "HEART": ["Lavanda", "Davana", "Artemisia"],
+      "BASE": ["Haba tonka", "Benjuí", "Ambreta", "Pachulí", "Ládano"]
+    },
+    "accords": [
+      { "name": "Cálido especiado", "percentage": 100 },
+      { "name": "Ámbar", "percentage": 84.48 },
+      { "name": "Aromático", "percentage": 83.44 },
+      { "name": "Afrutados", "percentage": 81.95 },
+      { "name": "Dulce", "percentage": 78.29 },
+      { "name": "Avainillado", "percentage": 70.89 },
+      { "name": "Lavanda", "percentage": 64.08 },
+      { "name": "Canela", "percentage": 56.45 },
+      { "name": "Balsámico", "percentage": 47.5 },
+      { "name": "Fresco especiado", "percentage": 46.97 }
+    ],
+    "community": {
+      "season": {
+        "winter": 2500,
+        "spring": 931,
+        "summer": 246,
+        "autumn": 2000
+      },
+      "timeOfDay": {
+        "day": 927,
+        "night": 2100
+      },
+      "longevity": {
+        "veryWeak": 31,
+        "weak": 25,
+        "moderate": 321,
+        "long": 1400,
+        "veryLong": 428
+      },
+      "sillage": {
+        "soft": 61,
+        "moderate": 513,
+        "heavy": 1400,
+        "huge": 234
+      },
+      "feeling": {
+        "love": 2200,
+        "like": 896,
+        "ok": 449,
+        "dislike": 304,
+        "hate": 206
+      }
+    }
+  }
+]

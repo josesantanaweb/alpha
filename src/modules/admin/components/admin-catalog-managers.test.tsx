@@ -188,11 +188,22 @@ describe("Admin catalog managers", () => {
 
     await user.click(screen.getByRole("button", { name: "Agregar diseñador" }));
     await user.type(screen.getByLabelText("Nombre"), "Casa Prueba");
+    expect(
+      screen.getByText("/images/designers/casa-prueba.svg")
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("switch", { name: "Mostrar en la página de inicio" })
+    );
     await user.click(screen.getByRole("button", { name: "Crear diseñador" }));
 
     await waitFor(() => expect(refreshMock).toHaveBeenCalledOnce());
     expect(createDesignerMock).toHaveBeenCalledWith(
-      expect.objectContaining({ name: "Casa Prueba", slug: "casa-prueba" })
+      expect.objectContaining({
+        name: "Casa Prueba",
+        slug: "casa-prueba",
+        image: null,
+        showInHome: true,
+      })
     );
   });
 

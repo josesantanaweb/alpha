@@ -3,8 +3,14 @@
 import { useState, type FormEvent, type ReactElement } from "react";
 import type { Designer } from "@prisma/client";
 import { createDesigner, updateDesigner } from "@/lib/api/designers";
-import { ImageUpload, Input, Textarea } from "@/modules/shared/components";
+import {
+  ImageUpload,
+  Input,
+  Switch,
+  Textarea,
+} from "@/modules/shared/components";
 import { CreateDesignerSchema } from "@/modules/designers/schema";
+import { getDesignerImagePath } from "@/modules/designers/utils";
 import { toFirstErrorMap, type AdminFormErrors } from "../utils/form-errors";
 import { AdminFormModal } from "./admin-form-modal";
 import type { AdminResourceFormProps } from "./admin-resource-manager";
@@ -14,6 +20,7 @@ export const AdminDesignerFormModal = ({
   onClose,
   onSaved,
 }: AdminResourceFormProps<Designer>): ReactElement => {
+  const [name, setName] = useState(item?.name ?? "");
   const [errors, setErrors] = useState<AdminFormErrors>({});
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -76,7 +83,8 @@ export const AdminDesignerFormModal = ({
         name="name"
         label="Nombre"
         placeholder="Ej. Xerjoff"
-        defaultValue={item?.name}
+        value={name}
+        onChange={(event) => setName(event.target.value)}
         minLength={2}
         maxLength={50}
         required
@@ -98,6 +106,12 @@ export const AdminDesignerFormModal = ({
           error={errors.image}
           onUploadingChange={setIsImageUploading}
         />
+        <p className="text-body mt-2 text-xs">
+          Si no seleccionas una imagen, se usará{" "}
+          <span className="text-foreground">{getDesignerImagePath(name)}</span>.
+          Añade ese archivo al directorio público o sube una imagen
+          personalizada.
+        </p>
       </div>
       <div className="sm:col-span-2">
         <Textarea
@@ -108,15 +122,12 @@ export const AdminDesignerFormModal = ({
           error={errors.description}
         />
       </div>
-      <label className="text-foreground flex cursor-pointer items-center gap-3 text-sm sm:col-span-2">
-        <input
-          type="checkbox"
-          name="showInHome"
-          defaultChecked={item?.showInHome ?? false}
-          className="accent-foreground h-4 w-4"
-        />
-        Mostrar en la página de inicio
-      </label>
+      <Switch
+        name="showInHome"
+        label="Mostrar en la página de inicio"
+        defaultChecked={item?.showInHome ?? false}
+        className="sm:col-span-2"
+      />
     </AdminFormModal>
   );
 };

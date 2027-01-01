@@ -4,6 +4,7 @@ import type { ReactElement } from "react";
 import Image from "next/image";
 import type { Designer } from "@prisma/client";
 import { motion } from "framer-motion";
+import { getDesignerImagePath } from "@/modules/designers/utils";
 
 interface DesignerMarqueeProps {
   designers: Designer[];
@@ -32,7 +33,7 @@ export const DesignerMarquee = ({
         {[...designers, ...designers].map((designer, index) => (
           <div key={`${designer.id}-${index}`} className="w-12 shrink-0">
             <Image
-              src={designer.image || "/images/versace.svg"}
+              src={designer.image || getDesignerImagePath(designer.name)}
               alt={designer.name}
               width={300}
               height={300}

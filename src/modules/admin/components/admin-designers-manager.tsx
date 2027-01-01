@@ -3,8 +3,8 @@
 import type { ReactElement } from "react";
 import Image from "next/image";
 import type { Designer } from "@prisma/client";
-import { Boxes } from "lucide-react";
 import { deleteDesigner, deleteDesigners } from "@/lib/api/designers";
+import { getDesignerImagePath } from "@/modules/designers/utils";
 import { AdminDesignerFormModal } from "./admin-designer-form-modal";
 import {
   AdminResourceManager,
@@ -19,17 +19,13 @@ const columns: AdminResourceColumn<Designer>[] = [
     cell: (designer) => (
       <div className="flex items-center gap-3">
         <div className="border-stroke bg-surface relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border">
-          {designer.image ? (
-            <Image
-              src={designer.image}
-              alt={designer.name}
-              width={44}
-              height={44}
-              className="h-full w-full object-contain"
-            />
-          ) : (
-            <Boxes size={18} className="text-body" aria-hidden="true" />
-          )}
+          <Image
+            src={designer.image || getDesignerImagePath(designer.name)}
+            alt={designer.name}
+            width={44}
+            height={44}
+            className="h-full w-full object-contain"
+          />
         </div>
         <span className="text-sm font-semibold text-white">
           {designer.name}

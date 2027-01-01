@@ -12,7 +12,14 @@ const CreateDesignerSchemaBase = z.object({
       "El slug solo puede contener letras minúsculas, números y guiones"
     )
     .optional(),
-  image: z.string().url("URL inválida").optional().nullable(),
+  image: z
+    .string()
+    .refine(
+      (value) => value.startsWith("/") || URL.canParse(value),
+      "URL o ruta local inválida"
+    )
+    .optional()
+    .nullable(),
   description: z.string().optional().nullable(),
   showInHome: z.coerce.boolean().default(false),
 });
