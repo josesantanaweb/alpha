@@ -7,7 +7,7 @@ export const PERFUME_IMAGE_FILE_DIRECTORY = "public/images/perfumes";
 export const PERFUME_IMAGE_PUBLIC_DIRECTORY = "/images/perfumes";
 export const PERFUME_IMAGE_WEBP_QUALITY = 85;
 export const FRAGRANTICA_IMAGE_BASE_URL =
-  "https://fimgs.net/mdimg/perfume/375x500";
+  "https://fimgs.net/mdimg/perfume-thumbs/dark-375x500";
 
 export const PERFUME_TYPE_LABELS: Record<PerfumeType, string> = {
   ARABIC: "Árabe",

@@ -24,7 +24,7 @@ export function getFragranticaImageUrl(sourceUrl: string): string {
     throw new Error("La URL de Fragrantica no contiene un ID de perfume válido.");
   }
 
-  return `${FRAGRANTICA_IMAGE_BASE_URL}.${match[1]}.jpg`;
+  return `${FRAGRANTICA_IMAGE_BASE_URL}.${match[1]}.webp`;
 }
 
 export async function downloadPerfumeImage(

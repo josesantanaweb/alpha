@@ -7,7 +7,7 @@ describe("getFragranticaImageUrl", () => {
       getFragranticaImageUrl(
         "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Scandal-Pour-Homme-68074.html"
       )
-    ).toBe("https://fimgs.net/mdimg/perfume/375x500.68074.jpg");
+    ).toBe("https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.68074.webp");
   });
 
   it("accepts localized Fragrantica URLs", () => {
@@ -15,7 +15,7 @@ describe("getFragranticaImageUrl", () => {
       getFragranticaImageUrl(
         "https://www.fragrantica.es/perfume/Armaf/Odyssey-Mandarin-Sky-83132.html"
       )
-    ).toBe("https://fimgs.net/mdimg/perfume/375x500.83132.jpg");
+    ).toBe("https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.83132.webp");
   });
 
   it("rejects URLs from another host", () => {
