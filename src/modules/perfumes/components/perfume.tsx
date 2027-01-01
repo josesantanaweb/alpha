@@ -80,7 +80,7 @@ export const Perfume = ({
       <div className="flex flex-col gap-1">
         <h1 className="text-xl font-bold text-white">{perfume.name}</h1>
         <div className="flex items-center gap-4">
-          <p className="text-body text-sm italic">{perfume.designer.name}</p>
+          <p className="text-body text-xs uppercase">{perfume.designer.name}</p>
           <p className="text-sm text-white">{getGenderLabel(perfume.gender)}</p>
           <Rating rating={Number(perfume.rating)} />
         </div>

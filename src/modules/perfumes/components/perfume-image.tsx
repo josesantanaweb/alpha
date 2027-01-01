@@ -7,7 +7,7 @@ interface PerfumeImageProps {
 }
 
 export const PerfumeImage = ({ src, alt }: PerfumeImageProps): ReactElement => (
-  <div className="relative z-10 flex h-36 w-28 items-center justify-center">
+  <div className="relative z-10 flex w-34 items-center justify-center">
     <Image
       width={400}
       height={400}

@@ -46,12 +46,12 @@ describe("Perfume detail sections", () => {
     );
   });
 
-  it("contains the main image within its fixed display area", () => {
+  it("uses the intended display width for the main image", () => {
     render(<PerfumeImage src={null} alt="Perfume" />);
 
     const image = screen.getByRole("img", { name: "Perfume" });
     expect(image).toHaveClass("h-full", "w-full", "object-contain");
-    expect(image.parentElement).toHaveClass("h-36", "w-28");
+    expect(image.parentElement).toHaveClass("w-34");
   });
 
   it("renders all trust badges", () => {

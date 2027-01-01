@@ -46,7 +46,7 @@ export const OrderItemSummary = ({
         <h4 className="max-w-45 truncate text-sm leading-3 font-medium text-white">
           {name}
         </h4>
-        {brand && <p className="text-body text-xs italic">{brand}</p>}
+        {brand && <p className="text-body text-xs uppercase">{brand}</p>}
         {size && <SizeBadge size={size} />}
       </div>
       <div className="flex shrink-0 items-center gap-3">
