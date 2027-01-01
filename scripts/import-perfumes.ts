@@ -11,6 +11,7 @@ import {
   type ImportPerfumeInput,
 } from "../src/modules/perfumes/schema";
 import { getPerfumeImagePath } from "../src/modules/perfumes/utils/get-perfume-image-path";
+import { downloadPerfumeImage } from "../src/modules/perfumes/utils/download-perfume-image";
 import { createPerfumeSlug } from "../src/modules/perfumes/utils/slug";
 
 const USAGE = `Uso:
@@ -61,8 +62,10 @@ async function importPerfume(
     where: { slug: item.slug },
     select: { id: true },
   });
-  const { designerName, notes, accords, community, ...perfumeData } = item;
+  const { designerName, sourceUrl, notes, accords, community, ...perfumeData } =
+    item;
   void designerName;
+  void sourceUrl;
 
   const perfume = await tx.perfume.upsert({
     where: { slug: item.slug },
@@ -188,6 +191,24 @@ async function main() {
 
   if (!process.env.DATABASE_URL) {
     throw new Error("DATABASE_URL es requerida para importar los perfumes.");
+  }
+
+  for (const perfume of perfumes) {
+    if (!perfume.image && perfume.sourceUrl) {
+      try {
+        perfume.image = await downloadPerfumeImage(
+          perfume.sourceUrl,
+          perfume.slug
+        );
+        console.log(`Imagen guardada: ${perfume.image}`);
+      } catch (error) {
+        throw new Error(
+          `Error al descargar la imagen de ${perfume.name}: ${
+            error instanceof Error ? error.message : "error desconocido"
+          }`
+        );
+      }
+    }
   }
 
   const prisma = new PrismaClient({

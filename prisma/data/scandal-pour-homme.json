@@ -1,0 +1,53 @@
+[
+  {
+    "name": "Scandal Pour Homme",
+    "designerName": "Jean Paul Gaultier",
+    "description": "Scandal Pour Homme de Jean Paul Gaultier es una fragancia de la familia olfativa Oriental Amaderada para Hombres. Scandal Pour Homme se lanzó en 2021. Scandal Pour Homme fue creada por Quentin Bisch, Christophe Raynaud y Natalie Gracia-Cetto. Las Notas de Salida son mandarina y salvia esclarea; las Notas de Corazón son caramelo y haba tonka; la Nota de Fondo es vetiver.",
+    "sourceUrl": "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Scandal-Pour-Homme-68074.html",
+    "price": 140,
+    "type": "DESIGNER",
+    "gender": "MALE",
+    "releaseYear": 2021,
+    "slug": "scandal-pour-homme",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Mandarina", "Salvia esclarea"],
+      "HEART": ["Caramelo", "Haba tonka"],
+      "BASE": ["Vetiver"]
+    },
+    "accords": [
+      { "name": "Caramelo", "percentage": 91 },
+      { "name": "Aromático", "percentage": 76 },
+      { "name": "Dulce", "percentage": 72 },
+      { "name": "Cítrico", "percentage": 61 },
+      { "name": "Avainillado", "percentage": 56 },
+      { "name": "Ámbar", "percentage": 47 },
+      { "name": "Suave especiado", "percentage": 42 },
+      { "name": "Amaderado", "percentage": 42 }
+    ],
+    "community": {
+      "longevity": {
+        "veryWeak": 30,
+        "weak": 117,
+        "moderate": 1400,
+        "long": 3200,
+        "veryLong": 717
+      },
+      "sillage": {
+        "soft": 165,
+        "moderate": 1800,
+        "heavy": 2900,
+        "huge": 499
+      },
+      "feeling": {
+        "love": 4200,
+        "like": 2100,
+        "ok": 738,
+        "dislike": 409,
+        "hate": 214
+      }
+    }
+  }
+]

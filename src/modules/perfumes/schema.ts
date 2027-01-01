@@ -120,6 +120,7 @@ export const ImportPerfumeSchema = z
       )
       .optional()
       .nullable(),
+    sourceUrl: z.string().url("URL de origen inválida").optional(),
     price: z.number().min(0),
     discount: z.number().int().min(0).max(100).default(0),
     stock: z.number().int().min(0).default(0),

@@ -696,9 +696,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/types.ts": {
-    "mtime": 1798751775.5165715,
-    "seen": 1798752392.954602,
-    "ast_hash": "e41b98c5fcdd9d4a4ceafe4d455891b2",
+    "mtime": 1798775809.2543921,
+    "seen": 1798776248.922734,
+    "ast_hash": "c25c097ac2037ed7fbf27749730c03cc",
     "semantic_hash": ""
   },
   "src/modules/auth/actions.ts": {
@@ -966,10 +966,10 @@
     "semantic_hash": "f48a4a66922ee57fe04d4f1b0c20d837"
   },
   "src/modules/checkout/components/order-item-summary.tsx": {
-    "mtime": 1788015995.3380253,
-    "seen": 1789173426.0824819,
-    "ast_hash": "34493f81b31c8ecb9c33289315682c7a",
-    "semantic_hash": "34493f81b31c8ecb9c33289315682c7a"
+    "mtime": 1798818804.5984044,
+    "seen": 1798820770.621554,
+    "ast_hash": "bc5bd4b1da5af9412fac8ccce559ec45",
+    "semantic_hash": ""
   },
   "src/modules/checkout/components/order-success-modal.tsx": {
     "mtime": 1788015995.3381944,
@@ -1086,9 +1086,9 @@
     "semantic_hash": "0e17b9f13ee93b77987bc1fc73694993"
   },
   "src/modules/favorites/actions.ts": {
-    "mtime": 1798341719.3227108,
-    "seen": 1798342221.077357,
-    "ast_hash": "07e1bdc2bed4cc15edaa80b86f9712e0",
+    "mtime": 1798775911.1762996,
+    "seen": 1798776248.932757,
+    "ast_hash": "1e2ebc14e6332e68c6a9d470a25c6be9",
     "semantic_hash": ""
   },
   "src/modules/favorites/components/favorites.tsx": {
@@ -1350,9 +1350,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/actions.ts": {
-    "mtime": 1798761849.881026,
-    "seen": 1798763060.129808,
-    "ast_hash": "cda72a8d2a3c7d1403607156025730e0",
+    "mtime": 1798775990.8055265,
+    "seen": 1798776248.938616,
+    "ast_hash": "ff07093bdfca692dcd7813f2fa2bd91a",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/about-perfume.tsx": {
@@ -1476,15 +1476,15 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-image.tsx": {
-    "mtime": 1798516651.9780993,
-    "seen": 1798516797.3023071,
-    "ast_hash": "86cc7b3fc1af6a213249bbbc8da72d81",
+    "mtime": 1798819974.5102398,
+    "seen": 1798820770.628717,
+    "ast_hash": "3ba41386b8d522e072df808469b85dc6",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume.tsx": {
-    "mtime": 1798516663.1525831,
-    "seen": 1798516797.302309,
-    "ast_hash": "da5a08023d9cb3ad75baf76805b82b87",
+    "mtime": 1798818783.5122163,
+    "seen": 1798820770.6288588,
+    "ast_hash": "d36a426dd83a6015d92ebb3e25158ce2",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/similar.tsx": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": "0011bff9a86bbabfaeb89b24691224aa"
   },
   "src/modules/perfumes/schema.ts": {
-    "mtime": 1798503730.3604102,
-    "seen": 1798503828.863008,
-    "ast_hash": "9f909f2a5b5a78f836c130b1831b41ef",
+    "mtime": 1798775809.245924,
+    "seen": 1798776248.940942,
+    "ast_hash": "ec1ebadc6824459bd821d7c4e9fbb1ef",
     "semantic_hash": ""
   },
   "src/modules/perfumes/types.ts": {
@@ -2022,9 +2022,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798775274.8598356,
-    "seen": 1798775341.899519,
-    "ast_hash": "c94e33a4697fadc4cdf6ebe737a81373",
+    "mtime": 1798776039.8143413,
+    "seen": 1798776248.953886,
+    "ast_hash": "44fb945a17fcd7c96f699eb8bad6c827",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -2700,15 +2700,15 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/utils/where.test.ts": {
-    "mtime": 1798393342.9229193,
-    "seen": 1798393503.030538,
-    "ast_hash": "48139aa6b976c473dd0b715638e05354",
+    "mtime": 1798776065.4876823,
+    "seen": 1798776248.941421,
+    "ast_hash": "fb7d2dfc26ed7ed4a1ea2b11262afc55",
     "semantic_hash": ""
   },
   "src/modules/perfumes/utils/where.ts": {
-    "mtime": 1798393220.612635,
-    "seen": 1798393503.030539,
-    "ast_hash": "a1102bfe195bab096721f35fc6f32201",
+    "mtime": 1798775809.2610385,
+    "seen": 1798776248.9414232,
+    "ast_hash": "18aaddb6476684585c9f02a936af0e20",
     "semantic_hash": ""
   },
   "src/modules/shared/components/ui/date-picker.tsx": {
@@ -3174,15 +3174,15 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfumes-table.tsx": {
-    "mtime": 1798734961.191837,
-    "seen": 1798735675.244681,
-    "ast_hash": "a3244163f57f4c22799cf30ed2d77949",
+    "mtime": 1798776007.6928,
+    "seen": 1798776248.921389,
+    "ast_hash": "40bcd20210c738940167989b2d7c296c",
     "semantic_hash": ""
   },
   "src/modules/admin/utils/map-perfumes.ts": {
-    "mtime": 1798341697.1294777,
-    "seen": 1798342221.0748649,
-    "ast_hash": "743c8aee2e7e840b5cc90c41c5bc9035",
+    "mtime": 1798775809.25669,
+    "seen": 1798776248.923168,
+    "ast_hash": "aecafeb7f9cfbb9be07216691ed09a36",
     "semantic_hash": ""
   },
   "src/app/admin/orders/page.tsx": {
@@ -3240,9 +3240,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-delete-perfume-modal.test.tsx": {
-    "mtime": 1798299745.8848324,
-    "seen": 1798300098.063645,
-    "ast_hash": "162a118d38eb1f32022340646c262a88",
+    "mtime": 1798776039.7911668,
+    "seen": 1798776248.920179,
+    "ast_hash": "b64d5553f8326280362ffe7b3dc71ea2",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-delete-perfume-modal.tsx": {
@@ -3252,9 +3252,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfume-form-modal.test.tsx": {
-    "mtime": 1798763889.3110244,
-    "seen": 1798764028.817675,
-    "ast_hash": "2721b9fc311fb98a0d9f1c553354a6cb",
+    "mtime": 1798776039.771239,
+    "seen": 1798776248.921277,
+    "ast_hash": "d2658a0ec24b272d1f1f3ffa305c98f1",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfume-form-modal.tsx": {
@@ -3264,9 +3264,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfumes-table.test.tsx": {
-    "mtime": 1798512984.4419677,
-    "seen": 1798513078.653001,
-    "ast_hash": "84345699a53afd4383d9f7355aff4dec",
+    "mtime": 1798776107.3529706,
+    "seen": 1798776248.9213881,
+    "ast_hash": "747e4b3fee94feab7a33a9e78b4acca9",
     "semantic_hash": ""
   },
   "src/modules/perfumes/utils/slug.ts": {
@@ -3960,9 +3960,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume-detail-sections.test.tsx": {
-    "mtime": 1798516687.3096807,
-    "seen": 1798516797.30227,
-    "ast_hash": "a66da604dfbd9937fd3816b867a435f8",
+    "mtime": 1798820731.5059428,
+    "seen": 1798820770.6286678,
+    "ast_hash": "8f48ed6ff2a383390fff6cbbaa5f0270",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/perfume.test.tsx": {
@@ -4116,9 +4116,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/actions.test.ts": {
-    "mtime": 1798510916.2888615,
-    "seen": 1798511041.921587,
-    "ast_hash": "77cedc012551af65e5079c30044a0c5f",
+    "mtime": 1798776137.8207424,
+    "seen": 1798776248.9386141,
+    "ast_hash": "bb6455430fcf2e9b5863a9e86e674326",
     "semantic_hash": ""
   },
   "src/modules/perfumes/utils/get-perfume-image-path.test.ts": {
@@ -4863,6 +4863,72 @@
     "mtime": 1798769467.1536462,
     "seen": 1798773122.5336,
     "ast_hash": "c0282ca840f847a6fbfcf3de28e2a96c",
+    "semantic_hash": ""
+  },
+  "prisma/data/le-beau-le-parfum.json": {
+    "mtime": 1798817128.867973,
+    "seen": 1798820770.607667,
+    "ast_hash": "6c1dcb1b426ab38f016632162fa10992",
+    "semantic_hash": ""
+  },
+  "public/images/notes/\u00e1mbar.png": {
+    "mtime": 1798820473.106029,
+    "seen": 1798820770.641665,
+    "ast_hash": "692d5189759d364381420cc5d9aec3e5",
+    "semantic_hash": ""
+  },
+  "public/images/notes/canela.png": {
+    "mtime": 1798820045.0887957,
+    "seen": 1798820770.6418629,
+    "ast_hash": "b97c68c050fadbf8a82f08b2a234fe96",
+    "semantic_hash": ""
+  },
+  "public/images/notes/caramelo.png": {
+    "mtime": 1798820220.0180242,
+    "seen": 1798820770.6418638,
+    "ast_hash": "d65062e49401ee9d45c13d0f1cbfcc2e",
+    "semantic_hash": ""
+  },
+  "public/images/notes/cardamomo.png": {
+    "mtime": 1798820325.8730662,
+    "seen": 1798820770.641865,
+    "ast_hash": "1ae0cf27fdb39c24883faaf31561dd81",
+    "semantic_hash": ""
+  },
+  "public/images/notes/cedro.png": {
+    "mtime": 1798820169.3662724,
+    "seen": 1798820770.641867,
+    "ast_hash": "e4df8a064e24e0d044ddca7882a27d44",
+    "semantic_hash": ""
+  },
+  "public/images/notes/coco.png": {
+    "mtime": 1798820544.663457,
+    "seen": 1798820770.641868,
+    "ast_hash": "c16eb9c52413a391c27f786586da8315",
+    "semantic_hash": ""
+  },
+  "public/images/notes/lavanda.png": {
+    "mtime": 1798820375.557551,
+    "seen": 1798820770.642462,
+    "ast_hash": "6b7b3f26e78652c31712f000ab314655",
+    "semantic_hash": ""
+  },
+  "public/images/notes/naranja.png": {
+    "mtime": 1798820100.1380594,
+    "seen": 1798820770.642797,
+    "ast_hash": "13d80b4265869afcbeaab87bf6017625",
+    "semantic_hash": ""
+  },
+  "public/images/notes/pi\u00f1a.png": {
+    "mtime": 1798820437.948182,
+    "seen": 1798820770.6431859,
+    "ast_hash": "ca5267c61ab92e0b7596a886f3d3dbb4",
+    "semantic_hash": ""
+  },
+  "public/images/perfumes/le-beau-le-parfum.webp": {
+    "mtime": 1798818664.7867172,
+    "seen": 1798820770.643834,
+    "ast_hash": "c81bab2ded224be8a152e642c4f65a4d",
     "semantic_hash": ""
   }
 }

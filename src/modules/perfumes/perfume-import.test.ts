@@ -56,6 +56,17 @@ describe("ImportPerfumesSchema", () => {
     expect(result.accords).toBeUndefined();
   });
 
+  it("accepts a Fragrantica source URL without an image", () => {
+    const sourceUrl =
+      "https://www.fragrantica.com/perfume/Jean-Paul-Gaultier/Scandal-Pour-Homme-68074.html";
+    const [result] = ImportPerfumesSchema.parse([
+      { ...perfume, image: undefined, sourceUrl },
+    ]);
+
+    expect(result.image).toBeUndefined();
+    expect(result.sourceUrl).toBe(sourceUrl);
+  });
+
   it("imports aggregate community stats and ignores very weak longevity", () => {
     const [result] = ImportPerfumesSchema.parse([
       {
