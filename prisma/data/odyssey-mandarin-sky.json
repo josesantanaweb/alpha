@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Odyssey Mandarin Sky",
+    "designerName": "Armaf",
+    "description": "Odyssey Mandarin Sky de Armaf es una fragancia de la familia olfativa para Hombres. Odyssey Mandarin Sky se lanzó en 2023. Las Notas de Salida son mandarina, naranja, azafrán y salvia; las Notas de Corazón son caramelo, haba tonka y cempasúchil (tagete, clavelón); las Notas de Fondo son ambroxan, cedro y vetiver.",
+    "price": 40,
+    "image": "/images/perfumes/odyssey-mandarin%20sky.webp",
+    "type": "ARABIC",
+    "gender": "MALE",
+    "releaseYear": 2023,
+    "slug": "odyssey-mandarin-sky",
+    "stock": 0,
+    "discount": 0,
+    "remainingMl": 100,
+    "notes": {
+      "TOP": ["Mandarina", "Naranja", "Azafrán", "Salvia"],
+      "HEART": ["Caramelo", "Haba tonka", "Cempasúchil"],
+      "BASE": ["Ambroxan", "Cedro", "Vetiver"]
+    },
+    "accords": [
+      { "name": "Cítrico", "percentage": 100 },
+      { "name": "Caramelo", "percentage": 85 },
+      { "name": "Dulce", "percentage": 75 },
+      { "name": "Ámbar", "percentage": 65 },
+      { "name": "Aromático", "percentage": 55 },
+      { "name": "Avainillado", "percentage": 45 },
+      { "name": "Amaderado", "percentage": 35 }
+    ],
+    "community": {
+      "season": {
+        "winter": 3100,
+        "spring": 2700,
+        "summer": 1700,
+        "autumn": 2900
+      },
+      "timeOfDay": {
+        "day": 2700,
+        "night": 3000
+      },
+      "longevity": {
+        "veryWeak": 43,
+        "weak": 113,
+        "moderate": 1200,
+        "long": 2100,
+        "veryLong": 224
+      },
+      "sillage": {
+        "soft": 172,
+        "moderate": 2000,
+        "heavy": 1300,
+        "huge": 176
+      },
+      "feeling": {
+        "love": 2700,
+        "like": 1700,
+        "ok": 590,
+        "dislike": 302,
+        "hate": 144
+      }
+    }
+  }
+]
