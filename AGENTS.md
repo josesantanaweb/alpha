@@ -59,6 +59,7 @@ src/modules/<name>/
 | `tags`               | Tag taxonomy                                                     |
 | `decants`            | Decant sizes and pricing per perfume                             |
 | `supplies`           | Supply inventory, purchases, consumption, adjustments, and costs |
+| `procurement`        | Purchase wishlist, supplier orders, tracking, and inventory reception |
 | `pricing-calculator` | Bottle/decant pricing simulator and protected catalog updates    |
 | `banners`            | Home promotional banners                                         |
 | `vibes`              | Mood/vibe categories                                             |
@@ -321,6 +322,19 @@ Order creation validates current prices and stock, then uses a Prisma transactio
 - Supplies have an optional custom Cloudinary image; otherwise use `getSupplyImagePath(name)` → `/images/supplies/<slug>.png` and show the shared fallback when the file is missing.
 
 ---
+
+## Procurement
+
+- Admin UI lives at `/admin/procurement`; all purchase API routes require `ADMIN`.
+- `PurchaseOrder` groups `PurchaseOrderItem` lines through `WISHLIST`, `PLANNED`, `ORDERED`, `IN_TRANSIT`, `PARTIALLY_RECEIVED`, `RECEIVED`, or `CANCELLED`.
+- Only ideas, planned purchases, and cancelled purchases without receipts can be deleted. Lines with received quantities cannot be edited or cancelled.
+- Procurement only tracks perfumes pending catalog entry; supply purchasing stays in `supplies`.
+- Each new purchase contains exactly one perfume and one unit. Legacy purchases may retain multiple lines and quantities for compatible reception.
+- Purchase images match the admin perfume table: 44px, `object-contain`, the same surface/border, and `Boxes` fallback.
+- Reception accepts exact line totals, including allocated shipping, and does not require a `perfumeId`. Cataloged lines increment perfume stock in the same serializable transaction.
+- Received lines without `perfumeId` show «Añadir al catálogo». `POST /api/procurement/[id]/catalog` reuses perfume validation and `createPerfumeRecord` to create, link, and set the received stock atomically.
+- The shared perfume form prefills the purchase name, image, and received stock, and allows creating a missing designer before cataloging.
+- Purchase items accept a custom Cloudinary image; otherwise use the linked catalog image or `getPerfumeImagePath(name)` → `/images/perfumes/<slug>.webp` and show the shared fallback when the file is missing.
 
 ## Pricing calculator
 

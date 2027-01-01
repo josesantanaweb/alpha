@@ -8,3 +8,4 @@ export * from "./admin";
 export * from "./perfumes";
 export * from "./pricing-calculator";
 export * from "./supplies";
+export * from "./procurement";

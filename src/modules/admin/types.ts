@@ -24,6 +24,7 @@ import {
   LogOut,
   Package,
   ShoppingBag,
+  ShoppingCart,
   Ticket,
   Truck,
   Users,
@@ -177,6 +178,7 @@ const MENU_ICONS = {
   notes: Flower2,
   decants: FlaskConical,
   supplies: Package,
+  procurement: ShoppingCart,
   pricing: Calculator,
   orders: ShoppingBag,
   customers: Users,
@@ -197,6 +199,11 @@ export const MENU: Item[] = [
     label: "Perfumes",
     icon: MENU_ICONS.perfumes,
     path: `${ROUTES.ADMIN}/perfumes`,
+  },
+  {
+    label: "Compras",
+    icon: MENU_ICONS.procurement,
+    path: `${ROUTES.ADMIN}/procurement`,
   },
   {
     label: "Insumos",

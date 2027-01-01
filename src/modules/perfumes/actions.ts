@@ -4,7 +4,11 @@ import { OrderStatus, Perfume, Prisma } from "@prisma/client";
 import { SIMILAR_ACCORDS_LIMIT } from "@/constants";
 import { db, isPrismaError } from "@/lib/db";
 import { ApiResult, PaginatedResult } from "@/modules/shared/types";
-import { CreatePerfumeSchema, UpdatePerfumeSchema } from "./schema";
+import {
+  CreatePerfumeSchema,
+  UpdatePerfumeSchema,
+  type CreatePerfumeInput,
+} from "./schema";
 import {
   VoteCategory,
   type AdminPerfume,
@@ -387,6 +391,31 @@ export async function getSitemapEntries(): Promise<
   }
 }
 
+type PerfumeCreateClient = Pick<Prisma.TransactionClient, "perfume">;
+
+export async function createPerfumeRecord(
+  client: PerfumeCreateClient,
+  input: CreatePerfumeInput
+) {
+  const { accordIds, notes, ...perfumeData } = input;
+  return client.perfume.create({
+    data: {
+      ...perfumeData,
+      image: perfumeData.image || getPerfumeImagePath(perfumeData.name),
+      accords: accordIds?.length
+        ? {
+            create: accordIds.map((id) => ({ accordId: id, percentage: 50 })),
+          }
+        : undefined,
+      notes: notes?.length
+        ? {
+            create: notes.map(({ noteId, stage }) => ({ noteId, stage })),
+          }
+        : undefined,
+    },
+  });
+}
+
 export async function create(rawData: unknown): Promise<ApiResult<Perfume>> {
   const result = CreatePerfumeSchema.safeParse(rawData);
 
@@ -399,23 +428,7 @@ export async function create(rawData: unknown): Promise<ApiResult<Perfume>> {
   }
 
   try {
-    const { accordIds, notes, ...perfumeData } = result.data;
-    const perfume = await db.perfume.create({
-      data: {
-        ...perfumeData,
-        image: perfumeData.image || getPerfumeImagePath(perfumeData.name),
-        accords: accordIds?.length
-          ? {
-              create: accordIds.map((id) => ({ accordId: id, percentage: 50 })),
-            }
-          : undefined,
-        notes: notes?.length
-          ? {
-              create: notes.map(({ noteId, stage }) => ({ noteId, stage })),
-            }
-          : undefined,
-      },
-    });
+    const perfume = await createPerfumeRecord(db, result.data);
 
     revalidatePath("/admin");
     revalidatePath("/admin/perfumes");

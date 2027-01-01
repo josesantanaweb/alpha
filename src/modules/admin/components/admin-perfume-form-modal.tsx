@@ -9,15 +9,21 @@ import {
   type ReactElement,
 } from "react";
 import { Loader2, X } from "lucide-react";
+import toast from "react-hot-toast";
+import { createDesigner } from "@/lib/api/designers";
 import { createPerfume, updatePerfume } from "@/lib/api/perfumes";
+import { catalogPurchaseItem } from "@/lib/api/procurement";
 import {
   Button,
   ImageUpload,
   Input,
   Textarea,
 } from "@/modules/shared/components";
+import { CreateDesignerSchema } from "@/modules/designers/schema";
 import { CreatePerfumeSchema } from "@/modules/perfumes/schema";
 import { parsePerfumeNotes } from "@/modules/perfumes/utils/parse-notes";
+import type { PurchaseItemData } from "@/modules/procurement/types";
+import { formatPrice } from "@/modules/shared/utils";
 import type {
   AdminNoteOption,
   AdminPerfumeDesignerOption,
@@ -30,6 +36,7 @@ interface AdminPerfumeFormModalProps {
   designers: AdminPerfumeDesignerOption[];
   notes: AdminNoteOption[];
   perfume?: AdminPerfumeRow;
+  purchase?: { orderId: string; item: PurchaseItemData };
   onClose: () => void;
   onSaved: () => void;
 }
@@ -40,6 +47,7 @@ export const AdminPerfumeFormModal = ({
   designers,
   notes,
   perfume,
+  purchase,
   onClose,
   onSaved,
 }: AdminPerfumeFormModalProps): ReactElement => {
@@ -47,13 +55,17 @@ export const AdminPerfumeFormModal = ({
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isImageUploading, setIsImageUploading] = useState(false);
-  const isBusy = isSubmitting || isImageUploading;
+  const [isCreatingDesigner, setIsCreatingDesigner] = useState(false);
+  const [newDesignerName, setNewDesignerName] = useState("");
   const titleId = `perfume-form-title-${useId()}`;
   const isEditing = Boolean(perfume);
-  const designerOptions =
+  const isCataloging = Boolean(purchase);
+  const isBusy = isSubmitting || isImageUploading || isCreatingDesigner;
+  const [designerOptions, setDesignerOptions] = useState(
     perfume && !designers.some((designer) => designer.id === perfume.designerId)
       ? [...designers, { id: perfume.designerId, name: perfume.designer }]
-      : designers;
+      : designers
+  );
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -75,6 +87,40 @@ export const AdminPerfumeFormModal = ({
 
   const handleBackdropClick = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget && !isBusy) onClose();
+  };
+
+  const handleCreateDesigner = async () => {
+    setErrors({});
+    setFormError("");
+    const parsed = CreateDesignerSchema.safeParse({
+      name: newDesignerName.trim(),
+      showInHome: false,
+    });
+    if (!parsed.success) {
+      setErrors({
+        designerId:
+          parsed.error.flatten().fieldErrors.name?.[0] ??
+          "Revisa el nombre del diseñador.",
+      });
+      return;
+    }
+
+    setIsCreatingDesigner(true);
+    const result = await createDesigner(parsed.data);
+    setIsCreatingDesigner(false);
+    if (!result.success || !result.data) {
+      setErrors({
+        designerId: result.message ?? "No pudimos crear el diseñador.",
+      });
+      return;
+    }
+
+    setDesignerOptions((current) => [
+      ...current,
+      { id: result.data.id, name: result.data.name },
+    ]);
+    setNewDesignerName("");
+    toast.success("Diseñador creado. Selecciónalo en la lista.");
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -116,7 +162,12 @@ export const AdminPerfumeFormModal = ({
     setIsSubmitting(true);
     const result = perfume
       ? await updatePerfume(perfume.id, parsed.data)
-      : await createPerfume(parsed.data);
+      : purchase
+        ? await catalogPurchaseItem(purchase.orderId, {
+            itemId: purchase.item.id,
+            data: parsed.data,
+          })
+        : await createPerfume(parsed.data);
 
     if (!result.success) {
       const serverErrors: FormErrors = {};
@@ -153,7 +204,11 @@ export const AdminPerfumeFormModal = ({
         <header className="border-stroke flex items-start justify-between gap-4 border-b px-5 py-5 sm:px-6">
           <div>
             <h2 id={titleId} className="text-foreground text-lg font-semibold">
-              {isEditing ? "Editar perfume" : "Agregar perfume"}
+              {isEditing
+                ? "Editar perfume"
+                : isCataloging
+                  ? "Añadir al catálogo"
+                  : "Agregar perfume"}
             </h2>
             <p className="text-body mt-1 text-sm">
               {isEditing
@@ -180,7 +235,7 @@ export const AdminPerfumeFormModal = ({
                 name="name"
                 label="Nombre"
                 placeholder="Ej. Aventus"
-                defaultValue={perfume?.name}
+                defaultValue={perfume?.name ?? purchase?.item.displayName}
                 minLength={3}
                 maxLength={50}
                 required
@@ -209,6 +264,28 @@ export const AdminPerfumeFormModal = ({
                 error={errors.designerId}
               />
 
+              {isCataloging && (
+                <div className="flex items-end gap-2">
+                  <Input
+                    label="Nuevo diseñador (opcional)"
+                    value={newDesignerName}
+                    onChange={(event) => setNewDesignerName(event.target.value)}
+                    placeholder="Ej. Lattafa"
+                    maxLength={50}
+                  />
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="lg"
+                    className="shrink-0 normal-case"
+                    disabled={!newDesignerName.trim() || isCreatingDesigner}
+                    onClick={handleCreateDesigner}
+                  >
+                    Crear
+                  </Button>
+                </div>
+              )}
+
               <div className="grid grid-cols-2 gap-4">
                 <AdminFormSelect
                   name="type"
@@ -232,18 +309,25 @@ export const AdminPerfumeFormModal = ({
                 />
               </div>
 
-              <Input
-                name="price"
-                label="Precio"
-                type="number"
-                inputMode="decimal"
-                placeholder="0.00"
-                defaultValue={perfume?.price}
-                min={0}
-                step="0.01"
-                required
-                error={errors.price}
-              />
+              <div>
+                <Input
+                  name="price"
+                  label="Precio"
+                  type="number"
+                  inputMode="decimal"
+                  placeholder="0.00"
+                  defaultValue={perfume?.price}
+                  min={0}
+                  step="0.01"
+                  required
+                  error={errors.price}
+                />
+                {purchase?.item.actualUnitCost != null && (
+                  <p className="text-body mt-2 text-xs">
+                    Costo real unitario: {formatPrice(purchase.item.actualUnitCost)}
+                  </p>
+                )}
+              </div>
               <Input
                 name="discount"
                 label="Descuento (%)"
@@ -261,9 +345,11 @@ export const AdminPerfumeFormModal = ({
                 type="number"
                 inputMode="numeric"
                 placeholder="0"
-                defaultValue={perfume?.stock}
+                defaultValue={perfume?.stock ?? purchase?.item.receivedQuantity}
                 min={0}
                 step={1}
+                readOnly={isCataloging}
+                aria-readonly={isCataloging}
                 required
                 error={errors.stock}
               />
@@ -283,7 +369,7 @@ export const AdminPerfumeFormModal = ({
               <div className="sm:col-span-2">
                 <ImageUpload
                   prefix="perfumes"
-                  defaultValue={perfume?.image}
+                  defaultValue={perfume?.image ?? purchase?.item.image}
                   error={errors.image}
                   onUploadingChange={setIsImageUploading}
                 />
@@ -335,13 +421,19 @@ export const AdminPerfumeFormModal = ({
                 {isBusy && <Loader2 className="animate-spin" size={16} />}
                 {isImageUploading
                   ? "Subiendo imagen..."
-                  : isSubmitting
-                    ? isEditing
-                      ? "Guardando..."
-                      : "Creando..."
-                    : isEditing
-                      ? "Guardar cambios"
-                      : "Crear perfume"}
+                  : isCreatingDesigner
+                    ? "Creando diseñador..."
+                    : isSubmitting
+                      ? isEditing
+                        ? "Guardando..."
+                        : isCataloging
+                          ? "Añadiendo..."
+                          : "Creando..."
+                      : isEditing
+                        ? "Guardar cambios"
+                        : isCataloging
+                          ? "Añadir al catálogo"
+                          : "Crear perfume"}
               </Button>
             </footer>
           </fieldset>

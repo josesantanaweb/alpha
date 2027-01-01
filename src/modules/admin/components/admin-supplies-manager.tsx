@@ -205,6 +205,7 @@ export const AdminSuppliesManager = ({
             variant="primary"
             size="sm"
             onClick={() => setIsCreating(true)}
+            className="normal-case"
           >
             <Plus size={16} />
             Agregar insumo

@@ -504,15 +504,15 @@
     "semantic_hash": "17979017761c27d50a096029c0a3ab0c"
   },
   "src/constants/index.ts": {
-    "mtime": 1798733216.9874105,
-    "seen": 1798733699.906838,
-    "ast_hash": "6a532e0f894cc13b8cd49b80b417a3c3",
+    "mtime": 1798751368.185645,
+    "seen": 1798752392.949898,
+    "ast_hash": "d4850666bde1eb927b859bbc4093dce0",
     "semantic_hash": ""
   },
   "src/constants/routes.ts": {
-    "mtime": 1798693283.5573428,
-    "seen": 1798693852.044698,
-    "ast_hash": "cbcd1f886ce2ab18d962ddd7d480b0dc",
+    "mtime": 1798751490.5946434,
+    "seen": 1798752392.949982,
+    "ast_hash": "c3a2e692000981921a6b6f1198a0a66a",
     "semantic_hash": ""
   },
   "src/lib/api/accords.ts": {
@@ -696,9 +696,9 @@
     "semantic_hash": ""
   },
   "src/modules/admin/types.ts": {
-    "mtime": 1798733217.051944,
-    "seen": 1798733699.9117382,
-    "ast_hash": "c7a6ac44c17c28947d845b19c370bc97",
+    "mtime": 1798751775.5165715,
+    "seen": 1798752392.954602,
+    "ast_hash": "e41b98c5fcdd9d4a4ceafe4d455891b2",
     "semantic_hash": ""
   },
   "src/modules/auth/actions.ts": {
@@ -1350,9 +1350,9 @@
     "semantic_hash": ""
   },
   "src/modules/perfumes/actions.ts": {
-    "mtime": 1798510870.6067328,
-    "seen": 1798511041.921591,
-    "ast_hash": "1ea96acd339fef4d0c1d6d042ab6ebbd",
+    "mtime": 1798761849.881026,
+    "seen": 1798763060.129808,
+    "ast_hash": "cda72a8d2a3c7d1403607156025730e0",
     "semantic_hash": ""
   },
   "src/modules/perfumes/components/about-perfume.tsx": {
@@ -2022,9 +2022,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1798743588.0253427,
-    "seen": 1798745812.52612,
-    "ast_hash": "89833a067bb6e1712aea380f7690133d",
+    "mtime": 1798763852.5236623,
+    "seen": 1798764028.846271,
+    "ast_hash": "8b57414cca9ece499e11cce7340766de",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -2058,9 +2058,9 @@
     "semantic_hash": ""
   },
   "docs/business-rules.md": {
-    "mtime": 1798743588.0300162,
-    "seen": 1798745812.526262,
-    "ast_hash": "67a885885be666992681df7086096772",
+    "mtime": 1798746347.7857985,
+    "seen": 1798746548.151455,
+    "ast_hash": "c816e491ae7be50a0e7d2f3bf62c153f",
     "semantic_hash": ""
   },
   "docs/overview.md": {
@@ -2538,9 +2538,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/database.ts": {
-    "mtime": 1798743546.6866078,
-    "seen": 1798745812.525255,
-    "ast_hash": "0584688edcfa77a4c72511f199530fee",
+    "mtime": 1798762715.591821,
+    "seen": 1798763060.1406589,
+    "ast_hash": "c273260fc08f3c8e980be87627d9f53c",
     "semantic_hash": ""
   },
   "tests/e2e/registration.spec.ts": {
@@ -3252,15 +3252,15 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfume-form-modal.test.tsx": {
-    "mtime": 1798342056.125158,
-    "seen": 1798342221.074267,
-    "ast_hash": "1fa4f568236b32be50a78f4fa6eb1245",
+    "mtime": 1798763889.3110244,
+    "seen": 1798764028.817675,
+    "ast_hash": "2721b9fc311fb98a0d9f1c553354a6cb",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfume-form-modal.tsx": {
-    "mtime": 1798341932.7863505,
-    "seen": 1798342221.0742679,
-    "ast_hash": "6af8d8ffce6ee6fdc75133ebbd936d66",
+    "mtime": 1798762204.2177896,
+    "seen": 1798763060.119495,
+    "ast_hash": "dcf588b0a2af976edf54c5c481c05fe3",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-perfumes-table.test.tsx": {
@@ -4260,15 +4260,15 @@
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supplies-manager.test.tsx": {
-    "mtime": 1798743604.8767347,
-    "seen": 1798745812.5083818,
-    "ast_hash": "8ad82c6734eaa1adb7ebdb9e821c5ffc",
+    "mtime": 1798746312.0253317,
+    "seen": 1798746548.131584,
+    "ast_hash": "be337c3be39c3c2a0f9589a48a5face5",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supplies-manager.tsx": {
-    "mtime": 1798743604.8557968,
-    "seen": 1798745812.508383,
-    "ast_hash": "ceed47b5924d1aa9a1f365b94cd1fdee",
+    "mtime": 1798748246.609595,
+    "seen": 1798752392.9543512,
+    "ast_hash": "5fcf9855a53aab23da8c8a0eda050b33",
     "semantic_hash": ""
   },
   "src/modules/admin/components/admin-supply-form-modal.tsx": {
@@ -4314,9 +4314,9 @@
     "semantic_hash": ""
   },
   "src/modules/supplies/types.ts": {
-    "mtime": 1798741429.9056523,
-    "seen": 1798741649.2140238,
-    "ast_hash": "a7ccbe2379af7c68fb44e5c87fdca813",
+    "mtime": 1798746075.0590496,
+    "seen": 1798746548.1494489,
+    "ast_hash": "86576be3f2c048785b2e3cfbc801d2b0",
     "semantic_hash": ""
   },
   "public/images/notes/akigalawood.png": {
@@ -4554,9 +4554,9 @@
     "semantic_hash": ""
   },
   "tests/e2e/supply-images.spec.ts": {
-    "mtime": 1798743914.9920027,
-    "seen": 1798745812.525357,
-    "ast_hash": "d025aa08ae8ee93d9e2a5e20df5d1902",
+    "mtime": 1798746329.4670627,
+    "seen": 1798746548.150502,
+    "ast_hash": "3d825621705a6f74619f5680b4b1d227",
     "semantic_hash": ""
   },
   "src/modules/supplies/utils/calculate-purchase-unit-cost.test.ts": {
@@ -4635,6 +4635,162 @@
     "mtime": 1798742729.3482878,
     "seen": 1798745812.529506,
     "ast_hash": "8c7760592eebe95c08ba6b9789e5ef84",
+    "semantic_hash": ""
+  },
+  "src/app/admin/procurement/page.tsx": {
+    "mtime": 1798762390.8017457,
+    "seen": 1798763060.111309,
+    "ast_hash": "3d18efd4a6f70f36816a8f5f3ee88795",
+    "semantic_hash": ""
+  },
+  "src/app/api/procurement/[id]/receive/route.ts": {
+    "mtime": 1798751520.25504,
+    "seen": 1798752392.948781,
+    "ast_hash": "b1b6b232c5784c32454026560737245f",
+    "semantic_hash": ""
+  },
+  "src/app/api/procurement/[id]/route.ts": {
+    "mtime": 1798751520.2444785,
+    "seen": 1798752392.948782,
+    "ast_hash": "8fd3efde9aeba968876c24943e78b557",
+    "semantic_hash": ""
+  },
+  "src/app/api/procurement/[id]/status/route.ts": {
+    "mtime": 1798751520.2479188,
+    "seen": 1798752392.9487832,
+    "ast_hash": "fc64b0f0fcbcadee4f882eb584c994d2",
+    "semantic_hash": ""
+  },
+  "src/app/api/procurement/route.ts": {
+    "mtime": 1798751520.2332344,
+    "seen": 1798752392.948784,
+    "ast_hash": "106856fa433d23719851ea32bda12b5f",
+    "semantic_hash": ""
+  },
+  "src/constants/procurement.ts": {
+    "mtime": 1798763841.454155,
+    "seen": 1798764028.8084962,
+    "ast_hash": "91372eb6d8ec88a086d48bdd837a2cf6",
+    "semantic_hash": ""
+  },
+  "src/lib/api/procurement.ts": {
+    "mtime": 1798762034.7167377,
+    "seen": 1798763060.116423,
+    "ast_hash": "f915cf3def0d6c606a79821c596eaa63",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/actions.test.ts": {
+    "mtime": 1798762808.7077157,
+    "seen": 1798763060.1335528,
+    "ast_hash": "9fce9e1fef97e13542bf647c564ea831",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/actions.ts": {
+    "mtime": 1798761908.559977,
+    "seen": 1798763060.133554,
+    "ast_hash": "0d202ed6c76d0a42568c3a00f0041585",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/components/index.ts": {
+    "mtime": 1798759146.5612109,
+    "seen": 1798759375.303829,
+    "ast_hash": "59bc53920ecd1894025376c86ff0e8fa",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/components/procurement-form-modal.tsx": {
+    "mtime": 1798763858.4054008,
+    "seen": 1798764028.8374379,
+    "ast_hash": "4507a2a8b5d60bf7e4b76e75fae0fdfc",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/components/procurement-manager.tsx": {
+    "mtime": 1798763673.943007,
+    "seen": 1798763719.209362,
+    "ast_hash": "03d922e6cceda1310dc7eb848fa675b9",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/components/procurement-receive-modal.tsx": {
+    "mtime": 1798761992.9847832,
+    "seen": 1798763060.1336472,
+    "ast_hash": "8880f8df552053e0ef42892dc0c9a333",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/schema.test.ts": {
+    "mtime": 1798763889.3162322,
+    "seen": 1798764028.837641,
+    "ast_hash": "68e0c4b855d82c9221abb362cfcdc650",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/schema.ts": {
+    "mtime": 1798761790.628977,
+    "seen": 1798763060.1336498,
+    "ast_hash": "7ebdef8ef555ad9c3a440db21c5f6b12",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/types.ts": {
+    "mtime": 1798761738.3009646,
+    "seen": 1798763060.133651,
+    "ast_hash": "d78f5c7ce0ca08b03109f6d3aacfb9eb",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/utils/index.ts": {
+    "mtime": 1798763841.4634109,
+    "seen": 1798764028.837787,
+    "ast_hash": "c4dfccdbf810bd9128278c8cc36e1224",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/utils/map-procurement.ts": {
+    "mtime": 1798763852.4769201,
+    "seen": 1798764028.837793,
+    "ast_hash": "3ffbb82fd2a9959092fcf5abf931e352",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/utils/purchase-rules.test.ts": {
+    "mtime": 1798751868.1926827,
+    "seen": 1798752392.965726,
+    "ast_hash": "e627081525cb695a9ad4f4a6832f0147",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/utils/purchase-rules.ts": {
+    "mtime": 1798751962.999229,
+    "seen": 1798752392.965727,
+    "ast_hash": "d4a598928c81e159bb247774f19cb651",
+    "semantic_hash": ""
+  },
+  "tests/e2e/procurement.spec.ts": {
+    "mtime": 1798763930.3722095,
+    "seen": 1798764028.845093,
+    "ast_hash": "ffe3656f29f6471303398c080012eb36",
+    "semantic_hash": ""
+  },
+  "PLAN_COMPRAS.md": {
+    "mtime": 1798763852.4997914,
+    "seen": 1798764028.846323,
+    "ast_hash": "7c4c0d004ad1ef2f5f323cb7664066e4",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/components/procurement-item-image.tsx": {
+    "mtime": 1798763852.472022,
+    "seen": 1798764028.8374422,
+    "ast_hash": "396482bd32f2cedaa5c1fcc540ba93b7",
+    "semantic_hash": ""
+  },
+  "src/modules/procurement/utils/map-procurement.test.ts": {
+    "mtime": 1798763852.4803236,
+    "seen": 1798764028.83779,
+    "ast_hash": "856d4a42215dcd5834062e4f21a46192",
+    "semantic_hash": ""
+  },
+  "src/app/api/procurement/[id]/catalog/route.ts": {
+    "mtime": 1798762045.375197,
+    "seen": 1798763060.113636,
+    "ast_hash": "5b7a8755f2b93d9cb8d59fe9d0ab7653",
+    "semantic_hash": ""
+  },
+  "public/images/perfumes/asad-elixir.webp": {
+    "mtime": 1798763964.0027802,
+    "seen": 1798764028.850365,
+    "ast_hash": "0f5ef4ac2a6c319e59ba70478659cde9",
     "semantic_hash": ""
   }
 }

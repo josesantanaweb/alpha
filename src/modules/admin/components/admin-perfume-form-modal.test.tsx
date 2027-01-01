@@ -4,7 +4,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminPerfumeRow } from "../types";
 import { AdminPerfumeFormModal } from "./admin-perfume-form-modal";
 
-const { createPerfumeMock, updatePerfumeMock } = vi.hoisted(() => ({
+const {
+  catalogPurchaseItemMock,
+  createDesignerMock,
+  createPerfumeMock,
+  updatePerfumeMock,
+} = vi.hoisted(() => ({
+  catalogPurchaseItemMock: vi.fn(),
+  createDesignerMock: vi.fn(),
   createPerfumeMock: vi.fn(),
   updatePerfumeMock: vi.fn(),
 }));
@@ -12,6 +19,12 @@ const { createPerfumeMock, updatePerfumeMock } = vi.hoisted(() => ({
 vi.mock("@/lib/api/perfumes", () => ({
   createPerfume: createPerfumeMock,
   updatePerfume: updatePerfumeMock,
+}));
+vi.mock("@/lib/api/procurement", () => ({
+  catalogPurchaseItem: catalogPurchaseItemMock,
+}));
+vi.mock("@/lib/api/designers", () => ({
+  createDesigner: createDesignerMock,
 }));
 
 const designers = [
@@ -42,6 +55,8 @@ const perfume: AdminPerfumeRow = {
 
 describe("AdminPerfumeFormModal", () => {
   beforeEach(() => {
+    catalogPurchaseItemMock.mockReset();
+    createDesignerMock.mockReset();
     createPerfumeMock.mockReset();
     updatePerfumeMock.mockReset();
   });
@@ -165,5 +180,68 @@ describe("AdminPerfumeFormModal", () => {
     );
     expect(onSaved).not.toHaveBeenCalled();
     expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("prefills a received purchase and catalogs the perfume", async () => {
+    const user = userEvent.setup();
+    const onSaved = vi.fn();
+    catalogPurchaseItemMock.mockResolvedValue({
+      success: true,
+      status: 201,
+      data: {},
+    });
+
+    render(
+      <AdminPerfumeFormModal
+        designers={designers}
+        notes={notes}
+        purchase={{
+          orderId: "123e4567-e89b-42d3-a456-426614174004",
+          item: {
+            id: "123e4567-e89b-42d3-a456-426614174005",
+            purchaseOrderId: "123e4567-e89b-42d3-a456-426614174004",
+            perfumeId: null,
+            name: "Asad Elixir Lattafa",
+            displayName: "Asad Elixir Lattafa",
+            image: "/images/perfumes/asad-elixir-lattafa.webp",
+            customImage: null,
+            productUrl: "https://example.com/asad",
+            quantity: 4,
+            receivedQuantity: 4,
+            estimatedUnitCost: 20,
+            actualUnitCost: 22,
+          },
+        }}
+        onClose={vi.fn()}
+        onSaved={onSaved}
+      />
+    );
+
+    expect(screen.getByRole("dialog")).toHaveAccessibleName("Añadir al catálogo");
+    expect(screen.getByLabelText("Nombre")).toHaveValue("Asad Elixir Lattafa");
+    expect(screen.getByLabelText("Stock")).toHaveValue(4);
+    expect(screen.getByLabelText("Stock")).toHaveAttribute("readonly");
+    expect(screen.getByText("Costo real unitario: 22,00 US$")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("combobox", { name: "Diseñador" }));
+    await user.click(screen.getByRole("option", { name: "Xerjoff" }));
+    await user.type(screen.getByLabelText("Precio"), "100");
+    await user.click(
+      screen.getByRole("button", { name: "Añadir al catálogo" })
+    );
+
+    await waitFor(() => expect(onSaved).toHaveBeenCalledOnce());
+    expect(catalogPurchaseItemMock).toHaveBeenCalledWith(
+      "123e4567-e89b-42d3-a456-426614174004",
+      expect.objectContaining({
+        itemId: "123e4567-e89b-42d3-a456-426614174005",
+        data: expect.objectContaining({
+          name: "Asad Elixir Lattafa",
+          stock: 4,
+          price: 100,
+        }),
+      })
+    );
+    expect(createPerfumeMock).not.toHaveBeenCalled();
   });
 });

@@ -31,6 +31,7 @@ export const API_ROUTES = {
   NOTES: "/api/notes",
   DECANTS: "/api/decants",
   SUPPLIES: "/api/supplies",
+  PROCUREMENT: "/api/procurement",
   COUPONS: "/api/coupons",
   COUPON_VALIDATE: "/api/coupons/validate",
   PRICING_CALCULATOR_APPLY: "/api/pricing-calculator/apply",

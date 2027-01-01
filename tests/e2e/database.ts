@@ -207,8 +207,36 @@ export async function getPerfumeStock(perfumeId: string) {
   return perfume?.stock;
 }
 
+export async function findPerfumeByName(name: string) {
+  return getDatabase().perfume.findUnique({
+    where: { name },
+    select: { id: true, name: true, stock: true },
+  });
+}
+
 export async function getCartItemCount(userId: string) {
   return getDatabase().cartItem.count({ where: { cart: { userId } } });
+}
+
+export async function getPurchaseOrderBySupplier(supplierName: string) {
+  const order = await getDatabase().purchaseOrder.findFirst({
+    where: { supplierName },
+    include: { items: true },
+  });
+  if (!order) return null;
+
+  return {
+    id: order.id,
+    status: order.status,
+    items: order.items.map((item) => ({
+      name: item.name,
+      perfumeId: item.perfumeId,
+      quantity: item.quantity,
+      receivedQuantity: item.receivedQuantity,
+      actualUnitCost:
+        item.actualUnitCost == null ? null : Number(item.actualUnitCost),
+    })),
+  };
 }
 
 export async function disconnectDatabase(): Promise<void> {
