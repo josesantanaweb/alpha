@@ -82,7 +82,8 @@ export async function getAdminList(): Promise<ApiResult<AdminPerfume[]>> {
     const perfumes = await db.perfume.findMany({
       include: {
         designer: true,
-        accords: true,
+        decants: true,
+        accords: { include: { accord: true } },
         notes: { include: { note: true } },
       },
       orderBy: { createdAt: "desc" },

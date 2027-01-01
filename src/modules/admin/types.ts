@@ -82,6 +82,19 @@ export interface AdminPerfumeOption {
   name: string;
 }
 
+export interface AdminPerfumeAccord {
+  id: string;
+  name: string;
+  percentage: number;
+}
+
+export interface AdminPerfumeDecant {
+  id: string;
+  ml: number;
+  price: number;
+  stock: number;
+}
+
 export interface AdminPerfumeRow {
   id: string;
   image: string | null;
@@ -92,13 +105,20 @@ export interface AdminPerfumeRow {
   description: string | null;
   type: PerfumeType;
   gender: Gender;
+  releaseYear: number | null;
   price: number;
   discount: number;
   stock: number;
   remainingMl: number;
+  rating: number;
+  reviewCount: number;
   isPublished: boolean;
   accordIds: string[];
+  accords: AdminPerfumeAccord[];
+  decants: AdminPerfumeDecant[];
   notes: AdminPerfumeNoteAssignment[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface AdminNoteRow {
@@ -114,6 +134,7 @@ export interface AdminNoteOption {
 
 export interface AdminPerfumeNoteAssignment {
   noteId: string;
+  noteName?: string;
   stage: NoteStage;
 }
 

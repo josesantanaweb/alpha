@@ -257,6 +257,7 @@ enum NoteStage      { TOP  HEART  BASE }
 
 - `Perfume.isPublished` defaults to `true`; the admin table uses the shared `Switch` to publish or unpublish through `updatePerfume` and restores the previous state on failure.
 - Public catalog, detail, recommendation, favorite, best-selling, and sitemap queries only include published perfumes. Admin listings retain both states.
+- The admin inventory column reuses `QuantityStepper` to update `stock` directly through `updatePerfume`, including rapid consecutive changes. Admin row actions open a read-only detail modal with scalar fields, accords, notes, decants, rating, and timestamps.
 - Import JSON accepts an optional `sourceUrl`. When `image` is omitted, `pnpm import:perfumes` downloads the transparent `dark` WebP bottle from Fragrantica, saves it under `public/images/perfumes/<slug>.webp`, and persists the local path before the database transaction.
 
 ## Favorites Module

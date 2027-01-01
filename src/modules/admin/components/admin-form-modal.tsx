@@ -16,11 +16,11 @@ interface AdminFormModalProps {
   description: string;
   children: ReactNode;
   error?: string;
-  isSubmitting: boolean;
-  submitLabel: string;
-  submittingLabel: string;
+  isSubmitting?: boolean;
+  submitLabel?: string;
+  submittingLabel?: string;
   onClose: () => void;
-  onSubmit: FormEventHandler<HTMLFormElement>;
+  onSubmit?: FormEventHandler<HTMLFormElement>;
 }
 
 export const AdminFormModal = ({
@@ -28,7 +28,7 @@ export const AdminFormModal = ({
   description,
   children,
   error,
-  isSubmitting,
+  isSubmitting = false,
   submitLabel,
   submittingLabel,
   onClose,
@@ -100,26 +100,30 @@ export const AdminFormModal = ({
                 {error}
               </p>
             )}
-            <footer className="border-stroke flex flex-col-reverse gap-3 border-t px-5 py-5 sm:flex-row sm:justify-end sm:px-6">
-              <Button
-                type="button"
-                variant="secondary"
-                size="md"
-                onClick={onClose}
-                className="normal-case sm:min-w-28"
-              >
-                Cancelar
-              </Button>
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                className="normal-case sm:min-w-36"
-              >
-                {isSubmitting && <Loader2 className="animate-spin" size={16} />}
-                {isSubmitting ? submittingLabel : submitLabel}
-              </Button>
-            </footer>
+            {onSubmit && (
+              <footer className="border-stroke flex flex-col-reverse gap-3 border-t px-5 py-5 sm:flex-row sm:justify-end sm:px-6">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="md"
+                  onClick={onClose}
+                  className="normal-case sm:min-w-28"
+                >
+                  Cancelar
+                </Button>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  className="normal-case sm:min-w-36"
+                >
+                  {isSubmitting && (
+                    <Loader2 className="animate-spin" size={16} />
+                  )}
+                  {isSubmitting ? submittingLabel : submitLabel}
+                </Button>
+              </footer>
+            )}
           </fieldset>
         </form>
       </section>

@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactElement } from "react";
-import { Ellipsis, Pencil, Trash2 } from "lucide-react";
+import { Ellipsis, Eye, Pencil, Trash2 } from "lucide-react";
 import { cn } from "@/modules/shared/utils/cn";
 
 export interface AdminRowActionsProps<T> {
   item: T;
   ariaLabel: string;
+  onView?: (item: T) => void;
   onEdit?: (item: T) => void;
   onDelete?: (item: T) => void;
 }
@@ -17,6 +18,7 @@ const MENU_ITEM_CLASSES =
 export const AdminRowActions = <T,>({
   item,
   ariaLabel,
+  onView,
   onEdit,
   onDelete,
 }: AdminRowActionsProps<T>): ReactElement => {
@@ -75,6 +77,22 @@ export const AdminRowActions = <T,>({
             "bg-surface border-stroke absolute right-0 z-50 w-40 rounded-lg border py-1 shadow-lg backdrop-blur-md"
           )}
         >
+          {onView && (
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                onView(item);
+              }}
+              className={cn(
+                MENU_ITEM_CLASSES,
+                "text-body hover:bg-surface/70 hover:text-white"
+              )}
+            >
+              <Eye size={13} className="text-body" aria-hidden="true" />
+              <span>Ver detalle</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {

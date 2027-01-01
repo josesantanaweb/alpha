@@ -20,7 +20,8 @@ export type PerfumeWithAccords = Prisma.PerfumeGetPayload<{
 export type AdminPerfume = Prisma.PerfumeGetPayload<{
   include: {
     designer: true;
-    accords: true;
+    decants: true;
+    accords: { include: { accord: true } };
     notes: { include: { note: true } };
   };
 }>;

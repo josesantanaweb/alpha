@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { AdminPerfumeRow } from "../types";
@@ -47,13 +47,32 @@ const perfume: AdminPerfumeRow = {
   image: null,
   type: "NICHE",
   gender: "UNISEX",
+  releaseYear: 2018,
   price: 180,
   discount: 0,
   stock: 5,
   remainingMl: 80,
+  rating: 4.8,
+  reviewCount: 120,
   isPublished: true,
-  accordIds: [],
-  notes: [],
+  accordIds: ["123e4567-e89b-42d3-a456-426614174002"],
+  accords: [
+    {
+      id: "123e4567-e89b-42d3-a456-426614174002",
+      name: "Cítrico",
+      percentage: 80,
+    },
+  ],
+  decants: [{ id: "decant-10", ml: 10, price: 30, stock: 3 }],
+  notes: [
+    {
+      noteId: "123e4567-e89b-42d3-a456-426614174003",
+      noteName: "Bergamota",
+      stage: "TOP",
+    },
+  ],
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-02T00:00:00.000Z",
 };
 
 const renderTable = () =>
@@ -79,6 +98,92 @@ describe("AdminPerfumesTable", () => {
 
     expect(screen.getByRole("dialog")).toHaveAccessibleName("Editar perfume");
     expect(screen.getByLabelText("Nombre")).toHaveValue(perfume.name);
+  });
+
+  it("shows read-only perfume details without the stock editor", async () => {
+    const user = userEvent.setup();
+    renderTable();
+
+    await user.click(screen.getByRole("button", { name: "Opciones de Naxos" }));
+    await user.click(screen.getByRole("button", { name: "Ver detalle" }));
+
+    const dialog = screen.getByRole("dialog", { name: "Detalle de Naxos" });
+    expect(within(dialog).getByText("Cítrico · 80%")).toBeInTheDocument();
+    expect(within(dialog).getByText("Bergamota")).toBeInTheDocument();
+    expect(within(dialog).getByText("10 ml")).toBeInTheDocument();
+    expect(within(dialog).getByText("4.80 · 120 reseñas")).toBeInTheDocument();
+    expect(within(dialog).getByText("5 unidades")).toBeInTheDocument();
+    expect(
+      within(dialog).queryByRole("group", { name: "Stock actual" })
+    ).not.toBeInTheDocument();
+    expect(
+      within(dialog).queryByRole("button", { name: "Guardar stock" })
+    ).not.toBeInTheDocument();
+  });
+
+  it("updates rapid stock changes directly from the table", async () => {
+    const user = userEvent.setup();
+    const resolvers: Array<
+      (result: { success: boolean; status: number }) => void
+    > = [];
+    updatePerfumeMock.mockImplementation(
+      () =>
+        new Promise<{ success: boolean; status: number }>((resolve) => {
+          resolvers.push(resolve);
+        })
+    );
+    renderTable();
+
+    const stockStepper = screen.getByRole("group", { name: "Stock de Naxos" });
+    const increaseButton = within(stockStepper).getByRole("button", {
+      name: "Aumentar cantidad",
+    });
+    await user.click(increaseButton);
+    await user.click(increaseButton);
+
+    expect(within(stockStepper).getByText("7")).toBeInTheDocument();
+    expect(updatePerfumeMock).toHaveBeenCalledTimes(1);
+    expect(updatePerfumeMock).toHaveBeenLastCalledWith(perfume.id, {
+      stock: 6,
+    });
+
+    await act(async () => {
+      resolvers[0]({ success: true, status: 200 });
+    });
+    await waitFor(() =>
+      expect(updatePerfumeMock).toHaveBeenLastCalledWith(perfume.id, {
+        stock: 7,
+      })
+    );
+
+    await act(async () => {
+      resolvers[1]({ success: true, status: 200 });
+    });
+    await waitFor(() => expect(refreshMock).toHaveBeenCalledOnce());
+    expect(toastSuccessMock).toHaveBeenCalledWith(
+      "Stock actualizado correctamente."
+    );
+  });
+
+  it("restores the table stock when the update fails", async () => {
+    const user = userEvent.setup();
+    updatePerfumeMock.mockResolvedValue({
+      success: false,
+      status: 500,
+      message: "No se pudo actualizar.",
+    });
+    renderTable();
+
+    const stockStepper = screen.getByRole("group", { name: "Stock de Naxos" });
+    await user.click(
+      within(stockStepper).getByRole("button", { name: "Disminuir cantidad" })
+    );
+
+    await waitFor(() =>
+      expect(toastErrorMock).toHaveBeenCalledWith("No se pudo actualizar.")
+    );
+    expect(within(stockStepper).getByText("5")).toBeInTheDocument();
+    expect(refreshMock).not.toHaveBeenCalled();
   });
 
   it("opens the delete confirmation for the selected row", async () => {
@@ -139,6 +244,58 @@ describe("AdminPerfumesTable", () => {
     expect(toastSuccessMock).toHaveBeenCalledWith(
       "Naxos se despublicó correctamente."
     );
+  });
+
+  it("updates multiple publication switches immediately and independently", async () => {
+    const user = userEvent.setup();
+    const resolvers: Array<
+      (result: { success: boolean; status: number }) => void
+    > = [];
+    updatePerfumeMock.mockImplementation(
+      () =>
+        new Promise<{ success: boolean; status: number }>((resolve) => {
+          resolvers.push(resolve);
+        })
+    );
+    const otherPerfume = {
+      ...perfume,
+      id: "123e4567-e89b-42d3-a456-426614174004",
+      name: "Layton",
+      isPublished: false,
+    };
+    render(
+      <AdminPerfumesTable
+        perfumes={[perfume, otherPerfume]}
+        designers={designers}
+        notes={[]}
+      />
+    );
+
+    const firstControl = screen.getByRole("switch", {
+      name: "Publicar Naxos en la tienda",
+    });
+    const secondControl = screen.getByRole("switch", {
+      name: "Publicar Layton en la tienda",
+    });
+    await user.click(firstControl);
+    expect(firstControl).not.toBeChecked();
+    expect(firstControl).toBeDisabled();
+    expect(secondControl).toBeEnabled();
+
+    await user.click(secondControl);
+    expect(secondControl).toBeChecked();
+    expect(secondControl).toBeDisabled();
+
+    await act(async () => {
+      resolvers[1]({ success: true, status: 200 });
+    });
+    await waitFor(() => expect(secondControl).toBeEnabled());
+    expect(firstControl).toBeDisabled();
+
+    await act(async () => {
+      resolvers[0]({ success: true, status: 200 });
+    });
+    await waitFor(() => expect(firstControl).toBeEnabled());
   });
 
   it("restores the publication switch when the update fails", async () => {

@@ -16,18 +16,18 @@ export const QuantityStepper = ({
   onIncrease,
   onDecrease,
 }: QuantityStepperProps): ReactElement => (
-  <div className="border-stroke bg-surface flex w-[120px] items-center justify-between rounded-lg border">
+  <div className="border-stroke bg-surface flex items-center justify-evenly w-28 rounded-lg border">
     <button
-      className="cursor-pointer px-3 py-2 text-white transition-colors"
+      className="cursor-pointer p-2 text-white transition-colors"
       onClick={() => onDecrease(id)}
       type="button"
       aria-label="Disminuir cantidad"
     >
       <Minus size={18} />
     </button>
-    <span className="px-3 text-white">{quantity}</span>
+    <span className="px-2 text-white">{quantity}</span>
     <button
-      className="cursor-pointer px-3 py-2 text-white transition-colors"
+      className="cursor-pointer p-2 text-white transition-colors"
       onClick={() => onIncrease(id)}
       type="button"
       aria-label="Aumentar cantidad"

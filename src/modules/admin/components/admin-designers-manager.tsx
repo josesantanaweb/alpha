@@ -10,8 +10,8 @@ import {
   deleteDesigners,
   updateDesigner,
 } from "@/lib/api/designers";
-import { getDesignerImagePath } from "@/modules/designers/utils";
 import { Switch } from "@/modules/shared/components";
+import { getDesignerImagePath } from "@/modules/designers/utils";
 import { AdminDesignerFormModal } from "./admin-designer-form-modal";
 import {
   AdminResourceManager,
@@ -52,52 +52,62 @@ const baseColumns: AdminResourceColumn<Designer>[] = [
 
 const getDesignerName = (designer: Designer) => designer.name;
 
+const DesignerVisibilitySwitch = ({
+  designer,
+}: {
+  designer: Designer;
+}): ReactElement => {
+  const router = useRouter();
+  const [showInHome, setShowInHome] = useState(designer.showInHome);
+  const [isPending, setIsPending] = useState(false);
+
+  const handleChange = async (nextValue: boolean) => {
+    setShowInHome(nextValue);
+    setIsPending(true);
+
+    try {
+      const result = await updateDesigner(designer.id, {
+        showInHome: nextValue,
+      });
+
+      if (!result.success) {
+        setShowInHome(designer.showInHome);
+        toast.error(
+          result.message ??
+            "No pudimos actualizar la visibilidad del diseñador."
+        );
+      } else {
+        toast.success(
+          `${designer.name} ${nextValue ? "se mostrará" : "se ocultará"} en el inicio.`
+        );
+        router.refresh();
+      }
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+  return (
+    <Switch
+      aria-label={`Mostrar ${designer.name} en la página de inicio`}
+      checked={showInHome}
+      disabled={isPending}
+      onChange={(event) => void handleChange(event.currentTarget.checked)}
+    />
+  );
+};
+
 export const AdminDesignersManager = ({
   designers,
 }: {
   designers: Designer[];
 }): ReactElement => {
-  const router = useRouter();
-  const [pendingId, setPendingId] = useState<string | null>(null);
-
-  const handleVisibilityChange = async (
-    designer: Designer,
-    input: HTMLInputElement
-  ) => {
-    const showInHome = input.checked;
-    setPendingId(designer.id);
-    const result = await updateDesigner(designer.id, { showInHome });
-
-    if (!result.success) {
-      input.checked = designer.showInHome;
-      toast.error(
-        result.message ?? "No pudimos actualizar la visibilidad del diseñador."
-      );
-    } else {
-      toast.success(
-        `${designer.name} ${showInHome ? "se mostrará" : "se ocultará"} en el inicio.`
-      );
-      router.refresh();
-    }
-
-    setPendingId(null);
-  };
-
   const columns: AdminResourceColumn<Designer>[] = [
     ...baseColumns,
     {
       id: "showInHome",
       header: "Visible en inicio",
-      cell: (designer) => (
-        <Switch
-          aria-label={`Mostrar ${designer.name} en la página de inicio`}
-          defaultChecked={designer.showInHome}
-          disabled={pendingId === designer.id}
-          onChange={(event) => {
-            void handleVisibilityChange(designer, event.currentTarget);
-          }}
-        />
-      ),
+      cell: (designer) => <DesignerVisibilitySwitch designer={designer} />,
     },
   ];
 

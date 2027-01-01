@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState, type ReactElement } from "react";
+import { useMemo, useState, type ReactElement } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Gender, PerfumeType } from "@prisma/client";
@@ -35,14 +35,16 @@ import {
   TableSummary,
   type SelectOption,
 } from "@/modules/shared/components";
-import { cn, formatPrice, getGenderLabel } from "@/modules/shared/utils";
+import { formatPrice, getGenderLabel } from "@/modules/shared/utils";
 import type {
   AdminNoteOption,
   AdminPerfumeDesignerOption,
   AdminPerfumeRow,
 } from "@/modules/admin/types";
 import { AdminDeletePerfumeModal } from "./admin-delete-perfume-modal";
+import { AdminPerfumeDetailModal } from "./admin-perfume-detail-modal";
 import { AdminPerfumeFormModal } from "./admin-perfume-form-modal";
+import { AdminPerfumeStockStepper } from "./admin-perfume-stock-stepper";
 import { AdminResourceDeleteModal } from "./admin-resource-delete-modal";
 import { AdminRowActions } from "./admin-row-actions";
 
@@ -78,14 +80,54 @@ const getCellPadding = (columnId: string): string => {
   return "px-3 py-3";
 };
 
+const PerfumePublicationSwitch = ({
+  perfume,
+}: {
+  perfume: AdminPerfumeRow;
+}): ReactElement => {
+  const router = useRouter();
+  const [isPublished, setIsPublished] = useState(perfume.isPublished);
+  const [isPending, setIsPending] = useState(false);
+
+  const handleChange = async (nextValue: boolean) => {
+    setIsPublished(nextValue);
+    setIsPending(true);
+
+    try {
+      const result = await updatePerfume(perfume.id, {
+        isPublished: nextValue,
+      });
+
+      if (!result.success) {
+        setIsPublished(perfume.isPublished);
+        toast.error(
+          result.message ?? "No pudimos actualizar la publicación del perfume."
+        );
+      } else {
+        toast.success(
+          `${perfume.name} ${nextValue ? "se publicó" : "se despublicó"} correctamente.`
+        );
+        router.refresh();
+      }
+    } finally {
+      setIsPending(false);
+    }
+  };
+
+  return (
+    <Switch
+      aria-label={`Publicar ${perfume.name} en la tienda`}
+      checked={isPublished}
+      disabled={isPending}
+      onChange={(event) => void handleChange(event.currentTarget.checked)}
+    />
+  );
+};
+
 const createColumns = (
   onEdit: (perfume: AdminPerfumeRow) => void,
   onDelete: (perfume: AdminPerfumeRow) => void,
-  onPublicationChange: (
-    perfume: AdminPerfumeRow,
-    input: HTMLInputElement
-  ) => void,
-  pendingPublicationId: string | null
+  onView: (perfume: AdminPerfumeRow) => void
 ) =>
   helper.columns([
     helper.display({
@@ -179,37 +221,11 @@ const createColumns = (
     }),
     helper.accessor("stock", {
       header: "Inventario",
-      cell: ({ getValue }) => {
-        const stock = getValue();
-
-        return (
-          <span
-            className={cn(
-              "inline-flex rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap",
-              stock > 0
-                ? "bg-emerald-400/10 text-emerald-400"
-                : "bg-error/10 text-error"
-            )}
-          >
-            {stock > 0
-              ? `${stock} ${stock === 1 ? "unidad" : "unidades"}`
-              : "Agotado"}
-          </span>
-        );
-      },
+      cell: ({ row }) => <AdminPerfumeStockStepper perfume={row.original} />,
     }),
     helper.accessor("isPublished", {
       header: "Publicado",
-      cell: ({ row }) => (
-        <Switch
-          aria-label={`Publicar ${row.original.name} en la tienda`}
-          defaultChecked={row.original.isPublished}
-          disabled={pendingPublicationId === row.original.id}
-          onChange={(event) =>
-            onPublicationChange(row.original, event.currentTarget)
-          }
-        />
-      ),
+      cell: ({ row }) => <PerfumePublicationSwitch perfume={row.original} />,
     }),
     helper.display({
       id: "actions",
@@ -218,6 +234,7 @@ const createColumns = (
         <AdminRowActions
           item={row.original}
           ariaLabel={`Opciones de ${row.original.name}`}
+          onView={onView}
           onEdit={onEdit}
           onDelete={onDelete}
         />
@@ -237,34 +254,11 @@ export const AdminPerfumesTable = ({
   );
   const [deletingPerfume, setDeletingPerfume] =
     useState<AdminPerfumeRow | null>(null);
+  const [viewingPerfume, setViewingPerfume] = useState<AdminPerfumeRow | null>(
+    null
+  );
   const [rowSelection, setRowSelection] = useState<Record<string, true>>({});
   const [isBulkDeleteOpen, setIsBulkDeleteOpen] = useState(false);
-  const [pendingPublicationId, setPendingPublicationId] = useState<
-    string | null
-  >(null);
-
-  const handlePublicationChange = useCallback(async (
-    perfume: AdminPerfumeRow,
-    input: HTMLInputElement
-  ) => {
-    const isPublished = input.checked;
-    setPendingPublicationId(perfume.id);
-    const result = await updatePerfume(perfume.id, { isPublished });
-
-    if (!result.success) {
-      input.checked = perfume.isPublished;
-      toast.error(
-        result.message ?? "No pudimos actualizar la publicación del perfume."
-      );
-    } else {
-      toast.success(
-        `${perfume.name} ${isPublished ? "se publicó" : "se despublicó"} correctamente.`
-      );
-      router.refresh();
-    }
-
-    setPendingPublicationId(null);
-  }, [router]);
 
   const columns = useMemo(
     () =>
@@ -275,12 +269,11 @@ export const AdminPerfumesTable = ({
         (perfume) => {
           setDeletingPerfume(perfume);
         },
-        (perfume, input) => {
-          void handlePublicationChange(perfume, input);
-        },
-        pendingPublicationId
+        (perfume) => {
+          setViewingPerfume(perfume);
+        }
       ),
-    [handlePublicationChange, pendingPublicationId]
+    []
   );
   const [typeFilter, setTypeFilter] = useState<TypeFilter>(
     ADMIN_ALL_FILTER_VALUE
@@ -569,6 +562,12 @@ export const AdminPerfumesTable = ({
             setEditingPerfume(null);
           }}
           onSaved={handleSaved}
+        />
+      )}
+      {viewingPerfume && (
+        <AdminPerfumeDetailModal
+          perfume={viewingPerfume}
+          onClose={() => setViewingPerfume(null)}
         />
       )}
       {deletingPerfume && (

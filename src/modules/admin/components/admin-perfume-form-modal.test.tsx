@@ -45,13 +45,20 @@ const perfume: AdminPerfumeRow = {
   image: "https://example.com/naxos.png",
   type: "NICHE",
   gender: "UNISEX",
+  releaseYear: 2018,
   price: 180,
   discount: 10,
   stock: 5,
   remainingMl: 80,
+  rating: 4.8,
+  reviewCount: 120,
   isPublished: true,
   accordIds: ["123e4567-e89b-42d3-a456-426614174002"],
+  accords: [],
+  decants: [],
   notes: [],
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-02T00:00:00.000Z",
 };
 
 describe("AdminPerfumeFormModal", () => {

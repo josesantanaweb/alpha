@@ -83,20 +83,26 @@ describe("Admin resource components", () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it("opens row actions and forwards edit and delete", async () => {
+  it("opens row actions and forwards view, edit and delete", async () => {
     const user = userEvent.setup();
+    const onView = vi.fn();
     const onEdit = vi.fn();
     const onDelete = vi.fn();
     render(
       <AdminRowActions
         item={items[0]}
         ariaLabel="Opciones de Floral"
+        onView={onView}
         onEdit={onEdit}
         onDelete={onDelete}
       />
     );
 
     const trigger = screen.getByRole("button", { name: "Opciones de Floral" });
+    await user.click(trigger);
+    await user.click(screen.getByRole("button", { name: "Ver detalle" }));
+    expect(onView).toHaveBeenCalledWith(items[0]);
+
     await user.click(trigger);
     await user.click(screen.getByRole("button", { name: "Editar" }));
     expect(onEdit).toHaveBeenCalledWith(items[0]);

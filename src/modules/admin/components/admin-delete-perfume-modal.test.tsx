@@ -22,12 +22,19 @@ const perfume: AdminPerfumeRow = {
   image: null,
   type: "NICHE",
   gender: "UNISEX",
+  releaseYear: 2018,
   price: 180,
   discount: 0,
   stock: 5,
   remainingMl: 80,
+  rating: 4.8,
+  reviewCount: 120,
   isPublished: true,
   accordIds: [],
+  accords: [],
+  decants: [],
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-02T00:00:00.000Z",
 };
 
 describe("AdminDeletePerfumeModal", () => {
